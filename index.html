@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>一二布布 · 3D 换装屋</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main id="world" aria-label="一二布布 3D 换装屋">
+      <img id="background" alt="" draggable="false" /><video
+        id="live"
+        muted
+        playsinline
+        autoplay
+        hidden
+      ></video>
+      <canvas id="stage" tabindex="0" aria-label="拖动旋转角色，滚轮缩放，方向键调整角度"></canvas>
+      <div id="view" aria-hidden="true"></div>
+      <header>
+        <div class="brand">
+          <div id="brand-mark"></div>
+          <h1>一二布布<span>换装屋</span></h1>
+        </div>
+        <div class="tool-group">
+          <div class="view-tools floating">
+            <button id="out" data-icon="minus" aria-label="缩小"></button
+            ><button id="zoom" title="恢复原始大小">100%</button
+            ><button id="in" data-icon="plus" aria-label="放大"></button> <i></i
+            ><button id="home" data-icon="reset" aria-label="重置视角"></button>
+          </div>
+          <button
+            id="drag-mode"
+            class="circle floating"
+            data-icon="move"
+            aria-label="切换至平移模式"
+            aria-pressed="false"
+          ></button>
+          <button id="focus" class="circle floating" data-icon="screen" aria-label="隐藏面板"></button>
+        </div>
+      </header>
+      <section id="motion-bar" class="floating" aria-label="动作控制">
+        <div class="transport">
+          <button id="play" aria-label="暂停动作" data-icon="pause"></button
+          ><button id="sync" aria-label="双人同步动作" aria-pressed="true">同步<i></i></button>
+        </div>
+        <div id="moves"></div>
+      </section>
+      <aside id="panel" class="floating" aria-label="换装和场景">
+        <div class="panel-heading">
+          <h2><span data-icon="hanger"></span>造型搭配</h2>
+          <button id="shuffle"><span data-icon="dice"></span>随机搭配</button>
+        </div>
+        <div class="actors" aria-label="选择换装角色">
+          <button id="yier" aria-pressed="true">一二</button
+          ><button id="bubu" aria-pressed="false">布布</button>
+        </div>
+        <div id="categories" aria-label="选择分类">
+          <button aria-pressed="true">服装</button><button aria-pressed="false">头饰</button
+          ><button aria-pressed="false">配饰</button>
+        </div>
+        <div id="outfits"></div>
+        <div id="palette-row">
+          <span id="color-title">配色</span>
+          <div id="swatches"></div>
+        </div>
+        <div id="scenery">
+          <div class="scene-heading">
+            <h3>实景背景</h3>
+            <button id="webcam">
+              <span data-icon="video"></span><span id="camera-label">打开相机</span>
+            </button>
+          </div>
+          <div id="locations"></div>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+        </div>
+        <div class="panel-footer">
+          <button id="restore" aria-label="还原当前角色的造型" data-icon="undo"></button
+          ><button id="capture" class="primary"><span data-icon="camera"></span>拍张合照</button>
+        </div>
+      </aside>
+      <button
+        id="reopen"
+        class="circle floating"
+        data-icon="shrink"
+        aria-label="显示面板"
+        hidden
+      ></button>
+      <div id="notice" role="status" hidden></div>
+      <div id="fallback" hidden>无法启动 3D 画面，请在支持 WebGL 2 的浏览器中打开并启用硬件加速。</div>
+    </main>
+    <dialog id="photo">
+      <div class="panel-heading">
+        <h2>今天的合照</h2>
+        <button id="dismiss" class="circle" data-icon="close" aria-label="关闭合照"></button>
+      </div>
+      <img id="result" alt="一二布布的合照" />
+      <div class="buttons">
+        <button id="retake">返回调整</button
+        ><a id="save" class="primary" download="一二布布.png"><span data-icon="save"></span>保存照片</a>
+      </div>
+    </dialog>
+    <script src="vendor/three.local.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/geometry.js"></script>
+    <script src="js/bears.js"></script>
+    <script src="js/wardrobe.js"></script>
+    <script src="js/motion.js"></script>
+    <script src="js/stage.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
