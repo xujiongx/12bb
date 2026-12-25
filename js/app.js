@@ -3,25 +3,30 @@
   const $ = (s) => document.querySelector(s),
     all = (s) => Array.from(document.querySelectorAll(s));
   const { icon, portrait, lookArt, actionArt, labels, palette, colors, names, clamp } = Toy;
+  const sets = [
+    { name: '樱花祭', items: [6, 6, 6] },
+    { name: '晚安云朵', items: [7, 7, 7] },
+    { name: '棒球小将', items: [8, 8, 8] },
+    { name: '小侦探', items: [9, 9, 9] },
+    { name: '面包师', items: [10, 10, 10] },
+    { name: '星月精灵', items: [11, 11, 11] },
+  ];
+  const setTab = labels.length;
+  const tabs = [...labels, sets.map((s) => s.name)];
+  const currentSet = (choices) =>
+    sets.findIndex(({ items }) => items.every((id, k) => id === choices[k][0]));
+  const wearSet = ({ items }) => items.map((id, k) => [id, colors[k][id]]);
+  const { pairMoves, turnBear } = Toy;
+  // Extra headroom for jumping, dancing, running, stretching and high fives.
+  const headroom = { 2: 1.34, 3: 0.18, 11: 0.42, 12: 0.42, 16: 0.42 };
   const canvas = $('#stage'),
     bg = $('#background'),
     video = $('#live'),
     modal = $('#photo');
   const state = {
     actor: 0,
-    tab: 0,
-    choices: [
-      [
-        [1, 0],
-        [1, 5],
-        [0, 6],
-      ],
-      [
-        [2, 3],
-        [2, 1],
-        [0, 6],
-      ],
-    ],
+    tab: setTab,
+    choices: [wearSet(sets[0]), wearSet(sets[3])],
     moves: [0, 0],
     phase: [0, 0],
     time: 0,
@@ -70,30 +75,56 @@
     dirty = true;
   }
   function select(i, tab = state.tab) {
+    const switched = i !== state.actor;
     state.actor = i;
     state.tab = tab;
     refresh();
+    revealSelection($('#outfits'));
+    if (switched) revealSelection($('#moves'));
+  }
+  // Keep horizontal shelves reachable on phones and with a keyboard.
+  function revealSelection(shelf) {
+    const active = shelf.querySelector('[aria-pressed="true"]');
+    if (!active) shelf.scrollLeft = 0;
+    else if (
+      active.offsetLeft < shelf.scrollLeft ||
+      active.offsetLeft + active.offsetWidth > shelf.scrollLeft + shelf.clientWidth + 1
+    )
+      shelf.scrollLeft = active.offsetLeft - (shelf.clientWidth - active.offsetWidth) / 2;
   }
   function refresh() {
     let i = state.actor,
       k = state.tab,
-      [item, color] = state.choices[i][k];
+      choices = state.choices[i],
+      whole = k === setTab,
+      [item, color] = whole ? [currentSet(choices), choices[0][1]] : choices[k];
+    const canTint = whole ? item >= 0 : item > 0;
     all('.actors button').forEach((btn, j) => mark(btn, j === i));
     all('#categories button').forEach((btn, j) => mark(btn, j === k));
+    $('#outfits').classList.toggle('sets', whole);
+    $('#color-title').textContent = whole ? '套装色' : '配色';
     all('#outfits button').forEach((btn, j) => {
-      const hue = palette[j === item ? color : colors[k][j]];
-      btn.innerHTML =
-        (j === 0 && k === 0 ? portrait(!!i) : lookArt(k, j, hue)) +
-        tick +
-        '<span>' +
-        labels[k][j] +
-        '</span>';
-      annotate(btn, labels[k][j]);
+      btn.hidden = j >= tabs[k].length;
       mark(btn, item === j);
+      if (btn.hidden) return;
+      const id = whole ? sets[j].items[0] : j;
+      const hue = palette[j === item ? color : colors[whole ? 0 : k][id]];
+      const key = [i, k, hue].join('-');
+      if (btn.dataset.art === key) return;
+      btn.dataset.art = key;
+      const label = tabs[k][j];
+      const preview = whole
+        ? Toy.setArt(!!i, id, hue)
+        : j === 0 && k === 0
+          ? portrait(!!i)
+          : lookArt(k, j, hue);
+      btn.innerHTML = preview + tick + '<span>' + label + '</span>';
+      annotate(btn, label);
+      if (whole) btn.title = sets[j].items.map((v, t) => labels[t][v]).join(' · ');
     });
     all('#swatches button').forEach((btn, j) => {
-      btn.disabled = item === 0;
-      mark(btn, item !== 0 && color === j);
+      btn.disabled = !canTint;
+      mark(btn, canTint && color === j);
     });
     all('#moves button').forEach((btn, j) => mark(btn, state.moves[i] === j));
     mark($('#sync'), state.sync);
@@ -110,6 +141,7 @@
   function apply(i) {
     repaint(i);
     refresh();
+    if (i === state.actor) revealSelection($('#outfits'));
   }
   let dirty = true,
     last = performance.now();
@@ -119,25 +151,26 @@
     el.insertAdjacentHTML('afterbegin', portrait(!!i));
     el.onclick = () => select(i);
   });
-  all('#categories button').forEach(
-    (b, k) =>
-      (b.onclick = () => {
-        select(state.actor, k);
-        $('#outfits').scrollLeft = 0;
-      }),
-  );
-  for (let j = 0; j < 6; j++)
+  all('#categories button').forEach((b, k) => (b.onclick = () => select(state.actor, k)));
+  const shelfSize = Math.max(...tabs.map((tab) => tab.length));
+  for (let j = 0; j < shelfSize; j++)
     btn('#outfits', '', '', () => {
       let { actor: i, tab: k } = state;
-      if (state.choices[i][k][0] === j) return;
-      state.choices[i][k] = [j, colors[k][j]];
+      if (k === setTab) {
+        state.choices[i] = wearSet(sets[j]);
+      } else {
+        if (state.choices[i][k][0] === j) return;
+        state.choices[i][k] = [j, colors[k][j]];
+      }
       apply(i);
     });
   const hueNames = ['樱花粉', '奶酪黄', '薄荷绿', '天空蓝', '香芋紫', '草莓红', '可可棕'];
   palette.forEach((hex, j) => {
     const b = btn('#swatches', hueNames[j], icon('check', 15), () => {
       let i = state.actor;
-      state.choices[i][state.tab][1] = j;
+      if (state.tab === setTab) {
+        for (const pair of state.choices[i]) pair[1] = j;
+      } else state.choices[i][state.tab][1] = j;
       apply(i);
     });
     b.style.setProperty('--hue', hex);
@@ -145,15 +178,23 @@
   $('#shuffle').onclick = () => {
     let i = state.actor,
       r = (n) => Math.floor(Math.random() * n);
-    let suit = 1 + r(5);
-    if (suit === state.choices[i][0][0]) suit = (suit % 5) + 1;
-    const hat = 1 + r(5),
-      acc = r(6);
-    state.choices[i] = [
-      [suit, r(6)],
-      [hat, r(6)],
-      [acc, acc < 3 ? 6 : r(6)],
-    ];
+    if (state.tab === setTab) {
+      const worn = currentSet(state.choices[i]);
+      const other = sets.filter((_, j) => j !== worn);
+      state.choices[i] = wearSet(other[r(other.length)]);
+    } else {
+      const count = labels[0].length - 1;
+      let suit = 1 + r(count);
+      if (suit === state.choices[i][0][0]) suit = (suit % count) + 1;
+      const hat = 1 + r(labels[1].length - 1),
+        acc = r(labels[2].length);
+      const hue = r(palette.length);
+      state.choices[i] = [
+        [suit, hue],
+        [hat, r(2) ? hue : colors[1][hat]],
+        [acc, acc < 3 || r(2) ? colors[2][acc] : hue],
+      ];
+    }
     apply(i);
   };
   $('#restore').onclick = () => {
@@ -167,9 +208,9 @@
     notify((i ? '布布' : '一二') + '已换回经典造型');
   };
   function playMove(j) {
-    if (j === 7 && !state.sync) {
+    if (pairMoves.has(j) && !state.sync) {
       state.sync = true;
-      notify('贴贴是双人动作，已开启同步');
+      notify(names[j] + '是双人动作，已开启同步');
     }
     for (let i of state.sync ? [0, 1] : [state.actor]) {
       state.moves[i] = j;
@@ -178,10 +219,48 @@
     state.paused = false;
     dirty = true;
     refresh();
+    revealSelection($('#moves'));
   }
   names.forEach((label, i) =>
     btn('#moves', label, actionArt(i) + '<span>' + label + '</span>', () => playMove(i)),
   );
+  const moves = $('#moves');
+  function updateSteps() {
+    $('#prev-moves').disabled = moves.scrollLeft < 1;
+    $('#next-moves').disabled = moves.scrollLeft + moves.clientWidth >= moves.scrollWidth - 1;
+  }
+  for (const [direction, id] of [
+    [-1, '#prev-moves'],
+    [1, '#next-moves'],
+  ]) {
+    const arrow = $(id);
+    arrow.title = arrow.getAttribute('aria-label');
+    arrow.onclick = () => {
+      const gap = parseFloat(getComputedStyle(moves).columnGap);
+      moves.scrollBy({
+        left: direction * (moves.clientWidth + gap),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    };
+  }
+  moves.addEventListener('scroll', updateSteps, { passive: true });
+  new ResizeObserver(() => {
+    revealSelection(moves);
+    updateSteps();
+  }).observe(moves);
+  for (const shelf of [moves, $('#outfits')]) {
+    shelf.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const styles = [...shelf.querySelectorAll('button:not([hidden])')];
+      const next = styles.indexOf(e.target) + (e.key === 'ArrowLeft' ? -1 : 1);
+      const lastIndex = styles.length - 1;
+      styles[
+        e.key === 'Home' ? 0 : e.key === 'End' ? lastIndex : clamp(next, 0, lastIndex)
+      ].focus();
+    });
+  }
   $('#play').onclick = () => {
     state.paused = !state.paused;
     if (!state.paused) last = performance.now();
@@ -189,7 +268,7 @@
   };
   $('#sync').onclick = () => {
     state.sync = !state.sync;
-    if (!state.sync && state.moves.includes(7)) {
+    if (!state.sync && state.moves.some((id) => pairMoves.has(id))) {
       state.moves = [0, 0];
       state.refit = true;
       dirty = true;
@@ -205,6 +284,7 @@
       state.sync ? '已开启双人同步动作' : '现在只控制' + (state.actor ? '布布' : '一二') + '的动作',
     );
     refresh();
+    revealSelection($('#moves'));
   };
   function updateView() {
     stage.resize();
@@ -505,15 +585,15 @@
     // While paused, changing view or costume must preserve the exact pose.
     if (state.paused && !force && !state.refit) {
       stage.bears.forEach((b) => {
-        if (b.motion) b.root.rotation.y = stage.yaw + b.motion.yturn + b.motion.spin;
+        if (b.motion) turnBear(b, stage.yaw);
       });
       stage.render();
       dirty = false;
       return;
     }
     state.refit = false;
-    // Leave enough headroom for a full jump without cropping the hats.
-    const lift = state.moves.includes(2) ? 1 : 0;
+    // Frame the higher of the two poses, leaving the tallest hats visible.
+    const lift = Math.max(headroom[state.moves[0]] || 0, headroom[state.moves[1]] || 0);
     if (stage.lift !== lift) {
       stage.lift =
         state.paused || Math.abs(lift - stage.lift) < 0.001

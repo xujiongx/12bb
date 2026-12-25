@@ -37,7 +37,12 @@
             aria-label="切换至平移模式"
             aria-pressed="false"
           ></button>
-          <button id="focus" class="circle floating" data-icon="screen" aria-label="隐藏面板"></button>
+          <button
+            id="focus"
+            class="circle floating"
+            data-icon="screen"
+            aria-label="隐藏面板"
+          ></button>
         </div>
       </header>
       <section id="motion-bar" class="floating" aria-label="动作控制">
@@ -45,7 +50,21 @@
           <button id="play" aria-label="暂停动作" data-icon="pause"></button
           ><button id="sync" aria-label="双人同步动作" aria-pressed="true">同步<i></i></button>
         </div>
-        <div id="moves"></div>
+        <button
+          id="prev-moves"
+          class="step"
+          aria-label="上一组动作"
+          aria-controls="moves"
+          data-icon="right"
+        ></button>
+        <div id="moves" aria-label="选择动作" role="group"></div>
+        <button
+          id="next-moves"
+          class="step"
+          aria-label="下一组动作"
+          aria-controls="moves"
+          data-icon="right"
+        ></button>
       </section>
       <aside id="panel" class="floating" aria-label="换装和场景">
         <div class="panel-heading">
@@ -57,12 +76,13 @@
           ><button id="bubu" aria-pressed="false">布布</button>
         </div>
         <div id="categories" aria-label="选择分类">
-          <button aria-pressed="true">服装</button><button aria-pressed="false">头饰</button
-          ><button aria-pressed="false">配饰</button>
+          <button aria-pressed="false">服装</button><button aria-pressed="false">头饰</button
+          ><button aria-pressed="false">配饰</button
+          ><button aria-pressed="true"><span data-icon="shine"></span>套装</button>
         </div>
         <div id="outfits"></div>
         <div id="palette-row">
-          <span id="color-title">配色</span>
+          <span id="color-title">套装色</span>
           <div id="swatches"></div>
         </div>
         <div id="scenery">
@@ -88,7 +108,9 @@
         hidden
       ></button>
       <div id="notice" role="status" hidden></div>
-      <div id="fallback" hidden>无法启动 3D 画面，请在支持 WebGL 2 的浏览器中打开并启用硬件加速。</div>
+      <div id="fallback" hidden>
+        无法启动 3D 画面，请在支持 WebGL 2 的浏览器中打开并启用硬件加速。
+      </div>
     </main>
     <dialog id="photo">
       <div class="panel-heading">
@@ -98,13 +120,16 @@
       <img id="result" alt="一二布布的合照" />
       <div class="buttons">
         <button id="retake">返回调整</button
-        ><a id="save" class="primary" download="一二布布.png"><span data-icon="save"></span>保存照片</a>
+        ><a id="save" class="primary" download="一二布布.png"
+          ><span data-icon="save"></span>保存照片</a
+        >
       </div>
     </dialog>
     <script src="vendor/three.local.js"></script>
     <script src="js/scenes.js"></script>
     <script src="js/geometry.js"></script>
     <script src="js/bears.js"></script>
+    <script src="js/trimmings.js"></script>
     <script src="js/wardrobe.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/stage.js"></script>

@@ -19,7 +19,8 @@ window.Toy = (() => {
   function matte(color, roughness = 0.75, metalness = 0) {
     if (color?.isMaterial) return color;
     const key = [color, roughness, metalness].join('-');
-    if (!cache.has(key)) cache.set(key, new T.MeshStandardMaterial({ color, roughness, metalness }));
+    if (!cache.has(key))
+      cache.set(key, new T.MeshStandardMaterial({ color, roughness, metalness }));
     return cache.get(key);
   }
   // A fine grain, with a soft grazing highlight like brushed cotton.
@@ -33,7 +34,8 @@ window.Toy = (() => {
         `
         float grain=fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))))-.5;
         float rim=pow(1.-max(0., dot(normal,normalize(vViewPosition))),3.);
-        outgoingLight=outgoingLight*(1.+grain*.060)+(.055+.09*diffuseColor.rgb)*rim;
+        outgoingLight=mix(outgoingLight, diffuseColor.rgb, 0.13);
+        outgoingLight=outgoingLight*(1.+grain*.048)+(.046+.085*diffuseColor.rgb)*rim;
         #include <opaque_fragment>`,
       );
     };
@@ -46,6 +48,38 @@ window.Toy = (() => {
     obj.position.set(x, y, z);
     obj.castShadow = shadow;
     obj.receiveShadow = true;
+    return obj;
+  }
+  // Extrude back faces in view space. Nonuniform scales on the paws and ears
+  // therefore don't change the line width. No extra geometry or shadow pass.
+  const outlines = new Map();
+  function contour(obj, width = 0.017, chinBias = 0) {
+    const key = width + '/' + chinBias;
+    if (!outlines.has(key)) {
+      const m = new T.MeshBasicMaterial({ color: '#66372c', side: T.BackSide });
+      m.onBeforeCompile = (shader) => {
+        shader.uniforms.lineWidth = { value: width };
+        shader.uniforms.chinBias = { value: chinBias };
+        shader.vertexShader =
+          'uniform float lineWidth, chinBias;\n' +
+          shader.vertexShader.replace(
+            '#include <project_vertex>',
+            `
+          vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
+          vec3 n = normalMatrix * normal;
+          mvPosition.xyz += n * (lineWidth / max(length(n), 0.00001));
+          // A small depth bias keeps the chin line continuous above the collar.
+          float bias = 0.032 + chinBias * (1.0 - smoothstep(0.045, 0.18, position.y));
+          mvPosition.xyz *= 1.0 - bias / max(-mvPosition.z, 0.1);
+          gl_Position = projectionMatrix * mvPosition;`,
+          );
+      };
+      outlines.set(key, m);
+    }
+    const edge = new T.Mesh(obj.geometry, outlines.get(key));
+    edge.name = '轮廓';
+    edge.raycast = () => {};
+    obj.add(edge);
     return obj;
   }
   const geos = new Map();
@@ -127,7 +161,10 @@ window.Toy = (() => {
       for (let j = 0; j <= M; j++) {
         let a = j * (N + 1),
           b = a + N;
-        const n = v().fromBufferAttribute(norm, a).add(v().fromBufferAttribute(norm, b)).normalize();
+        const n = v()
+          .fromBufferAttribute(norm, a)
+          .add(v().fromBufferAttribute(norm, b))
+          .normalize();
         for (let q of [a, b]) norm.setXYZ(q, n.x, n.y, n.z);
       }
     }
@@ -163,7 +200,9 @@ window.Toy = (() => {
         else lo = mid;
       }
       const [, w, d, z = 0] = sample(rows, (lo + hi) / 2);
-      return z + d * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x) / Math.max(0.0001, w), n)), 1 / n);
+      return (
+        z + d * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x) / Math.max(0.0001, w), n)), 1 / n)
+      );
     };
   }
   function star(p, m, x, y, z, r, inner = 0.56) {
@@ -217,14 +256,16 @@ window.Toy = (() => {
     g.scale.setScalar(size);
     for (let i = 0; i < petals; i++) {
       let a = (i * TAU) / petals;
-      ball(g, color, 0.56 * Math.sin(a), 0.56 * Math.cos(a), 0, 0.302, 0.46, 0.17, 16).rotation.z = -a;
+      ball(g, color, 0.56 * Math.sin(a), 0.56 * Math.cos(a), 0, 0.302, 0.46, 0.17, 16).rotation.z =
+        -a;
     }
     ball(g, center, 0, 0, 0.125, 0.389, 0.389, 0.22, 20);
     return g;
   }
   function clear(g) {
     g.traverse((o) => {
-      if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
+      if (o.geometry && !o.geometry.userData.shared && o.geometry !== o.parent?.geometry)
+        o.geometry.dispose();
     });
     g.clear();
   }
@@ -248,6 +289,7 @@ window.Toy = (() => {
     matte,
     felt,
     mesh,
+    contour,
     ball,
     box,
     tube,

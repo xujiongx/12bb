@@ -2,6 +2,8 @@
 // Hand drawn SVG artwork for the controls. The stage contains only 3D meshes.
 (() => {
   const iconPaths = {
+    shine:
+      '<path d="M9 3Q10 12 17 13Q10 14 9 22Q8 14 1 13Q8 12 9 3Z" fill="currentColor" stroke-width="1.3"/><path d="M18 2v7m-3.5-3.5h7"/>',
     hanger:
       '<path d="M9 6a3 3 0 1 1 5 2.24c-1.05.88-2 1.05-2 2.76l9.2 6a1.35 1.35 0 0 1-.9 2.4H3.7a1.35 1.35 0 0 1-.9-2.4l9.2-6"/>',
     dice: '<rect x="3.3" y="3.3" width="17.4" height="17.4" rx="4.6" transform="rotate(-12 12 12)"/><path d="M7.55 9.01h.05m4.36 3h.05m4.37 2.95h.05" stroke-width="3.1"/>',
@@ -92,6 +94,20 @@
     return wrap(face(brown), 'portrait');
   }
   function actionArt(i) {
+    if (i >= 9) return wrap(newMoveArt(i), 'action-art');
+    if (i === 8) {
+      return wrap(
+        '<path d="M21 38Q17 45 17 58Q36 61 55 58Q55 46 51 38Z" fill="#fffdfa"/>' +
+          '<path d="M25 55c1 8 12 7 8-2m6 0c-4 9 7 10 8 2" fill="#fffdfa"/>' +
+          '<g fill="#533127"><ellipse cx="17" cy="55" rx="3.4" ry="4.8" transform="rotate(-20 17 55)"/>' +
+          '<ellipse cx="55" cy="55" rx="3.4" ry="4.8" transform="rotate(20 55 55)"/>' +
+          '<path d="M33 43q-3 7 3 3 6 4 3-3Z"/></g>' +
+          '<g transform="translate(5.4 -5) scale(.85)">' +
+          face(false) +
+          '</g>',
+        'action-art',
+      );
+    }
     if (i === 7) {
       return wrap(
         '<g transform="translate(33 20) scale(.545) rotate(-8 36 35)">' +
@@ -138,15 +154,25 @@
   const flower = (x, y, r) =>
     [0, 1, 2, 3, 4, 5]
       .map((i) =>
-        dot(x + r * Math.sin(i * 1.047), y + r * Math.cos(i * 1.047), r * 0.62, '#fffdf4', '#e3be87'),
+        dot(
+          x + r * Math.sin(i * 1.047),
+          y + r * Math.cos(i * 1.047),
+          r * 0.62,
+          '#fffdf4',
+          '#e3be87',
+        ),
       )
       .join('') + dot(x, y, 0.71 * r, '#ffbe37');
   function lookArt(tab, i, c) {
+    if (i >= 6) return wrap(themedArt(tab, i, c));
     const W = '#fff9e3',
       D = '#633628',
       Z = 'none',
       H = '#ffc958';
-    const shirt = p('M25 10 14 14 5 25l11 8 5-5-1 24q16 4 32 0l-1-24 5 5 11-8-9-11-11-4q-11 9-22 0Z', W);
+    const shirt = p(
+      'M25 10 14 14 5 25l11 8 5-5-1 24q16 4 32 0l-1-24 5 5 11-8-9-11-11-4q-11 9-22 0Z',
+      W,
+    );
     const bib = p('M16 13 24 10l2 16h20l2-16 8 3-3 18 1 8H18l1-8Z', c);
     let art = '';
     if (i === 0) {
@@ -184,7 +210,8 @@
           p('M20 29h32l1 6H19Zm0 13h32l-3 6H23Z', D) +
           flower(36, 19, 4.3),
       ][i];
-      if (i === 1 || i === 2) art += dot(24, 29, 2.35, H, '#b97635') + dot(48, 29, 2.35, H, '#b97635');
+      if (i === 1 || i === 2)
+        art += dot(24, 29, 2.35, H, '#b97635') + dot(48, 29, 2.35, H, '#b97635');
     } else if (tab === 1) {
       art = [
         null,
@@ -247,5 +274,334 @@
     }
     return wrap(art);
   }
-  Object.assign(Toy, { icon, portrait, actionArt, lookArt });
+  const transform = (tx, art) => '<g transform="' + tx + '">' + art + '</g>';
+  const sparkle = (x, y, r = 1) =>
+    transform(
+      'translate(' + x + ' ' + y + ') scale(' + r + ')',
+      p('M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z', '#ffcb50', '#d67e3b', 1.35),
+    );
+  const star = (x, y, r) =>
+    transform(
+      'translate(' + x + ' ' + y + ') scale(' + r + ')',
+      p('M0-9 3-3 10-2 5 3 6 10 0 6-6 10-5 3-10-2-3-3Z', '#ffdd77', '#b16b3a', 1.5),
+    );
+  const moon = (x, y, r, c) =>
+    transform(
+      'translate(' + x + ' ' + y + ') scale(' + r + ')',
+      p('M2-11C-4 0 3 7 12 4A12 12 0 1 1 2-11Z', c, '#87523c', 1.8),
+    );
+  function themedArt(k, i, c) {
+    const milk = '#fff9e7',
+      honey = '#ffcb5b',
+      dark = '#693b2c',
+      n = 'none',
+      green = '#67b983';
+    const base =
+      'M25 9Q36 16 47 9L58 13 68 29 54 35 51 27 54 54 Q36 59 18 54 L21 27 18 35 4 29 14 13Z';
+    const stripe = (path, width = 2) => p(path, n, milk, width);
+    if (k === 0)
+      switch (i) {
+        case 6:
+          return (
+            p(
+              'M24 8 8 15 3 41 16 44 20 34 14 52Q36 61 58 52L52 34 56 44 69 41 64 15 48 8 36 14Z',
+              c,
+            ) +
+            p('M24 8 36 14 48 8 51 12 30 35H22l11-12-13-11Z', milk) +
+            p('M33 23 46 9', n, dark, 1.4) +
+            p('M18 30 Q36 32 54 30L55 39Q36 42 17 39Z', honey) +
+            dot(36, 36, 3.5, '#ff7866', dark) +
+            flower(13, 24, 3) +
+            flower(59, 31, 2.4) +
+            flower(42, 47, 3.1) +
+            flower(28, 49, 1.6)
+          );
+        case 7:
+          return (
+            p(
+              'M22 9 Q36 16 50 9L61 15 69 41 56 45 52 36 54 54 Q36 58 18 54L20 36 16 45 3 41 11 15Z',
+              c,
+            ) +
+            stripe(
+              'M23 10Q23 21 36 23V55 M49 10Q49 20 36 23 M18 49Q36 52 54 49M6 37 16 40M66 37 56 40',
+              2.7,
+            ) +
+            dot(30, 30, 2, milk) +
+            dot(30, 41, 2, milk) +
+            p('M42 39c-6 0-6-7-2-8 1-7 10-7 10 0 6 1 5 8 0 8Z', milk, '#b1bfdc', 1.3)
+          );
+        case 8:
+          return (
+            p(base, milk) +
+            p('M21 15V29L18 35 4 29 14 13 23 10ZM51 15V29L54 35 68 29 58 13 49 10Z', c) +
+            p('M26 20v33m6-34v34m6-34v35m6-35v34', n, c, 0.7) +
+            p('M24 9Q36 27 48 9M18 51Q36 55 54 51', n, c, 3) +
+            stripe('M8 26 18 31M64 26 54 31') +
+            p('m25 31 5-4v16m7-13c0-6 10-5 10 0 0 5-10 8-10 13h11', n, c, 3.8)
+          );
+        case 9:
+          return (
+            p(
+              'M23 10Q36 16 49 10L59 15 69 41 56 45 53 38 57 54Q36 59 15 54L19 38 16 45 3 41 13 15Z',
+              c,
+            ) +
+            p('M23 8 36 27 49 8 55 16 48 18 52 22 36 31 20 22 24 18 17 16Z', '#af7851') +
+            p('M18 36H54V42H18Z', '#a87047') +
+            p('M31 35H41V43H31Z', honey) +
+            [29, 43].map((x) => dot(x, 31, 2.4, dark) + dot(x, 48, 2.4, dark)).join('')
+          );
+        case 10:
+          return (
+            p(base, milk) +
+            p('M18 12 25 9 27 23H45L47 9 54 12 51 29 58 54Q36 60 14 54L21 29Z', c) +
+            stripe('M21 30Q36 33 51 30') +
+            p('M24 37H48V47Q36 53 24 47Z', milk, dark, 1.6) +
+            p('M29 45Q24 39 33 37C45 33 49 42 42 44Z', '#ecaa56', '#975435', 1.5) +
+            stripe('M32 38l2 3m3-4 2 3', 1.5)
+          );
+        case 11:
+          return (
+            p(
+              'M23 8Q36 18 49 8C65 4 69 29 52 26L49 27 62 51Q36 64 10 51L23 27 20 26C3 30 7 5 23 8Z',
+              c,
+            ) +
+            p('M22 27H50L52 32H20Z', honey) +
+            stripe('M14 46Q20 53 26 48Q36 56 46 48Q52 53 58 46', 2.7) +
+            moon(36, 19, 0.56, honey) +
+            star(26, 40, 0.54) +
+            star(46, 42, 0.46) +
+            sparkle(36, 46, 0.48)
+          );
+      }
+    if (k === 1)
+      switch (i) {
+        case 6:
+          return (
+            p('M11 48 57 13M49 27v18', n, '#b97943', 3.6) +
+            p('M37 29Q38 5 19 9Q15 28 37 29M35 31Q49 18 60 29Q49 46 35 31Z', green) +
+            Array.from({ length: 5 }, (_, j) =>
+              transform(
+                'rotate(' + 72 * j + ' 34 26)',
+                p('M34 26C10 13 30 3 34 11C38 3 58 13 34 26Z', c, dark, 1.4),
+              ),
+            ).join('') +
+            dot(34, 26, 5, honey, dark) +
+            flower(20, 35, 5.8) +
+            flower(49, 12, 4.9) +
+            dot(49, 41, 3.4, honey, dark) +
+            p('M49 45 43 57Q49 60 55 57Z', c)
+          );
+        case 7:
+          return (
+            p('M10 39Q16 5 43 13Q58 17 63 38L51 32 53 43Z', c) +
+            stripe('M20 40Q21 16 35 13M33 39Q32 16 38 14M45 39Q42 22 43 15', 4) +
+            p('M12 37Q32 31 50 38Q57 40 52 51Q33 47 10 50Q4 40 12 37Z', milk) +
+            dot(61, 40, 7.4, milk, dark)
+          );
+        case 8:
+          return (
+            dot(31, 10, 4, c, dark) +
+            p('M7 39 Q6 10 31 10Q54 10 55 38L31 45Q20 45 7 39Z', c) +
+            p('M30 11Q19 16 20 42', n, dark, 1.5) +
+            p('M21 42Q46 28 64 41Q70 46 61 49Q40 53 21 42Z', c) +
+            star(38, 25, 0.72) +
+            stripe('M40 44q10 2 17 1')
+          );
+        case 9:
+          return (
+            p('M23 6Q14 15 33 17H39Q58 15 49 6L36 14Z', dark) +
+            p('M11 40Q14 14 35 14Q57 14 61 40Z', c) +
+            p('M21 35V19M36 15V37M51 19V35M19 22H53M14 30H58', n, '#a36238', 2.1) +
+            p('M10 35Q36 30 62 35L69 46Q60 50 56 42Q35 57 16 42Q10 50 3 46Z', c) +
+            p('M20 37V48Q25 57 31 48V35Z', c)
+          );
+        case 10:
+          return (
+            p('M15 37C-2 37 1 9 20 15C23 2 48 1 52 15C71 9 74 37 57 37L55 53Q36 59 16 53Z', milk) +
+            p('M16 37Q36 41 56 37V49Q36 53 16 49Z', c) +
+            p('M24 19Q22 25 25 30M45 19Q49 24 46 30', n, '#dbc2a5') +
+            p('M30 41Q34 36 42 41L36 50Z', '#ff9547', dark, 1.1) +
+            p('M32 36L36 39 40 35M36 39V33', n, green, 3)
+          );
+        case 11:
+          return (
+            p('M17 40Q25 2 40 7L56 16 43 17 55 40Z', c) +
+            p('M19 32Q36 38 51 32L55 41H17Z', honey) +
+            p('M15 39Q36 44 57 39C76 40 68 55 36 55S-4 40 15 39Z', c) +
+            moon(34, 23, 0.61, honey) +
+            star(56, 20, 0.48) +
+            sparkle(17, 17, 0.7)
+          );
+      }
+    switch (i) {
+      case 6:
+        return transform(
+          'rotate(20 36 32)',
+          p('M33 34H39V57Q36 62 33 57Z', honey) +
+            dot(36, 25, 20, c, dark) +
+            dot(36, 25, 16, milk) +
+            p('M26 34Q36 20 47 21', n, '#aa7652', 2.4) +
+            Array.from({ length: 5 }, (_, j) =>
+              dot(36 + 6 * Math.sin(j * 1.257), 24 + 6 * Math.cos(j * 1.257), 4.35, c),
+            ).join('') +
+            dot(36, 24, 3.2, honey),
+        );
+      case 7:
+        return (
+          p('M10 11Q11 39 36 39Q61 39 62 11', n, '#ae6940', 2.2) +
+          Array.from({ length: 11 }, (_, j) =>
+            dot(
+              36 + 25.8 * Math.sin(j * 0.29 - 1.45),
+              10 + 29 * Math.cos(j * 0.29 - 1.45),
+              2.9,
+              honey,
+              '#ba7746',
+            ),
+          ).join('') +
+          moon(36, 45, 1.04, c) +
+          sparkle(45, 43, 0.7)
+        );
+      case 8:
+        return (
+          p('M10 38C4-3 68-3 62 38', n, dark, 9) +
+          p('M10 38C4-3 68-3 62 38', n, c, 5) +
+          [0, 1]
+            .map((x) =>
+              transform(
+                x ? 'translate(72 0) scale(-1 1)' : 'translate(0 0)',
+                p('M9 30Q13 25 20 27V53Q8 54 5 44Q3 37 9 30Z', c) +
+                  p('M18 30C18 24 26 23 26 30V51C26 57 18 57 18 51Z', milk) +
+                  star(11, 40, 0.47),
+              ),
+            )
+            .join('')
+        );
+      case 9:
+        return (
+          p('M11 33 20 10H52L61 33', n, dark, 3) +
+          p('M10 20H62Q66 20 66 25V49Q66 54 61 54H11Q6 54 6 49V25Q6 20 10 20Z', c) +
+          p('M6 31V24Q6 20 10 20H17V16H29V20H62Q66 20 66 24V31Z', '#f1e8d7') +
+          dot(36, 37, 14, milk, dark) +
+          dot(36, 37, 10, '#344454', dark) +
+          dot(33, 34, 3, '#c6ebf7') +
+          p('M54 26h5', n, dark, 3.5)
+        );
+      case 10:
+        return (
+          p('M16 40Q6 5 37 10Q60 12 55 32', n, dark, 3) +
+          p('M44 24Q35 4 46 8L50 19Q53 2 60 10L56 20Q71 11 67 24L50 30Z', green) +
+          p('M11 48Q25 14 46 23Q62 33 49 46Q42 55 15 56Q8 57 11 48Z', c) +
+          p('M27 30 32 37M37 52 33 46M18 42 22 45', n, '#924d2f') +
+          dot(46, 36, 3, milk)
+        );
+      case 11:
+        return (
+          [0, 1]
+            .map((x) =>
+              transform(
+                x ? 'translate(72 0) scale(-1 1)' : 'translate(0 0)',
+                p('M36 35C24 29 20 12 6 11Q0 23 11 30Q6 42 19 42Q20 54 36 49Z', c) +
+                  stripe('M11 30 21 34M19 42 24 42', 3),
+              ),
+            )
+            .join('') + star(36, 40, 1.02)
+        );
+    }
+  }
+  function setArt(brown, id, hue) {
+    const hatTransforms = [
+      'translate(4 3) scale(.41)',
+      'translate(13 -5) scale(.64)',
+      'translate(13 -3) scale(.62)',
+      'translate(12 -2) scale(.66)',
+      'translate(16 -3) scale(.55)',
+      'translate(16 -4) scale(.54)',
+    ];
+    const body = transform('translate(19 34) scale(.475)', themedArt(0, id, hue));
+    const head = transform('translate(11 4) scale(.695)', face(brown, id === 7 ? 6 : -1));
+    return wrap(body + head + transform(hatTransforms[id - 6], themedArt(1, id, hue)));
+  }
+  function newMoveArt(i) {
+    const brown = [10, 11, 15].includes(i),
+      fill = brown ? '#e5a57e' : '#fffdfa';
+    const head = (tx, mode) => transform(tx, face(brown, mode));
+    const accent = (path) => p(path, 'none', '#ee8247', 3);
+    const paw = (x, y, angle, fur = fill) =>
+      transform(
+        'translate(' + x + ' ' + y + ') rotate(' + angle + ')',
+        '<ellipse rx="6.5" ry="9.8" fill="' + fur + '"/>',
+      );
+    switch (i) {
+      case 9:
+        return (
+          head('translate(7 -2) scale(.8)', 4) +
+          paw(29, 48, 24) +
+          paw(43, 48, -24) +
+          accent('M35 9V3M27 11l-4-5M43 11l4-5') +
+          sparkle(55, 47, 0.68)
+        );
+      case 10:
+        return (
+          paw(21, 50, 19) +
+          paw(51, 50, -19) +
+          head('translate(4 8) scale(.89 .78)', 6) +
+          accent('M4 13v12l-3-4M67 13v12l3-4') +
+          p('M27 8q9-4 18 0', 'none', '#cc784e', 2.5)
+        );
+      case 11:
+        return (
+          paw(30, 52, 53, '#713f31') +
+          paw(48, 51, -52, '#713f31') +
+          head('translate(16 -1) scale(.75) rotate(12 36 34)', 2) +
+          paw(54, 44, 42) +
+          paw(16, 37, 114) +
+          accent('M3 16h13M10 23H2M3 50h11')
+        );
+      case 12:
+        return (
+          head('translate(7 0) scale(.8)', 6) +
+          paw(10, 42, -29) +
+          paw(62, 42, 29) +
+          accent('M3 19 8 14 13 19M8 14v11M59 19l5-5 5 5M64 14v11')
+        );
+      case 13:
+        return (
+          head('translate(6 2) scale(.84) rotate(-9 36 35)', 3) +
+          p('M16 38l-2 5m7-5-2 5M49 34l-2 5m7-5-2 5', 'none', '#e36768', 2.3) +
+          paw(27, 45, -14) +
+          paw(41, 43, 14)
+        );
+      case 14:
+        return (
+          head('translate(-1 7) scale(.8) rotate(8 36 35)', 6) +
+          paw(43, 47, 69) +
+          p('M55 28C31 12 50 5 55 15C62 5 79 16 55 28Z', '#ff7580', '#cb4858', 1.85) +
+          accent('M49 33l3-3m7 7 4-2')
+        );
+      case 15:
+        return (
+          head('translate(8 1) scale(.8) rotate(18 36 35)', 4) +
+          paw(18, 48, 64) +
+          paw(46, 53, 64) +
+          accent('M5 25Q3 32 6 37M61 45q5-4 6-10') +
+          p('M52 11l5-7 6 7h-4v7h-4v-7Z', '#f9b053', 'none')
+        );
+      case 16:
+      case 17: {
+        const high = i === 16;
+        const pair =
+          transform('translate(-1 12) scale(.51) rotate(-10 36 35)', face(false, 4)) +
+          transform('translate(36 12) scale(.51) rotate(10 36 35)', face(true, high ? 4 : 2));
+        return (
+          pair +
+          p('M13 41Q10 57 24 53L28 44', '#fffdfa') +
+          p('M59 41Q62 57 48 53L44 44', '#e5a57e') +
+          (high
+            ? paw(30, 38, 19, '#fffdfa') + paw(42, 38, -19, '#e5a57e') + sparkle(36, 13, 1)
+            : paw(28, 46, -64, '#fffdfa') + paw(44, 46, 64, '#e5a57e') + accent('M27 57q9 4 18 0'))
+        );
+      }
+    }
+  }
+  Object.assign(Toy, { icon, portrait, actionArt, lookArt, setArt });
 })();

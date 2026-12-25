@@ -11,7 +11,7 @@
   --peach: #fff0e8;
   --border: #eee4d9;
   --gap: clamp(14px, 2vw, 32px);
-  --side: clamp(326px, 25vw, 388px);
+  --side: clamp(334px, 26vw, 410px);
   --left: calc(100vw - var(--side) - 3 * var(--gap));
   --bottom: clamp(16px, 3.2vh, 42px);
   --panel-pad: clamp(18px, 1.7vw, 26px);
@@ -29,7 +29,8 @@ body {
 body,
 button,
 a {
-  font-family: ui-rounded, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family:
+    ui-rounded, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
   color: var(--ink);
 }
 body {
@@ -332,11 +333,17 @@ h2 [data-icon] svg {
 }
 #categories button {
   flex: 1;
+  gap: 2px;
   font-weight: 650;
   font-size: 16px;
   color: var(--hint);
   position: relative;
   padding: 4px 4px 13px;
+}
+#categories svg {
+  color: #e9784c;
+  width: 17px;
+  height: 17px;
 }
 #categories button[aria-pressed='true'] {
   color: var(--ink);
@@ -353,12 +360,24 @@ h2 [data-icon] svg {
 }
 #outfits {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(80px, 1fr));
-  min-height: 164px;
-  max-height: 285px;
-  flex: 1 0 auto;
-  gap: 10px;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-height: 215px;
+  max-height: 332px;
+  flex: 1 0 0;
+  gap: 8px;
+}
+@media (min-width: 901px) {
+  #outfits.sets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  #outfits.sets button > svg {
+    height: 75%;
+    width: 91%;
+    max-width: 104px;
+  }
 }
 #outfits button {
   position: relative;
@@ -367,13 +386,14 @@ h2 [data-icon] svg {
   border: 2px solid transparent;
   flex-direction: column;
   gap: 4px;
-  font-size: 13px;
+  font-size: clamp(12px, 0.92vw, 14px);
   font-weight: 600;
   min-height: 0;
-  padding: 6px 2px 8px;
+  white-space: nowrap;
+  padding: 5px 1px 6px;
 }
 #outfits button > svg {
-  width: 68%;
+  width: 79%;
   max-width: 73px;
   height: clamp(46px, 7.17vh, 73px);
   flex: 0 1 auto;
@@ -544,9 +564,23 @@ button[aria-pressed='false'] .badge {
   padding: 11px 15px 11px 17px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: min(49.5vw, 775px);
-  min-width: min(650px, var(--left));
+  gap: 9px;
+  width: min(61vw, 930px);
+  min-width: min(770px, var(--left));
+}
+.step {
+  flex: 0 0 32px;
+  height: 44px;
+  border-radius: 13px;
+  color: #b75232;
+  background: #ffede1;
+}
+.step:disabled {
+  background: transparent;
+  color: #ae8b76;
+}
+#prev-moves svg {
+  transform: rotate(180deg);
 }
 .transport {
   border-right: 1px solid #e9dccd;
@@ -594,12 +628,27 @@ button[aria-pressed='false'] .badge {
   transform: translateX(8px);
 }
 #moves {
+  position: relative;
   flex: 1;
+  min-width: 0;
+  --slots: 9;
+  --spacing: 4px;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 5px;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--spacing)) / var(--slots) - var(--spacing));
+  gap: var(--spacing);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#moves button:focus-visible,
+#outfits button:focus-visible {
+  outline-offset: -3px;
 }
 #moves button {
+  scroll-snap-align: start;
+  white-space: nowrap;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -732,9 +781,8 @@ dialog::backdrop {
     min-height: 30px;
   }
   #outfits {
-    gap: 8px;
-    min-height: 158px;
-    grid-template-rows: repeat(2, minmax(74px, 1fr));
+    gap: 6px;
+    min-height: 198px;
   }
   #outfits button {
     gap: 2px;
@@ -771,7 +819,8 @@ dialog::backdrop {
     padding: 8px;
   }
   #moves {
-    gap: 1px;
+    --spacing: 2px;
+    --slots: 6;
   }
   .transport {
     padding: 0 10px 0 4px;
@@ -891,13 +940,18 @@ dialog::backdrop {
     grid-row: 3;
     min-height: 0;
     display: grid;
-    grid-template-columns: repeat(6, minmax(76px, 1fr));
+    grid-template-columns: none;
+    grid-auto-columns: minmax(83px, 1fr);
+    grid-auto-flow: column;
     grid-template-rows: 87px;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     gap: 9px;
   }
   #outfits button {
+    scroll-snap-align: start;
     gap: 3px;
     padding: 4px 0;
     font-size: 12px;
@@ -929,7 +983,7 @@ dialog::backdrop {
     height: 55px;
   }
   #motion-bar {
-    width: min(var(--left), 620px);
+    width: min(var(--left), 680px);
     min-width: auto;
     border-radius: 21px;
     gap: 6px;
@@ -949,7 +1003,12 @@ dialog::backdrop {
     gap: 3px;
   }
   #moves {
-    gap: 2px;
+    --spacing: 2px;
+    --slots: 6;
+  }
+  .step {
+    flex-basis: 29px;
+    height: 40px;
   }
   #moves button {
     font-size: 12px;
@@ -1015,7 +1074,8 @@ dialog::backdrop {
     padding: 6px;
   }
   #moves {
-    gap: 1px;
+    --slots: 4;
+    --spacing: 3px;
   }
   #moves svg {
     height: 29px;
@@ -1031,7 +1091,7 @@ dialog::backdrop {
     padding-right: 5px;
   }
   #outfits {
-    grid-template-columns: repeat(6, calc((100% - 32px) / 4.34));
+    grid-auto-columns: max(68px, calc((100% - 32px) / 4.34));
     gap: 8px;
   }
   .badge {
