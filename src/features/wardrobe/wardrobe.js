@@ -13,19 +13,26 @@ export function fitWardrobe(b) {
   const tunicHem = b.outfit === 6 || b.outfit === 9 || b.outfit === 10;
   // Without a hem, the seated paws can tuck in level with the toes.
   const tucked = b.outfit ? 0 : seat;
-  const offset = b.outfit === 11 ? 0.121 : tunicHem ? 0.066 : 0;
+  const offset = b.outfit === 11 ? 0.046 : tunicHem ? 0.066 : 0;
   for (const arm of b.arms) {
     arm.socket.scale.z = 1 - 0.233 * tucked;
     arm.socket.position.z = seat * (skirt || tunicHem ? 0.15 : b.outfit ? 0.128 : 0.07);
+    // On the classic look the belly overlaps the relaxed paws. Keep cuffs
+    // and the hand carrying a fan forward even when changing a paused pose.
+    if (!b.outfit && !(b.holdsFan && arm === b.arms[b.index])) {
+      arm.socket.position.z -= 0.262 * arm.relaxed;
+    }
     // Ease the paws out around wide hems only as the shoulders swing down.
     const { x, z } = arm.pivot.quaternion;
     const resting = clamp(1.7 - 16 * (x * x + z * z));
+    if (b.outfit === 11) arm.socket.position.z += 0.101 * arm.relaxed;
     arm.socket.position.x =
       arm.side *
       ((b.outfit ? 0.026 : 0) + resting * offset) *
       (1 - seat) *
       (1 - (b.motion?.linked ?? 0));
     arm.sleeve.scale.y = 1 - 0.135 * seat;
+    arm.sleeve.position.y = b.outfit === 11 ? -0.024 * arm.relaxed : 0;
   }
   const extension = seat * (skirt ? 0.471 : tunicHem ? 0.4 : b.outfit ? 0.327 : 0.299);
   for (const [j, leg] of b.legs.entries()) {
@@ -58,6 +65,8 @@ export function wardrobe(b, choices) {
   ])
     clear(item);
   const [[suit, fabric], [hatId, hatColor], [accessory, accent]] = choices;
+  b.fitOutlines(suit !== 0);
+  b.holdsFan = accessory === 6;
   dress(b, suit, palette[fabric], accessory);
   hat(b, hatId, palette[hatColor]);
   extra(b, accessory, palette[accent]);

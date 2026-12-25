@@ -338,8 +338,8 @@ function carrot(parent, color, size = 1) {
 }
 function fan(p, color, side) {
   const handle = group(p);
-  box(handle, cocoa, 0, 0.147, 0, 0.046, 0.51, 0.044, 0.017);
-  ball(handle, gold, 0, -0.111, 0, 0.034);
+  box(handle, cocoa, 0, 0.177, 0, 0.046, 0.45, 0.044, 0.017);
+  ball(handle, gold, 0, -0.047, 0, 0.027);
   const face = group(handle, 0, 0.469, 0);
   ball(face, felt(tint(color, 0.676)), 0, 0, 0, 0.248, 0.244, 0.027);
   mesh(face, new T.TorusGeometry(0.246, 0.022, 10, 40), felt(color));
@@ -369,7 +369,7 @@ function fan(p, color, side) {
     // remains upright even when the arm swings through a complete arc.
     const arm = b.arms[b.index],
       pivot = arm.pivot;
-    const pos = handle.position.set(0, -0.482, 0.133);
+    const pos = handle.position.set(0, -0.467, 0.137);
     pos
       .multiply(pivot.scale)
       .applyQuaternion(pivot.quaternion)

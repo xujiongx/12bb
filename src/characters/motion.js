@@ -48,9 +48,11 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     lean = 0,
     stretch = 1,
     rock = 0;
+  // A relaxed paw ends beside the belly. Each row is a direction followed
+  // by optional shoulder offsets (lateral, forward) and reach.
   const arms = [
-      [-0.155, -0.94, 0.28],
-      [0.155, -0.94, 0.28],
+      [-0.206, -0.94, 0.078, 0.548, 0.173, 0.765],
+      [0.206, -0.94, 0.078, 0.548, 0.173, 0.765],
     ],
     feet = [0, 0];
   const outer = b.index,
@@ -58,15 +60,23 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
   if (id === 0) {
     tilt = -s * 0.027 + 0.019 * breath;
     nod = -0.028 + breath * 0.016;
-    arms[outer][0] = s * (0.176 + 0.029 * breath);
+    arms[outer][0] = s * (0.209 + 0.023 * breath);
   }
   if (id === 1) {
     const k = sin(wave * 1.53),
       l = sin(wave * 0.764);
-    tilt = 0.087 * s + 0.033 * l;
+    tilt = 0.072 * s + 0.028 * l;
     roll = -0.018 * s;
     nod = -0.038 + 0.042 * l;
-    arms[outer] = [s * (0.844 - 0.059 * k), 0.263 + 0.364 * k, 0.452 + 0.128 * l];
+    // The waving paw arcs out from below the cheek. Keep the sleeve on the shoulder.
+    arms[outer] = [
+      s * (0.948 - 0.056 * k),
+      0.267 + 0.348 * k,
+      0.213 + 0.072 * l,
+      0.548,
+      0.127,
+      1.075,
+    ];
     hop = 0.028 * (1 + l);
     if (l > 0.82 && k < -0.24) wink = outer;
     smile = true;
@@ -165,7 +175,6 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     arms[0] = [0.115, -0.87, 0.515];
     arms[1] = [-0.115, -0.87, 0.515];
   }
-  // Each arm can also specify a shoulder offset (lateral, forward) and reach.
   if (id === 9) {
     const t = (phase * 1.68) % 1;
     const clap = pulse(t, 0.08, 0.4, 0.56, 0.95);
@@ -275,12 +284,12 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     smile = release > 0.23;
     pout = purse > 0.34;
     arms[outer] = [
-      s * (0.18 - 0.59 * purse + 0.616 * release),
-      -0.833 + 1.35 * purse + 1.25 * release,
+      s * (0.18 - 0.56 * purse + 0.616 * release),
+      -0.833 + 1.168 * purse + 1.25 * release,
       0.32 + 0.6 * purse + 0.34 * release,
       0.558 - 0.123 * purse + 0.077 * release,
       0.16 + 0.326 * purse + 0.127 * release,
-      0.91 + 0.61 * purse + 0.15 * release,
+      0.91 + 0.57 * purse + 0.15 * release,
     ];
     arms[inner] = [-s * (0.25 + 0.4 * release), -0.87, 0.25];
   }
@@ -382,10 +391,15 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
   // Compress the torso around its base without distorting the face or headwear.
   const seat = target.seated;
   b.body.scale.set(1 + 0.104 * seat, 1 - 0.184 * seat, 1 + 0.17 * seat);
-  b.body.position.y = -0.49 - 0.15 * seat;
-  b.neck.scale.set(1, 1, 1).divide(b.body.scale);
-  b.neck.position.y = 1.407 + 0.012 * breath;
+  b.body.position.y = -0.49 - mix(0.038, 0.15, seat);
+  // Nest the cheeks over the shoulders. In a seated pose the shorter torso
+  // already brings the chin down, so keep the seated head and collar higher.
+  const neckHeight = mix(1.344, 1.407, seat) + 0.008 * breath;
+  b.neck.position.y = b.body.position.y + b.body.scale.y * neckHeight;
+  b.bib.position.y = neckHeight - mix(0.27, 0.275, seat);
   b.neck.rotation.set(target.nod, target.rock * -0.43, target.tilt, 'YXZ');
+  // Let the band follow the underside of the jaw when the chin lifts.
+  b.bib.rotation.set(clamp(target.nod, -0.26, 0.1) * 0.85, 0, target.tilt * 0.8);
   const pt = (time + b.index * 1.39) % 4.241;
   const blinkAmount = smooth(1 - abs(pt - 4.03) / 0.114);
   const close = blink || sleepy || blinkAmount > 0.83;
@@ -407,7 +421,9 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     const arm = b.arms[j];
     const raised = id === 1 && j === outer;
     const [dx, dy, dz, shoulder, forward, reach] = arms[j];
-    const length = reach ?? (id === 8 ? 1.3 : id === 0 || (id === 1 && !raised) ? 0.848 : 1);
+    const relaxed = id === 0 || (id === 1 && !raised);
+    arm.relaxed = mix(arm.relaxed, relaxed ? 1 : 0, blend);
+    const length = reach ?? (id === 8 ? 1.3 : 1);
     arm.pivot.scale.y = mix(arm.pivot.scale.y, length, blend);
     const flick = target.hop * 0.21 - target.tuck * 0.16 + 0.015 * breath;
     b.ears[j].rotation.z = arm.side * flick;
@@ -418,19 +434,23 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     // Bring the shoulders forward when the paws meet over the chest.
     arm.pivot.position.z = mix(
       arm.pivot.position.z,
-      forward ?? (id === 8 ? 0.275 : id === 4 ? 0.403 : id === 6 ? 0.33 : raised ? 0.172 : 0.153),
+      forward ?? (id === 8 ? 0.275 : id === 4 ? 0.403 : id === 6 ? 0.33 : 0.153),
       blend,
     );
     arm.pivot.position.x = mix(
       arm.pivot.position.x,
       arm.side *
         (shoulder ??
-          (id === 8 ? 0.296 : id === 4 ? 0.455 : id === 6 ? 0.45 : raised ? 0.658 : 0.563)),
+          (id === 8 ? 0.296 : id === 4 ? 0.455 : id === 6 ? 0.45 : 0.563)),
       blend,
     );
-    arm.pivot.position.y = 1.004 - 0.082 * seat;
+    arm.pivot.position.y = mix(
+      arm.pivot.position.y,
+      raised ? 0.982 - 0.045 * dir.y : 1.004 - 0.082 * seat,
+      blend,
+    );
     const leg = b.legs[j];
-    leg.hip.position.x = leg.side * (0.309 + 0.307 * seat);
+    leg.hip.position.x = leg.side * mix(0.345, 0.616, seat);
     leg.hip.rotation.x = mix(leg.hip.rotation.x, feet[j] - target.tuck, blend);
     leg.foot.rotation.x = -leg.hip.rotation.x * 0.49;
     leg.hip.rotation.z = leg.side * (0.041 + target.hop * 0.204 + 0.17 * seat);
@@ -446,8 +466,8 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
       p.y = mix(p.y, y * cos(a) + z * sin(a), target.stride);
       p.z = mix(p.z, z * cos(a) - y * sin(a), target.stride);
     }
-    leg.foot.scale.set(1 - 0.18 * seat, 1, 1 - 0.16 * seat);
-    leg.thigh.scale.set(0.217 - 0.038 * seat, 0.209 - 0.036 * seat, 0.225 + 0.041 * seat);
+    leg.foot.scale.set(mix(0.88, 0.82, seat), 1, 1 - 0.16 * seat);
+    leg.thigh.scale.set(mix(0.192, 0.179, seat), 0.209 - 0.036 * seat, 0.225 + 0.041 * seat);
     leg.cuff.scale.setScalar(1 - 0.26 * seat);
     leg.cuff.rotation.x = -1.25 * seat;
     leg.cuff.position.y = -0.057 * seat;
@@ -470,7 +490,7 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
       const distance = 0.21 + flash * 0.115;
       star.position.set(
         (high ? -b.originX : 0) + side * distance,
-        (high ? 1.47 : 0.72) + (side ? -0.13 : distance),
+        (high ? 1.432 : 0.682) + (side ? -0.13 : distance),
         high ? 0.957 : 1.115,
       );
       star.rotation.z = 0.65 * side + 0.3 * flash;
@@ -514,7 +534,7 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
       o.castShadow = false;
       o.position.set(
         s * (0.093 + 1.162 * (2 * f - f * f)),
-        1.556 + 0.989 * f * f + 0.083 * sin(f * PI + j),
+        1.426 + 0.989 * f * f + 0.083 * sin(f * PI + j),
         1.257 + 0.124 * f,
       );
       o.rotation.set(0.12, s * 0.23, -s * (0.256 + 0.144 * sin(TAU * f)));

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Mesh } from 'three';
+import { Box3, Mesh, Vector3 } from 'three';
 import { makeBear } from '../../src/characters/bears.js';
 import { names, chooseAction, toggleSync } from '../../src/characters/actions.js';
 import { pose, turnBear } from '../../src/characters/motion.js';
@@ -90,12 +90,72 @@ test('单独动作保留另一只的进度，同步沿用当前角色，双人�
   }
 });
 
+function testBear(actor) {
+  const bear = makeBear(actor);
+  // Stage normally adds three shadow meshes with browser-generated textures.
+  bear.shade = new Mesh();
+  bear.feetShadow = [new Mesh(), new Mesh()];
+  return bear;
+}
+
+test('待机时肩顶贴住下巴，坐姿保留三视图比例和头部尺寸', () => {
+  for (const actor of [0, 1]) {
+    const bear = testBear(actor);
+    wardrobe(bear, classicLook());
+    const face = bear.head.getObjectByName('脸颊与额头');
+    for (const t of [0, 0.65, 1.3, 1.95]) {
+      for (const move of ['待机', '坐好']) {
+        pose(bear, names.indexOf(move), t, t, 0, 0, true, true);
+        fitWardrobe(bear);
+        bear.root.updateMatrixWorld();
+        const bounds = new Box3().setFromObject(face, true);
+        const chin = bear.head.getWorldPosition(new Vector3()).y;
+        const ratio = chin / (bounds.max.x - bounds.min.x);
+        assert.ok(bear.head.getWorldScale(new Vector3()).distanceTo(new Vector3(1, 1, 1)) < 1e-6);
+        for (const leg of bear.legs) {
+          assert.ok(Math.abs(new Box3().setFromObject(leg.foot, true).min.y) < 0.01);
+        }
+        if (move === '坐好') {
+          assert.ok(ratio > 0.33 && ratio < 0.38);
+        } else {
+          assert.ok(ratio > 0.46 && ratio < 0.52);
+          for (const arm of bear.arms) {
+            const paw = new Box3().setFromObject(arm.paw, true);
+            assert.ok(paw.max.y > chin && paw.min.y > chin * 0.4);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('布布穿衣和恢复原色时保留下巴描边，暂停时持扇手随配件还原', () => {
+  const bear = testBear(1);
+  pose(bear, 0, 0, 0, 0, 0, true, true);
+  wardrobe(bear, classicLook());
+  const chin = bear.head.getObjectByName('脸颊与额头').getObjectByName('轮廓');
+  const base = chin.material;
+  const rest = bear.arms[1].socket.position.z;
+  wardrobe(bear, wearSet(sets[0]));
+  assert.equal(chin.material, base);
+  wardrobe(bear, wearSet(sets[5]));
+  assert.equal(chin.material, base);
+  assert.equal(bear.torso.visible, false);
+  const fan = classicLook();
+  fan[2] = [6, 0];
+  wardrobe(bear, fan);
+  assert.equal(chin.material, base);
+  assert.equal(bear.arms[0].socket.position.z, rest);
+  assert.ok(bear.arms[1].socket.position.z > rest);
+  wardrobe(bear, classicLook());
+  assert.equal(chin.material, base);
+  assert.equal(bear.torso.visible, true);
+  assert.equal(bear.arms[1].socket.position.z, rest);
+});
+
 test('实际骨骼可播放全部动作，双人转向保持间距，坐姿还原时清理配件', () => {
   for (const actor of [0, 1]) {
-    const bear = makeBear(actor);
-    // Stage normally adds three shadow meshes with browser-generated textures.
-    bear.shade = new Mesh();
-    bear.feetShadow = [new Mesh(), new Mesh()];
+    const bear = testBear(actor);
     const x = actor ? 1.134 : -1.134;
     bear.root.position.x = x;
     wardrobe(bear, wearSet(sets[0]));

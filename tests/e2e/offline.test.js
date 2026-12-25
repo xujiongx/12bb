@@ -58,6 +58,7 @@ test('offline Chrome build', async (t) => {
   }
 
   await scenario('dress both bears, capture a photo and visit the studio', 'wardrobe', wardrobe);
+  await scenario('chin outlines survive waving and removing outfits', 'wardrobe', chinOutlines);
   await scenario('play both references and export the demo', 'studio', playback);
   await scenario('paste, validate, undo, append and copy dialogue', 'studio', scripts, {
     viewport: { width: 390, height: 844 },
@@ -110,6 +111,54 @@ async function wardrobe(p) {
   await p.goForward();
   await visiblePage(p, 'studio');
   assert.equal(await line.inputValue(), '布布，你的新衣服真可爱！');
+}
+
+async function chinOutlines(p) {
+  await p.waitForFunction(() => !!window.workspace);
+  const samples = await p.evaluate(() => {
+    const { stage, state, apply, draw } = window.workspace;
+    state.choices[0] = [[11, 1], [6, 1], [6, 0]];
+    state.choices[1] = [[11, 2], [3, 2], [0, 0]];
+    apply(0);
+    apply(1);
+    state.paused = true;
+    Object.assign(stage, { pitch: 0.038, yaw: 0.4, zoom: 1.085 });
+    stage.resize();
+    const { canvas, cam, scale, dpr } = stage;
+    // Follow the projected chin as each bear tilts. Search the middle third
+    // of the jaw for dark ink, allowing its height to vary across columns.
+    const strip = new OffscreenCanvas(scale * dpr * 0.7, scale * dpr * 0.22);
+    const { width, height } = strip;
+    const ctx = strip.getContext('2d', { willReadFrequently: true });
+    ctx.globalCompositeOperation = 'copy';
+    function sample(move, time) {
+      Object.assign(state, { time, moves: [move, move], phase: [time, time] });
+      draw();
+      return stage.bears.map(({ head, root }) => {
+        const chin = head.getWorldPosition(head.position.clone()).project(cam);
+        const x = Math.round((canvas.width * (1 + chin.x) - width) / 2);
+        const y = Math.round((canvas.height * (1 - chin.y) - height) / 2);
+        ctx.drawImage(canvas, -x, -y);
+        const { data } = ctx.getImageData(0, 0, width, height);
+        const columns = new Set();
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] < 145 && data[i + 1] < 90 && data[i + 2] < 90 && data[i + 3] > 235)
+            columns.add((i / 4) % width);
+        }
+        return { bear: root.name, move, time, coverage: columns.size / width };
+      });
+    }
+    const dressed = [...sample(1, 0.28), ...sample(1, 0.81)];
+    for (const i of [0, 1]) {
+      state.choices[i] = [[0, 0], [0, 0], [0, 0]];
+      apply(i);
+    }
+    const turned = sample(1, 0.81);
+    stage.reset();
+    return [...dressed, ...turned, ...sample(0, 0.2), ...sample(8, 0.5)];
+  });
+  for (const { bear, move, time, coverage } of samples)
+    assert.ok(coverage > 0.95, `${bear} move ${move} at ${time}s: chin coverage ${coverage}`);
 }
 
 async function playback(p) {

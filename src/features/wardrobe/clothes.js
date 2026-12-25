@@ -390,9 +390,39 @@ function apron(b, m, trim, white) {
 function starDress(b, m, trim, white, accessory) {
   const p = b.clothes,
     gold = '#ffcd59';
-  contour(loft(p, m, jacket, 2.15), 0.012);
-  sleeves(b, m, false, white);
-  for (const arm of b.arms) ball(arm.sleeve, m, 0, -0.042, 0, 0.224, 0.19, 0.221);
+  // Close the lining under the flounces, above the feet. The full-length
+  // jacket and belly would both protrude below this shorter hem.
+  const bodice = [
+    [0.354, 0, 0],
+    [0.361, 0.499, 0.424],
+    [0.438, 0.653, 0.546],
+    ...jacket.slice(4),
+  ];
+  contour(loft(p, m, bodice, 2.15), 0.012);
+  // A single gathered sleeve keeps the cap and the cuff joined as the arm turns.
+  for (const { sleeve } of b.arms) {
+    contour(
+      loft(
+        sleeve,
+        m,
+        [
+          [-0.234, 0.152, 0.155],
+          [-0.218, 0.182, 0.185],
+          [-0.177, 0.184, 0.189],
+          [-0.11, 0.204, 0.208],
+          [-0.022, 0.205, 0.208],
+          [0.074, 0.17, 0.174],
+          [0.134, 0.099, 0.103],
+          [0.157, 0, 0],
+        ],
+        2,
+        36,
+        24,
+      ),
+      0.013,
+    );
+    ring(sleeve, white, -0.203, 0.184, 0.188, 0.014);
+  }
   // Two flounces with a wavy top layer. Each fold dips slightly below its star.
   const ruffle = (material, height, flare, wave) => {
     const rows = [
@@ -402,35 +432,40 @@ function starDress(b, m, trim, white, accessory) {
       [height + 0.114, flare - 0.02, flare - 0.126],
       ...(material === white
         ? [
-            [0.507, 0.76, 0.653],
-            [0.603, 0.671, 0.579],
-            [0.69, 0.58, 0.516],
+            [0.529, 0.715, 0.618],
+            [0.6, 0.667, 0.574],
+            [0.651, 0.58, 0.516],
           ]
         : [
-            [0.661, 0.726, 0.638],
-            [0.795, 0.689, 0.6],
-            [0.8, 0.62, 0.53],
+            [0.627, 0.727, 0.636],
+            [0.728, 0.692, 0.607],
+            [0.747, 0.62, 0.53],
           ]),
     ];
-    contour(
-      loft(p, material, rows, 2.15, 96, 22, ([x, y, z], a) => {
-        const k = clamp((0.76 - y) / 0.32),
-          r = 1 + k * 0.028 * Math.cos(10 * a);
-        return [x * r, y - wave * k * Math.cos(10 * a), z * r];
-      }),
-      0.01,
-    );
+    const flounce = loft(p, material, rows, 2.15, 120, 30, ([x, y, z], a) => {
+      const k = clamp((0.718 - y) / 0.273),
+        r = 1 + k * 0.022 * Math.cos(10 * a);
+      return [x * r, y - wave * k * Math.cos(10 * a), z * r];
+    });
+    if (material === white) contour(flounce, 0.013);
+    return flounce;
   };
-  ruffle(white, 0.277, 0.843, 0.018);
-  ruffle(m, 0.382, 0.851, 0.048);
-  belt(p, trim, jZ, 0.788, 0.117, 0.05);
-  belt(p, gold, jZ, 0.752, 0.029, 0.067);
+  ruffle(white, 0.314, 0.772, 0.023);
+  const skirt = ruffle(m, 0.409, 0.795, 0.042);
+  belt(p, trim, jZ, 0.731, 0.102, 0.042);
+  belt(p, gold, jZ, 0.706, 0.026, 0.058);
+  // Place each star on the actual fold in dress space before the first render.
+  const ray = new T.Raycaster();
   for (let i = 0; i < 10; i++) {
     if (i === 5) continue;
     const a = (i * TAU) / 10;
-    const gem = group(p);
-    gem.rotation.y = a;
-    star(gem, gold, 0, 0.494, 0.734 + 0.104 * Math.sin(a) ** 2, 0.082).rotation.x = -0.374;
+    ray.ray.origin.set(Math.sin(a), 0.514, Math.cos(a));
+    ray.ray.direction.set(-Math.sin(a), 0, -Math.cos(a));
+    const [hit] = ray.intersectObject(skirt, false);
+    const gem = star(p, gold, 0, 0, 0, 0.073);
+    gem.position.copy(hit.point).addScaledVector(hit.normal, 0.002);
+    const { x, y, z } = hit.normal;
+    gem.rotation.set(-Math.atan2(y, Math.hypot(x, z)), Math.atan2(x, z), 0, 'YXZ');
   }
   // The accessory can replace the dress's brooch without clipping it.
   if ([3, 4, 5, 7, 9].includes(accessory)) return;
@@ -439,8 +474,12 @@ function starDress(b, m, trim, white, accessory) {
   moon.bezierCurveTo(-0.164, 0.175, -0.192, -0.143, 0.018, -0.14);
   moon.quadraticCurveTo(0.119, -0.14, 0.139, -0.044);
   moon.bezierCurveTo(-0.016, -0.116, -0.072, 0.065, 0.056, 0.13);
+  const brooch = group(p, 0, 0.81, 0.629);
+  ball(brooch, gold, -0.062, -0.019, -0.024, 0.046, 0.051, 0.039, 16);
+  brooch.rotation.x = -0.24;
+  brooch.scale.setScalar(0.86);
   mesh(
-    p,
+    brooch,
     new T.ExtrudeGeometry(moon, {
       depth: 0.027,
       bevelSegments: 2,
@@ -448,24 +487,21 @@ function starDress(b, m, trim, white, accessory) {
       bevelThickness: 0.006,
     }),
     gold,
-    0,
-    0.839,
-    0.649,
   );
-  star(p, ivory, 0.081, 0.899, 0.659, 0.049);
+  star(brooch, ivory, 0.081, 0.06, 0.01, 0.049);
   for (const s of [-1, 1])
     piping(
       p,
       ivory,
       jZ,
       [
-        [0, 0.873],
-        [0.19 * s, 0.889],
-        [0.349 * s, 0.988],
-        [0.406 * s, 1.136],
+        [0, 0.837],
+        [0.155 * s, 0.872],
+        [0.289 * s, 0.976],
+        [0.359 * s, 1.133],
       ],
-      0.018,
-      0.035,
+      0.015,
+      0.021,
     );
 }
 const costumes = [yukata, pajamas, baseball, trench, apron, starDress];
@@ -475,6 +511,8 @@ export function dress(b, index, color, accessory) {
     trim = felt(shade(color, 0.76), true),
     white = felt(ivory, true);
   b.outfit = index;
+  b.torso.visible = index !== 11;
+  b.tail.position.z = index === 11 ? -0.695 : -0.588;
   b.bib.visible = b.white && !index;
   if (index === 0) return;
   if (index >= 6) return costumes[index - 6](b, m, trim, white, accessory);

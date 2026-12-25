@@ -104,7 +104,7 @@ export function extra(b, index, color) {
   if (index === 1 || index === 2) {
     const g = b.glasses;
     for (let s of [-1, 1]) {
-      const lens = group(g, s * 0.38, 0.655, 0.965);
+      const lens = group(g, s * 0.38, 0.634, 0.965);
       lens.rotation.y = s * 0.241;
       const rim = mesh(lens, new T.TorusGeometry(0.249, 0.022, 12, 50), frame);
       if (index === 2) {
@@ -125,8 +125,8 @@ export function extra(b, index, color) {
         g,
         frame,
         [
-          [s * 0.618, 0.655, 0.903],
-          [s * 0.837, 0.64, 0.654],
+          [s * 0.618, 0.634, 0.903],
+          [s * 0.837, 0.626, 0.654],
           [s * 0.97, 0.6, 0.372],
           [s * 1.033, 0.568, 0.031],
           [s * 1.021, 0.431, -0.119],
@@ -138,9 +138,9 @@ export function extra(b, index, color) {
       g,
       frame,
       [
-        [-0.142, 0.668, 1.024],
-        [0, 0.716, 1.042],
-        [0.142, 0.668, 1.024],
+        [-0.142, 0.647, 1.024],
+        [0, 0.695, 1.042],
+        [0.142, 0.647, 1.024],
       ],
       0.018,
     );
@@ -164,9 +164,9 @@ export function extra(b, index, color) {
     box(bag, shade(color, 0.81), 0, 0.059, 0.08, 0.51, 0.202, 0.092, 0.044);
     flower(bag, 0, -0.012, 0.139, 0.083, ivory, lemon);
   } else if (index === 4) {
-    ring(p, felt(color, true), 1.091, 0.573, 0.55, 0.118);
-    box(p, felt(color, true), 0.213, 0.928, 0.616, 0.225, 0.422, 0.081, 0.04).rotation.z = 0.236;
+    ring(p, felt(color, true), 1.027, 0.602, 0.555, 0.117);
+    box(p, felt(color, true), 0.213, 0.864, 0.616, 0.225, 0.422, 0.081, 0.04).rotation.z = 0.236;
     for (let i = 0; i < 4; i++)
-      ball(p, ivory, 0.172 + i * 0.052, 0.711 + i * 0.013, 0.624, 0.023, 0.061, 0.022, 14);
-  } else if (index === 5) bow(p, 0, 1.004, 0.622, 0.928, color);
+      ball(p, ivory, 0.172 + i * 0.052, 0.647 + i * 0.013, 0.624, 0.023, 0.061, 0.022, 14);
+  } else if (index === 5) bow(p, 0, 0.933, 0.622, 0.905, color);
 }

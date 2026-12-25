@@ -155,7 +155,7 @@ export class Stage {
       cx = r.left + width * (0.5 + this.shift[0]),
       cy = r.top + height * (0.5 + this.shift[1]);
     const distance = 11.8,
-      frame = 1.54 + this.lift * 0.285;
+      frame = 1.475 + this.lift * 0.285;
     const scale = Math.min(width / 5.56, height / (3.94 + this.lift * 0.61)) * this.zoom;
     this.scale = scale;
     this.focus = { cx, cy, width, height };
