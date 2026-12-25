@@ -1,0 +1,89 @@
+:where(#studio-page) {
+  footer {
+    justify-content: center;
+    gap: 7px;
+    padding: 24px 0 30px;
+    color: #98735e;
+    font-size: 13px;
+  }
+  footer svg {
+    width: 15px;
+  }
+  dialog {
+    color: var(--ink);
+    background: #fffdf8;
+    width: min(480px, 93vw);
+    padding: 26px;
+    border: 0;
+    border-radius: 24px;
+    box-shadow: 0 20px 80px #54332643;
+    max-height: 84dvh;
+  }
+  dialog::backdrop {
+    background: #563f315c;
+    backdrop-filter: blur(4px);
+  }
+  dialog h3 {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  dialog p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 7px;
+    color: #765a4e;
+  }
+  .fine {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 18px;
+    font-size: 13px;
+  }
+  .dismiss {
+    background: #f9efe4;
+  }
+  #choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #choices button {
+    white-space: normal;
+    justify-content: start;
+    text-align: left;
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: 14px;
+    background: #fff3e9;
+  }
+  #choices .portrait {
+    width: 44px;
+    flex: none;
+  }
+  #choices span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #805f52;
+    margin-top: 3px;
+  }
+  #studio-notice {
+    gap: 14px;
+    position: fixed;
+    z-index: 4;
+    color: white;
+    font-size: 14px;
+    bottom: 26px;
+    left: 50%;
+    translate: -50% 0;
+    background: #593a2ef5;
+    padding: 12px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #431d1722;
+    width: max-content;
+    max-width: 90vw;
+  }
+  #undo {
+    color: #ffd6ac;
+  }
+}

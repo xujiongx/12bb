@@ -1,0 +1,117 @@
+:where(#wardrobe-page) {
+  #motion-bar {
+    position: absolute;
+    left: calc(var(--gap) + var(--left) / 2);
+    bottom: var(--bottom);
+    transform: translateX(-50%);
+    max-width: var(--left);
+    border-radius: 26px;
+    padding: 11px 15px 11px 17px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: min(61vw, 930px);
+    min-width: min(770px, var(--left));
+  }
+  .step {
+    flex: 0 0 32px;
+    height: 44px;
+    border-radius: 13px;
+    color: #b75232;
+    background: #ffede1;
+  }
+  .step:disabled {
+    background: transparent;
+    color: #ae8b76;
+  }
+  #prev-moves svg {
+    transform: rotate(180deg);
+  }
+  .transport {
+    border-right: 1px solid #e9dccd;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 9px;
+    padding-right: 14px;
+  }
+  #play {
+    background: #58392d;
+    color: white;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+  }
+  #sync {
+    font-size: 11px;
+    gap: 4px;
+    font-weight: 650;
+  }
+  #sync i {
+    width: 21px;
+    height: 13px;
+    border-radius: 9px;
+    background: #cfbfb2;
+    display: inline-block;
+    position: relative;
+  }
+  #sync i:after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #fff;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    transition: transform 0.15s;
+  }
+  #sync[aria-pressed='true'] i {
+    background: #ff8969;
+  }
+  #sync[aria-pressed='true'] i:after {
+    transform: translateX(8px);
+  }
+  #moves {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    --slots: 9;
+    --spacing: 4px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--spacing)) / var(--slots) - var(--spacing));
+    gap: var(--spacing);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  #moves button:focus-visible,
+  #outfits button:focus-visible {
+    outline-offset: -3px;
+  }
+  #moves button {
+    scroll-snap-align: start;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    border: 1.6px solid transparent;
+    border-radius: 17px;
+    padding: 5px 1px 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6d5042;
+  }
+  #moves [aria-pressed='true'] {
+    background: #ffede2;
+    border-color: #ff936f;
+    color: #af4027;
+  }
+  #moves svg {
+    height: clamp(37px, 4.75vh, 50px);
+    max-width: 90%;
+  }
+}

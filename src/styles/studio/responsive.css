@@ -1,0 +1,299 @@
+:where(#studio-page) {
+  @media (hover: hover) {
+    #studio-save:hover,
+    .minor:hover,
+    #wardrobe:hover,
+    #add:hover,
+    .line-tools button:hover,
+    .dismiss:hover,
+    #choices button:hover {
+      background: #ffebdc;
+      color: #b9553b;
+    }
+    #help:hover {
+      color: var(--orange);
+    }
+    .ref:hover {
+      background: white;
+      box-shadow: 0 4px 0 #8c57484f;
+    }
+    #generate:not(:disabled):hover,
+    #studio-play:hover {
+      filter: saturate(1.16) brightness(1.03);
+    }
+  }
+  @media (min-width: 941px) and (max-height: 810px) {
+    & {
+      width: min(1130px, 93vw);
+    }
+    header {
+      padding: 23px 2px;
+    }
+    footer {
+      padding: 16px 0;
+    }
+    .editor {
+      gap: 13px;
+      --pad: 23px;
+    }
+    .settings {
+      padding: 17px 0 0;
+    }
+    #player {
+      padding-block: 17px;
+    }
+  }
+  @media (max-width: 1090px) {
+    & {
+      --pad: 20px;
+    }
+    .editor {
+      gap: 14px;
+    }
+    .line {
+      padding: 10px 13px;
+    }
+    .settings {
+      gap: 18px;
+      padding-top: 16px;
+    }
+    #player {
+      padding-block: 16px;
+    }
+    .ref {
+      font-size: 13px;
+      min-height: 34px;
+      padding: 6px 14px;
+    }
+  }
+  @media (max-width: 940px) {
+    & {
+      width: min(620px, 92vw);
+    }
+    header {
+      padding: 25px 0 20px;
+    }
+    main {
+      grid-template-columns: 1fr;
+    }
+    .listen {
+      display: contents;
+    }
+    .booth {
+      order: 0;
+    }
+    .editor {
+      order: 1;
+    }
+    #player {
+      order: 2;
+    }
+    #logo svg {
+      width: 44px;
+    }
+    h1 {
+      gap: 10px;
+    }
+    nav {
+      gap: 15px;
+    }
+    #help span {
+      display: none;
+    }
+    #help {
+      padding: 7px;
+    }
+    .editor {
+      padding: 22px;
+    }
+    .settings {
+      padding-top: 19px;
+    }
+    #rows {
+      max-height: 405px;
+    }
+  }
+  @media (max-width: 550px) {
+    & {
+      width: 93vw;
+    }
+    header {
+      padding: 18px 2px 16px;
+    }
+    h1 {
+      font-size: 22px;
+      gap: 6px;
+    }
+    #logo svg {
+      width: 33px;
+    }
+    #logo svg + svg {
+      margin-left: -10px;
+    }
+    nav {
+      gap: 6px;
+    }
+    #wardrobe {
+      font-size: 12px;
+      padding: 7px 10px;
+      gap: 5px;
+    }
+    #wardrobe svg {
+      width: 16px;
+      height: 16px;
+    }
+    .panel {
+      border-radius: 20px;
+    }
+    .editor,
+    #player {
+      padding: 16px;
+      gap: 12px;
+    }
+    h2 {
+      font-size: 18px;
+      gap: 7px;
+    }
+    h2 > i svg {
+      width: 21px;
+      height: 21px;
+    }
+    .minor,
+    #studio-save {
+      font-size: 13px;
+      padding: 7px 10px;
+    }
+    .ref {
+      padding: 5px 11px;
+      gap: 5px;
+      font-size: 12px;
+      min-height: 29px;
+      bottom: 3.2%;
+    }
+    .ref svg {
+      width: 15px;
+      height: 15px;
+    }
+    .line {
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+    #rows {
+      gap: 11px;
+    }
+    .speaker {
+      min-height: 30px;
+      font-size: 14px;
+    }
+    .speaker .portrait {
+      width: 28px;
+    }
+    textarea {
+      margin-top: 6px;
+      line-height: 1.55;
+      height: 3.1em;
+    }
+    #add {
+      min-height: 40px;
+    }
+    .setting label,
+    .setting output {
+      font-size: 13px;
+    }
+    .setting label {
+      gap: 5px;
+    }
+    .setting label svg {
+      width: 16px;
+    }
+    .settings {
+      gap: 18px;
+      padding: 14px 0 0;
+    }
+    #generate {
+      min-height: 48px;
+      font-size: 16px;
+    }
+    #studio-play {
+      width: 45px;
+      height: 45px;
+    }
+    .wave {
+      height: 42px;
+    }
+    .playback {
+      gap: 15px;
+    }
+    footer {
+      font-size: 12px;
+      padding: 16px 0 22px;
+    }
+  }
+  @media (max-width: 400px) {
+    #wardrobe span {
+      display: none;
+    }
+    h1 {
+      font-size: 21px;
+    }
+    .setting label i {
+      display: none;
+    }
+    small {
+      font-size: 11px;
+      padding-inline: 5px;
+    }
+    #studio-save {
+      gap: 4px;
+      padding-inline: 9px;
+    }
+    .ref {
+      padding: 4px 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  textarea {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  @media (min-width: 941px) {
+    textarea {
+      font-size: 17px;
+      letter-spacing: 0.02em;
+      max-width: 24em;
+    }
+  }
+  @supports (field-sizing: content) {
+    textarea {
+      field-sizing: content;
+      height: auto;
+      min-height: 3.32em;
+      max-height: 6.64em;
+    }
+  }
+  @media (max-width: 550px) {
+    textarea {
+      min-height: 3.1em;
+      max-height: 6.2em;
+    }
+  }
+  .credits,
+  #licenses {
+    font-size: 12px;
+  }
+  #licenses {
+    display: inline-flex;
+    color: #b14e38;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 8px 0;
+  }
+}

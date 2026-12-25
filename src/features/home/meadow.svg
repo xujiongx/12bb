@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 187">
+  <defs>
+    <g id="flower" stroke-linejoin="round" stroke-width="2.7">
+      <path d="M0 6V39M0 35q-22 1-20-16Q-4 18 0 35q4-17 20-16 1 15-20 16" fill="#8ac488" stroke="#71ad77"/>
+      <path d="M0-10c-12-20-25-5-13 4-22 3-13 20 0 13-6 19 12 18 13 3 5 18 22 13 13-3 18 5 20-13 0-13C24-19 6-26 0-10Z" fill="#fffef3" stroke="#b6bf76"/>
+      <circle r="7" fill="#ffcb54"/>
+    </g>
+    <g id="grass" stroke="#95be77" stroke-width="5" fill="none" stroke-linecap="round"><path d="M0 0q-3-8-9-11m17 9 1-16m6 19q6-7 12-9"/></g>
+    <g id="sprig" stroke="#8db778" fill="#b4d995" stroke-width="3">
+      <path d="M0 80Q-60 12-32 16-8 16 1 62 3-13 28 0q15 7-13 59Q51 6 63 28 72 49 0 80Z"/>
+    </g>
+  </defs>
+  <path d="M0 50Q765 142 1440 53V190H0Z" fill="#ffedbe"/>
+  <path d="M0 12C230 35 346 136 693 123S1152 22 1440 65V191H0Z" fill="#dfeab0" stroke="#cddc9c" stroke-width="3"/>
+  <path d="M0 102C360 78 504 168 819 146S1203 58 1440 35V191H0Z" fill="#c6e3a0" stroke="#a6ca87" stroke-width="3"/>
+  <use href="#sprig" transform="translate(48 54) scale(1.6) rotate(14)"/><use href="#sprig" transform="translate(1383 84) scale(-1.4 1.4) rotate(18)"/>
+  <g fill="#dbefa9"><ellipse cx="305" cy="173" rx="157" ry="7"/><ellipse cx="1150" cy="160" rx="121" ry="7"/></g>
+  <use href="#flower" transform="translate(154 98) rotate(14)"/><use href="#flower" transform="translate(202 127) scale(.66) rotate(-18)"/>
+  <use href="#flower" transform="translate(1270 101) rotate(-17)"/><use href="#flower" transform="translate(1315 120) scale(.64) rotate(15)"/>
+  <use href="#flower" transform="translate(916 150) scale(.55) rotate(20)"/><use href="#flower" transform="translate(497 160) scale(.68) rotate(-12)"/>
+  <use href="#grass" transform="translate(76 49) scale(.75)"/><use href="#grass" transform="translate(300 145)"/><use href="#grass" transform="translate(660 177) scale(.8)"/>
+  <use href="#grass" transform="translate(1126 137)"/><use href="#grass" transform="translate(1337 92) scale(.65)"/>
+</svg>

@@ -1,0 +1,636 @@
+:where(#wardrobe-page) {
+  @media (hover: hover) {
+    button:hover:not(:disabled) {
+      background-color: #ffe7d7;
+    }
+    #outfits button:hover,
+    #moves button:hover {
+      background: #ffebde;
+    }
+    #outfits button:hover > svg,
+    #moves button:hover > svg {
+      transform: translateY(-2px);
+    }
+    #outfits button > svg,
+    #moves button > svg {
+      transition: transform 0.15s;
+    }
+    #swatches button:hover {
+      background: var(--hue);
+      transform: scale(1.08);
+    }
+    .primary:hover:not(:disabled),
+    #capture:hover:not(:disabled) {
+      background: #f36b4b;
+    }
+    #play:hover {
+      background: #7e5746;
+    }
+    #shuffle:hover,
+    #restore:hover {
+      background: #eadcca;
+    }
+  }
+  @media (max-height: 790px) and (min-width: 901px) {
+    & {
+      --gap: 17px;
+      --bottom: 18px;
+      --panel-pad: 18px;
+      --side: 322px;
+    }
+    #panel {
+      gap: 12px;
+    }
+    #palette-row {
+      min-height: 30px;
+    }
+    #outfits {
+      gap: 6px;
+      min-height: 198px;
+    }
+    #outfits button {
+      gap: 2px;
+      padding: 3px 0 6px;
+    }
+    #categories button {
+      padding-bottom: 9px;
+    }
+    #scenery {
+      padding-top: 9px;
+    }
+    #locations {
+      margin-top: 6px;
+    }
+    #motion-bar {
+      padding: 8px 12px;
+    }
+    #view {
+      top: 51px;
+      bottom: 100px;
+    }
+  }
+  @media (max-width: 1150px) and (min-width: 901px) {
+    & {
+      --side: 312px;
+      --gap: 16px;
+      --panel-pad: 16px;
+    }
+    .brand #brand-mark svg {
+      width: 41px;
+    }
+    #motion-bar {
+      gap: 8px;
+      padding: 8px;
+    }
+    #moves {
+      --spacing: 2px;
+      --slots: 6;
+    }
+    .transport {
+      padding: 0 10px 0 4px;
+    }
+    .tool-group {
+      gap: 6px;
+    }
+    .brand {
+      gap: 6px;
+    }
+    .brand h1 {
+      font-size: 21px;
+    }
+    .view-tools button {
+      width: 29px;
+    }
+    #zoom {
+      width: 41px;
+    }
+  }
+  @media (max-width: 900px) {
+    & {
+      --gap: 14px;
+      --left: calc(100vw - 2 * var(--gap));
+      --panelH: clamp(260px, 38dvh, 396px);
+      --bottom: calc(var(--panelH) + 12px);
+      --side: 100vw;
+    }
+    header {
+      top: max(12px, env(safe-area-inset-top));
+      width: var(--left);
+    }
+    .brand h1 {
+      font-size: 21px;
+      -webkit-text-stroke: 4px white;
+    }
+    .brand #brand-mark svg {
+      width: 38px;
+      height: 35px;
+    }
+    .brand svg + svg {
+      margin-left: -12px;
+    }
+    .brand {
+      gap: 7px;
+    }
+    .circle,
+    .view-tools {
+      height: 36px;
+    }
+    .circle {
+      width: 36px;
+    }
+    .view-tools button {
+      height: 30px;
+      width: 28px;
+    }
+    #zoom {
+      width: 38px;
+      font-size: 12px;
+    }
+    .tool-group {
+      gap: 7px;
+    }
+    #view {
+      top: 47px;
+      bottom: calc(var(--bottom) + 75px);
+    }
+    #panel {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: var(--panelH);
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px calc(16px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 13px 10px;
+      align-content: start;
+    }
+    .panel-heading {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .panel-heading h2 {
+      display: none;
+    }
+    dialog .panel-heading h2 {
+      display: flex;
+      font-size: 18px;
+    }
+    .actors {
+      grid-column: 1;
+      grid-row: 1;
+      max-width: 420px;
+    }
+    .actors button {
+      font-size: 14px;
+      height: 39px;
+      gap: 6px;
+      border-radius: 14px;
+    }
+    .actors svg {
+      width: 30px;
+    }
+    #categories {
+      grid-column: 1/-1;
+      grid-row: 2;
+    }
+    #categories button {
+      font-size: 15px;
+      padding: 2px 0 9px;
+    }
+    #outfits {
+      grid-column: 1/-1;
+      grid-row: 3;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-columns: minmax(83px, 1fr);
+      grid-auto-flow: column;
+      grid-template-rows: 87px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      gap: 9px;
+    }
+    #outfits button {
+      scroll-snap-align: start;
+      gap: 3px;
+      padding: 4px 0;
+      font-size: 12px;
+      border-radius: 14px;
+    }
+    #outfits button > svg {
+      height: 51px;
+    }
+    #palette-row {
+      grid-column: 1/-1;
+      grid-row: 4;
+      gap: 18px;
+      padding: 2px 6px;
+    }
+    #swatches button {
+      width: 27px;
+      height: 27px;
+    }
+    #scenery {
+      grid-column: 1/-1;
+      grid-row: 5;
+      padding-top: 8px;
+    }
+    .panel-footer {
+      grid-column: 1/-1;
+      grid-row: 6;
+    }
+    #locations .sample {
+      height: 55px;
+    }
+    #motion-bar {
+      width: min(var(--left), 680px);
+      min-width: auto;
+      border-radius: 21px;
+      gap: 6px;
+      padding: 7px 9px;
+      max-width: calc(100vw - 14px);
+    }
+    .transport {
+      gap: 6px;
+      padding-right: 8px;
+    }
+    #play {
+      width: 31px;
+      height: 31px;
+    }
+    #sync {
+      font-size: 10px;
+      gap: 3px;
+    }
+    #moves {
+      --spacing: 2px;
+      --slots: 6;
+    }
+    .step {
+      flex-basis: 29px;
+      height: 40px;
+    }
+    #moves button {
+      font-size: 12px;
+      gap: 1px;
+      padding: 4px 0 5px;
+      border-radius: 12px;
+    }
+    #moves svg {
+      height: 34px;
+    }
+    #notice {
+      bottom: calc(var(--bottom) + 89px);
+    }
+  }
+  @media (max-width: 550px) {
+    & {
+      --gap: 10px;
+    }
+    .brand h1 {
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+    .brand #brand-mark svg {
+      width: 31px;
+    }
+    .brand svg + svg {
+      margin-left: -11px;
+    }
+    .brand {
+      gap: 5px;
+    }
+    .tool-group {
+      gap: 5px;
+    }
+    .view-tools {
+      gap: 0;
+      padding: 0 2px;
+    }
+    .view-tools i {
+      margin: 0 1px;
+    }
+    .view-tools button {
+      width: 26px;
+    }
+    .view-tools svg,
+    .circle svg {
+      width: 17px;
+    }
+    #zoom {
+      width: 37px;
+    }
+    .circle {
+      width: 32px;
+      height: 32px;
+    }
+    .view-tools {
+      height: 32px;
+    }
+    #motion-bar {
+      width: calc(100vw - 16px);
+      max-width: calc(100vw - 16px);
+      gap: 4px;
+      padding: 6px;
+    }
+    #moves {
+      --slots: 4;
+      --spacing: 3px;
+    }
+    #moves svg {
+      height: 29px;
+      max-width: 100%;
+    }
+    #moves button {
+      font-size: 11px;
+    }
+    #view {
+      bottom: calc(var(--bottom) + 63px);
+    }
+    .transport {
+      padding-right: 5px;
+    }
+    #outfits {
+      grid-auto-columns: max(68px, calc((100% - 32px) / 4.34));
+      gap: 8px;
+    }
+    .badge {
+      height: 15px;
+      width: 15px;
+      top: 3px;
+      right: 3px;
+    }
+    #panel {
+      padding-inline: 14px;
+    }
+    .panel-footer {
+      gap: 8px;
+    }
+    .primary {
+      font-size: 15px;
+    }
+    .actors {
+      gap: 7px;
+    }
+    .actors button {
+      gap: 4px;
+    }
+    #shuffle {
+      padding: 8px;
+    }
+    #color-title {
+      font-size: 13px;
+    }
+    #swatches button {
+      height: 25px;
+      width: 25px;
+    }
+  }
+  @media (max-width: 370px) {
+    .brand #brand-mark {
+      display: none;
+    }
+    .actors [aria-pressed='true']::after {
+      display: none;
+    }
+    #panel {
+      padding-inline: 10px;
+    }
+    #sync {
+      font-size: 0;
+      gap: 0;
+    }
+    .transport {
+      padding-right: 3px;
+    }
+    #moves button {
+      font-size: 10px;
+    }
+    .panel-heading #shuffle {
+      font-size: 12px;
+    }
+    #palette-row {
+      gap: 10px;
+    }
+  }
+  @media (max-height: 540px) and (max-width: 900px) {
+    & {
+      --panelH: 32vh;
+    }
+    #view {
+      top: 35px;
+      bottom: calc(var(--bottom) + 50px);
+    }
+    #motion-bar {
+      padding: 3px;
+    }
+    #moves svg {
+      height: 22px;
+    }
+    #moves button {
+      padding-block: 1px;
+      font-size: 10px;
+    }
+    #play {
+      width: 24px;
+      height: 24px;
+    }
+    .transport {
+      gap: 2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+  /* Keep touch targets at their real size even when the inspector needs to scroll. */
+  .brand h1 {
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    & {
+      --panelH: clamp(248px, 42dvh, 446px);
+    }
+    #panel {
+      grid-template-rows: max-content max-content 83px max-content max-content max-content;
+      row-gap: 9px;
+      padding: 13px 16px calc(15px + env(safe-area-inset-bottom));
+    }
+    #outfits {
+      height: 83px;
+      min-height: 83px;
+      grid-template-rows: 82px;
+      overflow-y: hidden;
+    }
+    #scenery {
+      padding-top: 5px;
+    }
+    #locations {
+      margin-top: 4px;
+    }
+    #locations .sample {
+      height: 43px;
+    }
+    #locations button {
+      gap: 4px;
+    }
+    #palette-row {
+      min-height: 32px;
+    }
+    #outfits button {
+      justify-content: center;
+    }
+    #restore,
+    .primary,
+    #retake {
+      height: 45px;
+    }
+    #view {
+      bottom: calc(var(--bottom) + 66px);
+    }
+    #panel .panel-footer {
+      padding-top: 3px;
+    }
+  }
+  @media (max-width: 550px) {
+    #panel {
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      grid-template-rows: 38px 28px 76px 31px max-content 47px;
+      row-gap: 8px;
+    }
+    #outfits {
+      height: 76px;
+      min-height: 76px;
+      grid-template-rows: 76px;
+    }
+    #outfits button > svg {
+      height: 45px;
+    }
+    #locations .sample {
+      height: 40px;
+    }
+    #webcam {
+      padding-block: 3px;
+    }
+    #view {
+      bottom: calc(var(--bottom) + 60px);
+    }
+    .brand #brand-mark svg {
+      width: 26px;
+    }
+    .brand #brand-mark {
+      gap: 0;
+    }
+    .brand svg + svg {
+      margin-left: -10px;
+    }
+    .brand h1 {
+      font-size: 16px;
+    }
+    .actors button {
+      height: 37px;
+    }
+    #categories button {
+      padding-block: 0 8px;
+    }
+    #color-title {
+      font-size: 13px;
+    }
+    #palette-row {
+      gap: 14px;
+    }
+    #shuffle {
+      font-size: 12px;
+    }
+    .actors button[aria-pressed='true']::after {
+      display: none;
+    }
+  }
+  @media (max-width: 390px) {
+    .brand #brand-mark {
+      display: none;
+    }
+    .brand h1 {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 379px) {
+    .brand h1 {
+      font-size: 0;
+    }
+    .brand h1 span {
+      font-size: 17px;
+    }
+    #studio-link {
+      padding: 0;
+      width: 32px;
+    }
+    #studio-link span {
+      display: none;
+    }
+  }
+  @media (max-width: 350px) {
+    .actors {
+      gap: 2px;
+    }
+    .actors svg {
+      width: 24px;
+    }
+    .actors button {
+      font-size: 12px;
+    }
+  }
+  @media (max-height: 540px) and (max-width: 900px) {
+    & {
+      --panelH: 32dvh;
+    }
+    #view {
+      bottom: calc(var(--bottom) + 42px);
+    }
+  }
+  @media (min-height: 765px) and (max-width: 900px) {
+    & {
+      --panelH: clamp(391px, 44dvh, 460px);
+    }
+  }
+  @media (min-height: 765px) and (max-width: 550px) {
+    & {
+      --panelH: clamp(379px, 44dvh, 440px);
+    }
+  }
+  @media (min-height: 690px) and (max-height: 764px) and (max-width: 550px) {
+    & {
+      --panelH: 354px;
+    }
+    #panel {
+      row-gap: 6px;
+      padding-block: 9px;
+      grid-template-rows: 37px 28px 72px 31px max-content 43px;
+    }
+    #outfits {
+      height: 72px;
+      min-height: 72px;
+      grid-template-rows: 72px;
+    }
+    #restore,
+    .primary,
+    #retake {
+      height: 40px;
+    }
+  }
+  @media (min-width: 901px) and (max-height: 721px) {
+    #panel {
+      gap: 10px;
+    }
+    .panel-footer {
+      padding-top: 2px;
+    }
+  }
+}

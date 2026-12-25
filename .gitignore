@@ -29,5 +29,12 @@ yarn-error.log*
 *.tmp
 .cache/
 
-# Rebuilt from the pinned, verified release by python3 studio/build.py --download
-/vendor/zipvoice/runtime/
+# Vite and generated offline releases
+/dist/
+/offline/
+pnpm-debug.log*
+*.local
+__pycache__/
+
+# Local, verified model (pnpm model:setup)
+/public/zipvoice/runtime/

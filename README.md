@@ -1,10 +1,37 @@
-# 一二布布换装屋
+# 一二布布的小屋
 
-双击 **一二布布换装屋.html** 即可离线打开。这个文件可以单独复制，浏览器需要支持 WebGL 2。原始素材保留在 `assets/`，运行时无需读取该目录。
+从首页选择**换装屋**或**录音棚**。点左上角的小房子返回首页，点另一个房间的图标可以直接切换。浏览器的前进、后退也能用。切换房间时保留当前穿搭、台本和已生成的成品，停止摄像头、播放和未完成的合成。
+
+[首页预览](docs/screenshots/home.png) · [项目架构](docs/architecture.md) · [第三方语音许可](public/zipvoice/THIRD-PARTY.md)
+
+## 启动和打包
+
+使用 Node.js 22.19.0 或更高版本、pnpm 12.29.0。用 nvm 管理 Node.js 时，可在项目目录执行 `nvm use` 选择 `.nvmrc` 中的版本。第一次运行先安装锁定的依赖。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开终端显示的本地地址。根目录的 `index.html` 是 Vite 的源码入口。离线使用可双击构建后的 HTML，推荐桌面 Chrome。换装屋需要 WebGL 2，生成新口播需要 WebAssembly SIMD。
+
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm dev` | 启动开发服务器，支持热更新 |
+| `pnpm model:setup` | 用 Python 3 标准库下载、校验并拆分模型，已有模型可跳过 |
+| `pnpm build` | 一次构建首页和两个房间，入口为 `dist/index.html`。复制或部署时带上整个 `dist/` |
+| `pnpm preview` | 在本机预览最近一次构建 |
+| `pnpm build:offline` | 生成一个可单独复制的 `offline/一二布布的小屋.html`，内含模型、录音和许可，约 259 MiB |
+| `pnpm test` | 运行 Node 单元测试，并用本机 Chrome 断网验证新构建。无需语音模型 |
+| `pnpm test:voice` | 重新构建，在 Chrome 断网状态下验证真实双人合成、切页取消、缓存和 WAV 导出。需要本地模型 |
+
+### 本地语音模型
+
+`public/zipvoice/runtime/` 中的 `loader.js` 和 16 个分片约 255 MiB，未提交到 Git。全新检出时可直接进入两个房间、听原声和导出示例。要合成新台词或生成完整离线文件，先运行 `pnpm model:setup`。已有固定版本的官方压缩包时，可改用 `python3 scripts/prepare-model.py --model /path/to/model.tar.bz2`。准备脚本会先校验 SHA-256。如果此前构建过，请重新构建。
+
+普通构建将模型放在 `dist/zipvoice/runtime/`，首次合成未缓存的台词时才加载。完整离线文件把模型也嵌入 HTML，适合单独复制，打开时需要读取更大的文件。开发地址、预览地址和离线文件的本地存储可能各自独立。刷新或关闭页面前请导出成品，浏览器只保存文字草稿和参数。
 
 ## 一二布布录音棚
-
-双击 [一二布布录音棚.html](一二布布录音棚.html)，或从换装屋顶部工具区的麦克风进入。推荐在桌面 Chrome 中使用。录音棚页和换装屋页各自独立。只复制换装屋文件时仍能换装，录音棚入口需要同目录的录音棚页面。
 
 1. 点击「一二原声」「布布原声」听参考录音。下方的播放键可以直接听预先合成的《公园野餐》。波形中珊瑚色代表一二，绿色代表布布，拖动可定位。
 2. 在台本里选择说话人并输入中文，每行最多 120 字。支持单人多句和双人对话。用行右侧的播放键单独试听，也可以删除多余的行。建议一句用 8 至 35 个汉字，数字和常用缩写会转换为中文读音。英文单词可能按字母读出。
@@ -13,15 +40,11 @@
 
 ### 声音来源和离线运行
 
-语音由浏览器中的 JavaScript、Web Worker 和 sherpa-onnx WebAssembly 运行 ZipVoice-Distill 与 Vocos 合成。参考素材是 `assets/一二布布声音/` 内的 `yier_self_introduction.wav`（7.3 秒）和 `bubu_self_introduction.wav`（7.0 秒）。每次合成都会使用对应录音和转写，无需训练或在线语音服务，页面不上传录音和台词。短录音可以模仿声线，语气、停顿、多音字和人名可能与预期不同。参考转写位于 `studio/engine.js`。布布提到的「一二宝」依据本地分段识别和语境填写。
+语音由浏览器中的 JavaScript、Web Worker 和 sherpa-onnx WebAssembly 运行 ZipVoice-Distill 与 Vocos 合成。参考素材是 `assets/一二布布声音/` 内的 `yier_self_introduction.wav`（7.3 秒）和 `bubu_self_introduction.wav`（7.0 秒）。每次合成都会使用对应录音和转写，无需训练或在线语音服务，页面不上传录音和台词。短录音可以模仿声线，语气、停顿、多音字和人名可能与预期不同。参考转写位于 `src/audio/recordings.js`。布布提到的「一二宝」依据本地分段识别和语境填写。
 
-**模型限署名、非商业使用。** ZipVoice-Distill 的 Emilia 预训练权重采用 CC BY-NC，详见[模型来源和第三方许可](vendor/zipvoice/THIRD-PARTY.md)。角色形象、录音等素材的授权需另行确认。
+**模型限署名、非商业使用。** ZipVoice-Distill 的 Emilia 预训练权重采用 CC BY-NC，详见[模型来源和第三方许可](public/zipvoice/THIRD-PARTY.md)。角色形象、录音等素材的授权需另行确认。
 
-### 开发与打包
-
-- 本机已准备好离线资源。开发版打开时读取 `studio/`、`js/icons.js` 及 `vendor/zipvoice/runtime/`。初始示例的两段音频位于 `assets/录音棚示例/`。内置录音在 `studio/recordings.js` 中，解决从浏览器直接打开本地文件时读取二进制数据的限制。
-- 约 255 MiB 的生成模型分块不提交到 Git。全新检出或本地模型缺失时，在项目根目录用 Python 3 运行 `python3 studio/build.py --download`。脚本只下载固定的 k2-fsa 官方浏览器模型包并校验 SHA-256。已有对应的发布包时可用 `python3 studio/build.py --model 模型包.tar.bz2` 离线构建。修改录音后同步更新对应转写，再用 `python3 studio/build.py` 刷新录音数据。
-- 要单独复制录音棚，运行 `python3 studio/standalone.py 一二布布录音棚-单文件版.html`。输出约 257 MiB，内含模型、参考声音、示例和许可，不带返回换装屋的链接。两种构建都只依赖 Python 标准库。日常使用无需安装 Python。
+更换参考录音时，保留 24 kHz、16 位、单声道 PCM WAV 格式，同步修改 [recordings.js](src/audio/recordings.js) 里的对应转写。初始台本的两段预制声音位于 `assets/录音棚示例/`。修改首个示例时，请同时更新台词和两个示例 WAV。Vite 直接读取源文件，无需生成录音脚本。
 
 ## 一键换装
 
@@ -40,7 +63,7 @@
 
 ## 看原色模型
 
-分别选中一二和布布，各点一次面板底部的回退箭头，恢复「经典原色」并取下头饰和配饰。选择「纯色」背景，开启「同步」，点击「坐好」。等两只坐稳后暂停，左右拖动画面，就能对照[原始三视图](assets/three-views.png)查看[模型的正面、侧面和背面](previews/模型三视图.jpg)。
+分别选中一二和布布，各点一次面板底部的回退箭头，恢复「经典原色」并取下头饰和配饰。选择「纯色」背景，开启「同步」，点击「坐好」。等两只坐稳后暂停，左右拖动画面，就能对照[原始三视图](assets/一二布布/three-views.png)查看[模型的正面、侧面和背面](previews/模型三视图.jpg)。
 
 模型参考了 13 张原图和两辑共 200 个动作素材。坐姿沿用三视图里的大头、短身和外展小脚，站立和运动时保留伸展空间。豆豆眼、圆腮红和小弯嘴贴合脸部曲面，挥手时会眨眼，蹦跳时会眯眼，打盹时眼皮自然下弯。坐下时袖口和裤脚跟随四肢调整，比心时挎包会挪到身侧，给双手和爱心留出空间。
 
@@ -50,7 +73,7 @@
 2. 点击动作栏两侧箭头或左右滑动，选择 18 个动作。原有待机、挥手、蹦跳、跳舞、比心、转圈、打盹、贴贴和坐好，新增鼓掌、鞠躬、跑步、伸懒腰、害羞、飞吻、摇摆、击掌和牵手。关闭「同步」后，可以让一二鼓掌、布布鞠躬。贴贴、击掌和牵手会自动开启双人同步。暂停后可旋转、换装和拍照。
 3. 左右拖动旋转，上下拖动调整俯视角度。用滚轮、双指或加减号缩放。按住 Shift 拖动、用鼠标右键拖动或点击四向箭头可平移。圆形箭头恢复初始视角。展开按钮可隐藏面板，按 Esc 退出。
 4. 选择窗边、咖啡馆、花园或纯色。点「导入」可以使用本地照片，拖动两只角色让脚底贴合地面。点「拍张合照」后可保存不带控件的 PNG。手机上可以横向滑动选款，小屏可上下滚动查看下方操作。
-5. 「打开相机」会向浏览器申请摄像头权限。切换背景、关闭相机或切到其他标签页会停止视频流。照片和视频在浏览器中处理，页面不上传内容。如果浏览器限制本地文件使用摄像头，可从本机服务或 HTTPS 页面打开 `index.html`。
+5. 「打开相机」会向浏览器申请摄像头权限。切换背景、离开换装屋、关闭相机或切到其他标签页会停止视频流。照片和视频在浏览器中处理，页面不上传内容。如果浏览器限制本地文件使用摄像头，可从本机服务或 HTTPS 页面打开 `index.html`。
 
 ## 实景和验证
 
@@ -58,15 +81,9 @@
 - 角色、衣物、表情、木桌、咖啡杯和绿植均由 Three.js 生成。实景模式使用摄影背景或摄像头画面，配合虚拟地面与光影。导入照片时会估算环境色和亮度。位置、大小和视角可手动调整。没有空间追踪、真实物体遮挡或自动地面识别。
 - 在 Chrome 的桌面与移动视口测试了换装、调色、动作、拖拽、缩放、图片导入、拍照和 PNG 下载。在断网模式核验了单文件版。摄像头流程使用模拟视频流测试了开启、拍照、停止和拒绝授权。未使用实体摄像头，也未在实体手机上测试。
 
-## 源码
-
-`index.html` 是可直接打开的拆分版。样式在 `style.css`。`js/geometry.js` 定义曲面和几何工具，`js/bears.js` 定义角色比例和关节，`js/wardrobe.js` 负责换装，`js/trimmings.js` 负责主题头饰和配饰，`js/motion.js` 控制骨骼层级和动作，`js/stage.js` 管理灯光、相机、阴影及道具。`js/scenes.js` 包含离线摄影背景，`js/icons.js` 和 `js/app.js` 负责界面与交互。
-
-修改源码后，在项目目录运行 `node pack.mjs` 可重新生成单文件版。仅使用和查看无需安装 Node.js。
-
 ## 素材说明
 
-- 一二、布布的角色原作者为黄小B。模型依据用户提供的 `assets/three-views.png` 和动作素材制作。使用角色形象进行商业发布前请确认授权。
-- Three.js r180 与 RoundedBoxGeometry 以 MIT 许可在本地打包，详见 [许可文件](vendor/THREE-LICENSE.txt)。
+- 一二、布布的角色原作者为黄小B。模型依据用户提供的 `assets/一二布布/three-views.png` 和动作素材制作。使用角色形象进行商业发布前请确认授权。
+- Three.js r180 与 RoundedBoxGeometry 以 MIT 许可在本地打包，详见 [许可文件](docs/THREE-LICENSE.txt)。
 - 实景图来自 Poly Haven 的 CC0 摄影素材。[Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 与 [Comfy Café](https://polyhaven.com/a/comfy_cafe) 由 Sergej Majboroda 制作。实景合照使用后者的 DSC_6910 照片。[Garden Nook](https://polyhaven.com/a/garden_nook) 由 Dimitrios Savva 摄影、Jarod Guest 处理。内置背景经过取景、调色和焦外模糊处理。
 
