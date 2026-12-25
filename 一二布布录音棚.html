@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>一二布布 · 录音棚</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio/style.css">
+</head>
+<body>
+  <header>
+    <h1><span id="logo"></span><span>一二布布<span class="orange">录音棚</span></span></h1>
+    <nav>
+      <button id="help" aria-label="使用说明"><i data-i="help"></i><span>使用说明</span></button>
+      <a id="wardrobe" href="index.html" aria-label="去换装屋"><i data-i="shirt"></i><span>换装屋</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="listen" aria-label="录音棚与试听">
+      <div class="booth panel">
+        <div id="room" aria-hidden="true"></div>
+        <button class="ref" data-speaker="yier" aria-pressed="false"><i data-i="volume"></i>一二原声</button>
+        <button class="ref" data-speaker="bubu" aria-pressed="false"><i data-i="volume"></i>布布原声</button>
+      </div>
+      <section id="player" class="panel" aria-labelledby="track-title">
+        <div class="heading">
+          <h2><i data-i="headphones"></i><span id="track-title">成品试听</span><small id="badge">示例</small></h2>
+          <button id="save"><i data-i="download"></i>导出 WAV</button>
+        </div>
+        <div class="playback">
+          <button id="play" aria-label="播放" title="播放"><i data-i="play"></i></button>
+          <div class="timeline">
+            <div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" aria-label="播放位置" min="0" step="0.01" value="0"></div>
+            <div class="time"><span id="elapsed">00:00</span><span id="duration">00:00</span></div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="editor panel" aria-labelledby="editor-title">
+      <div class="heading">
+        <h2 id="editor-title"><i data-i="pen"></i>口播台本</h2>
+        <button id="examples" class="minor" aria-haspopup="dialog"><i data-i="cards"></i>示例台本<i data-i="down"></i></button>
+      </div>
+      <div id="rows"></div>
+      <button id="add"><i data-i="plus"></i>添加一句</button>
+      <div class="settings">
+        <div class="setting"><label for="speed"><i data-i="speed"></i>语速</label><output for="speed" id="speed-value"></output>
+          <input id="speed" type="range" min="0.8" step="0.05" max="1.2" value="1">
+        </div>
+        <div class="setting"><label for="gap"><i data-i="gap"></i>句间停顿</label><output for="gap" id="gap-value"></output>
+          <input id="gap" type="range" min="0" step="0.1" max="1.5" value="0.4">
+        </div>
+      </div>
+      <div class="actions">
+        <button id="generate"><i data-i="magic"></i>生成口播</button>
+        <div id="busy" hidden>
+          <div><strong id="progress" role="status"></strong><span id="running"></span></div>
+          <button id="cancel">取消</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><i data-i="lock"></i>在本机离线合成<span>·</span>ZipVoice 模型限非商业使用</footer>
+  <dialog id="tips" aria-labelledby="tips-title">
+    <div class="heading"><h2 id="tips-title">使用说明</h2><button class="dismiss" aria-label="关闭"><i data-i="close"></i></button></div>
+    <h3>写台词，选角色</h3>
+    <p>点击名字可切换一二和布布。保留一行就能做单人口播，用「添加一句」来编排对话。每行最多 120 字，建议每句 8 至 35 个汉字。主要支持普通话，英文以近似读音或字母拼读。</p>
+    <h3>听原声，试读一句</h3>
+    <p>点击插画里的原声按钮试听两段自我介绍。点击台词右上方的播放按钮，只合成并试听这一行。生成时可以取消，原录音始终保留。</p>
+    <h3>合成与导出</h3>
+    <p>语速作用于整篇，句间停顿指相邻台词行之间额外的静音。首次生成会读取本地模型，每句可能需要几十秒。修改台词时会复用未改的音频。点击「导出 WAV」保存播放器中的版本，标为「上一版」时请先重新生成。</p>
+    <p>浏览器允许时会在本机保存文字草稿。关闭页面后，生成的音频不会保留，请及时导出。</p>
+    <p class="fine">两段样音各约 7 秒。ZipVoice-Distill 根据录音和对应文字模拟音色，发音、语气和停顿会有差异。模型按 CC BY-NC 授权。请在支持 WebAssembly SIMD 的浏览器中打开，推荐桌面 Chrome。模型缺失时请按项目 README 恢复。</p>
+    <p class="credits">角色原作黄小B · 语音模型 k2-fsa ZipVoice-Distill</p>
+    <a id="licenses" href="vendor/zipvoice/THIRD-PARTY.md" download>查看模型来源和许可</a>
+  </dialog>
+  <dialog id="presets" aria-labelledby="presets-title">
+    <div class="heading"><h2 id="presets-title">示例台本</h2><button class="dismiss" aria-label="关闭"><i data-i="close"></i></button></div>
+    <p>选择示例会替换当前台本，替换后可撤销。</p>
+    <div id="choices"></div>
+  </dialog>
+  <div id="notice" role="status" hidden><span></span><button id="undo" hidden>撤销</button></div>
+  <script>window.Toy = {};</script>
+  <script src="js/icons.js"></script>
+  <script src="studio/art.js"></script>
+  <script src="studio/recordings.js"></script>
+  <script src="vendor/zipvoice/runtime/loader.js"></script>
+  <script src="studio/engine.js"></script>
+  <script src="studio/text.js"></script>
+  <script src="studio/app.js"></script>
+</body>
+</html>

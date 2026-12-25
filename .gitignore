@@ -28,3 +28,6 @@ yarn-error.log*
 *.log
 *.tmp
 .cache/
+
+# Rebuilt from the pinned, verified release by python3 studio/build.py --download
+/vendor/zipvoice/runtime/

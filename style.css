@@ -189,6 +189,28 @@ header {
   gap: 10px;
   pointer-events: auto;
 }
+#studio-link {
+  height: 43px;
+  padding: 0 15px;
+  font-size: 14px;
+  color: #b34c33;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 30px;
+}
+#studio-link:hover { background: var(--peach); }
+@media (max-width: 1220px) {
+  #studio-link { width: 43px; padding: 0; }
+  #studio-link span { display: none; }
+}
+@media (max-width: 900px) {
+  #studio-link { height: 36px; width: 36px; }
+}
+@media (max-width: 580px) {
+  #studio-link { position: absolute; top: 42px; left: 0; width: auto; height: 31px; padding: 0 10px; font-size: 12px; }
+  #studio-link svg { width: 15px; }
+  #studio-link span { display: inline; }
+}
 .view-tools,
 .circle {
   height: 43px;
