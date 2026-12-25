@@ -55,9 +55,17 @@
   <section class="editor panel" aria-labelledby="editor-title">
     <div class="heading">
       <h2 id="editor-title"><i data-i="pen"></i>口播台本</h2>
-      <button id="examples" class="minor" aria-haspopup="dialog">
-        <i data-i="cards"></i>示例台本<i data-i="down"></i>
-      </button>
+      <button id="examples" class="minor" aria-haspopup="dialog">示例台本<i data-i="down"></i></button>
+      <div class="script-tools">
+        <button id="copy-script" class="minor"><i data-i="cards"></i>复制台本</button>
+        <button id="import-script" class="minor" aria-haspopup="dialog">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2" width="8" height="5" rx="2" />
+            <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M12 10v8m-3-3 3 3 3-3" />
+          </svg>粘贴导入
+        </button>
+      </div>
     </div>
     <div id="rows"></div>
     <button id="add"><i data-i="plus"></i>添加一句</button>
@@ -70,7 +78,7 @@
       <div class="setting">
         <label for="gap"><i data-i="gap"></i>句间停顿</label
         ><output for="gap" id="gap-value"></output>
-        <input id="gap" type="range" min="0" step="0.1" max="1.5" value="0.4" />
+        <input id="gap" type="range" min="0" step="0.1" max="1.5" value="0.3" />
       </div>
     </div>
     <div class="actions">
@@ -92,6 +100,9 @@
   <p>
     点击名字可切换一二和布布。保留一行就能做单人口播，用「添加一句」来编排对话。每行最多 120
     字，建议每句 8 至 35 个汉字。主要支持普通话，英文以近似读音或字母拼读。
+  </p>
+  <p>
+    点「粘贴导入」或直接在台词框粘贴多行对话。每行用「一二：」或「布布：」开头，核对句数后可替换或追加。点「复制台本」可带着角色名一起复制。
   </p>
   <h3>听原声，试读一句</h3>
   <p>
@@ -115,6 +126,20 @@
   </p>
   <p class="credits">角色原作黄小B · 语音模型 k2-fsa ZipVoice-Distill</p>
   <a id="licenses" href="./zipvoice/THIRD-PARTY.md" download>查看模型来源和许可</a>
+</dialog>
+<dialog id="script-dialog" aria-labelledby="script-title">
+  <div class="heading">
+    <h2 id="script-title">粘贴导入</h2>
+    <button class="dismiss" aria-label="关闭"><i data-i="close"></i></button>
+  </div>
+  <p id="script-instructions">每行一句，以「一二：」或「布布：」开头。导入后可撤销。</p>
+  <textarea id="script-text" aria-label="台本内容" aria-describedby="script-instructions script-status"
+    placeholder="布布：一二，今天想去哪儿呀？&#10;一二：去公园野餐吧！"></textarea>
+  <p id="script-status" role="status"></p>
+  <div class="script-actions">
+    <button id="append-script" class="minor" disabled>追加到末尾</button>
+    <button id="replace-script" disabled>替换台本</button>
+  </div>
 </dialog>
 <dialog id="presets" aria-labelledby="presets-title">
   <div class="heading">

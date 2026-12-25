@@ -42,6 +42,55 @@
   .dismiss {
     background: #f9efe4;
   }
+  #script-dialog {
+    width: min(640px, 93vw);
+    padding: clamp(17px, 4.5vw, 26px);
+  }
+  #script-text {
+    height: clamp(140px, 37dvh, 306px);
+    max-height: none;
+    max-width: none;
+    field-sizing: fixed;
+    text-wrap: wrap;
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 1px solid #e5cdbb;
+    padding: 12px 14px;
+    background: white;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  #script-text:focus {
+    border-color: #58a391;
+    box-shadow: 0 0 0 2px #e6f6ef;
+  }
+  #script-text[aria-invalid='true'] {
+    border-color: #e67662;
+    box-shadow: 0 0 0 2px #fff0e9;
+  }
+  #script-status {
+    font-size: 13px;
+    color: #357767;
+  }
+  #script-text[aria-invalid='true'] + #script-status {
+    color: #af402d;
+  }
+  .script-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .script-actions button {
+    flex: 1;
+    padding-inline: 0;
+    min-height: 44px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+  #replace-script {
+    background: #d6583d;
+    color: white;
+  }
   #choices {
     display: grid;
     gap: 10px;

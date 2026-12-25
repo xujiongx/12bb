@@ -9,6 +9,27 @@
   }
   .editor > .heading {
     margin-bottom: 3px;
+    gap: 6px;
+  }
+  #editor-title {
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  .script-tools {
+    display: flex;
+    gap: 6px;
+  }
+  .editor .minor {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .script-tools svg {
+    width: 17px;
+  }
+  #import-script {
+    color: #ad472f;
+    border-color: #facfbd;
+    background: #ffebe1;
   }
   .minor {
     font-size: 14px;
@@ -20,7 +41,7 @@
     color: #7e5640;
     gap: 6px;
   }
-  .minor i:last-child svg {
+  #examples svg {
     width: 15px;
   }
   #rows {

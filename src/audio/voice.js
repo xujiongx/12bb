@@ -54,13 +54,28 @@ function filter(samples, hz, highpass) {
   const b1 = (highpass ? -2 : 2) * b0;
   const a1 = 2 * (k * k - 1) * norm;
   const a2 = (1 - Math.SQRT2 * k + k * k) * norm;
+  biquad(samples, b0, b1, b0, a1, a2);
+}
+
+// A shallow bell tames the upper-mid emphasis in both synthesized voices
+// without rolling off the breath and consonants above it.
+function softenPresence(samples) {
+  const w = (2 * Math.PI * 3750) / rate;
+  const a = 10 ** (-2 / 40); // -2 dB at the center
+  const alpha = Math.sin(w) / (2 * 1.1); // Q = 1.1
+  const norm = 1 / (1 + alpha / a);
+  const mid = -2 * Math.cos(w) * norm;
+  biquad(samples, (1 + alpha * a) * norm, mid, (1 - alpha * a) * norm, mid, (1 - alpha / a) * norm);
+}
+
+function biquad(samples, b0, b1, b2, a1, a2) {
   let z1 = 0,
     z2 = 0;
   for (let i = 0; i < samples.length; i++) {
     const x = samples[i];
     const y = b0 * x + z1;
     z1 = b1 * x - a1 * y + z2;
-    z2 = b0 * x - a2 * y;
+    z2 = b2 * x - a2 * y;
     samples[i] = y;
   }
 }
@@ -118,9 +133,10 @@ function balanceSpeech(samples) {
   if (!active.length) throw Error('这句没有发出声音，请补充中文台词再试。');
   const reference = db(average(active));
   const gain = clamp(speechDb - reference, -24, 22);
-  const local = smooth(power, 26).map((p) => {
+  // Follow sustained changes in level while preserving individual syllable stress.
+  const local = smooth(power, 36).map((p) => {
     const delta = reference - db(p);
-    return clamp(delta * 0.5, -4, 5) * clamp((25 - delta) / 10, 0, 1);
+    return clamp(delta * 0.28, -2.5, 3) * clamp((25 - delta) / 10, 0, 1);
   });
   const correction = smooth(local, 12);
   const gains = frames.map((p, i) => {
@@ -171,6 +187,7 @@ export function finishVoice(input) {
   const samples = input.slice();
   filter(samples, 95, true);
   filter(samples, 8100, false);
+  softenPresence(samples);
   balanceSpeech(samples);
   tameSibilance(samples);
   limitPeaks(samples);

@@ -1,7 +1,7 @@
 :where(#studio-page) {
   @media (hover: hover) {
     #studio-save:hover,
-    .minor:hover,
+    .minor:not(:disabled):hover,
     #wardrobe:hover,
     #add:hover,
     .line-tools button:hover,
@@ -18,8 +18,19 @@
       box-shadow: 0 4px 0 #8c57484f;
     }
     #generate:not(:disabled):hover,
+    #import-script:not(:disabled):hover,
+    #replace-script:not(:disabled):hover,
     #studio-play:hover {
       filter: saturate(1.16) brightness(1.03);
+    }
+  }
+  @media (min-width: 941px) and (max-width: 1180px) {
+    .editor .minor {
+      padding-inline: 7px;
+    }
+    .script-tools i,
+    .script-tools svg {
+      display: none;
     }
   }
   @media (min-width: 941px) and (max-height: 810px) {
@@ -149,6 +160,19 @@
     #player {
       padding: 16px;
       gap: 12px;
+    }
+    .editor > .heading {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 12px;
+    }
+    .script-tools {
+      grid-column: 1 / -1;
+      gap: 10px;
+    }
+    .script-tools button {
+      flex: 1;
+      min-height: 40px;
     }
     h2 {
       font-size: 18px;

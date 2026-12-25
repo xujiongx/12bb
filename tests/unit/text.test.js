@@ -9,6 +9,12 @@ test('中文台词保留原句和姓名，空行和纯符号跳过', () => {
   assert.deepEqual(speechText('一二！❤\r\n布布。\n\n🌸\n好'), ['一二！', '布布。', '好']);
 });
 
+test('末尾波浪号按完整句子收尾，保留问句、感叹和数值区间', () => {
+  assert.deepEqual(speechText('吃得开心最重要～'), ['吃得开心最重要。']);
+  assert.deepEqual(speechText('好吗？～～  \n好呀！~'), ['好吗？', '好呀！']);
+  assert.deepEqual(speechText('等3～5分钟～'), ['等三至五分钟。']);
+});
+
 test('年月日和时刻按语境读数', () => {
   assert.deepEqual(speechText('2027年12月25日 09:05'), ['二零二七年十二月二十五日九点零五分']);
   assert.deepEqual(speechText('2027-05-07 00:00:03'), ['二零二七年五月七日零点零分零三秒']);

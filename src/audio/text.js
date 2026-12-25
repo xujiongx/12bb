@@ -46,6 +46,7 @@ function normalize(line) {
     .replace(/[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}/gu, '')
     .replace(/，/g, '、')
     .normalize('NFKC')
+    .replace(/([!?。.]?)~+\s*$/, (_, stop) => stop || '。')
     .replace(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/g, '$1年$2月$3日')
     .replace(/\b\d{4}(?=年)/g, digits)
     .replace(/\b0(\d)(?=[月日号])/g, '$1')

@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import test from 'node:test';
 import { chromium } from 'playwright-core';
+import { buffet } from '../fixtures/buffet.js';
 
 test('offline Chrome build', async (t) => {
   // Simulate a clean clone with no model. Don't replace the user's dist or copy 255 MiB.
@@ -58,6 +59,11 @@ test('offline Chrome build', async (t) => {
 
   await scenario('dress both bears, capture a photo and visit the studio', 'wardrobe', wardrobe);
   await scenario('play both references and export the demo', 'studio', playback);
+  await scenario('paste, validate, undo, append and copy dialogue', 'studio', scripts, {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
   await scenario('touch editing, presets and saved draft', 'studio', editing, {
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -178,4 +184,64 @@ async function editing(p) {
   assert.equal(await p.locator('#rows textarea').count(), 3);
   assert.equal(await speaker.inputValue(), 'bubu');
   assert.equal(await line.inputValue(), '一二，明天见！');
+}
+
+async function scripts(p) {
+  const script = p.locator('#script-text');
+  const rows = () => p.locator('#rows .line').evaluateAll((items) =>
+    items.map((item) => {
+      const name = item.querySelector('select').selectedOptions[0].textContent;
+      return name + '：' + item.querySelector('textarea').value;
+    }),
+  );
+  const original = await rows();
+  const pasted = buffet.join('\\\n');
+  await p.click('#import-script');
+  assert.ok(await p.isDisabled('#append-script'));
+  await script.fill('布布：早上好！\n小兔：你好！');
+  assert.match(await p.textContent('#script-status'), /第 2 行/);
+  assert.ok(await p.isDisabled('#replace-script'));
+  assert.ok(await p.isDisabled('#append-script'));
+  assert.deepEqual(await rows(), original);
+  await script.fill(pasted);
+  assert.equal(await p.textContent('#script-status'), '共 8 句 · 布布 4 句 · 一二 4 句');
+  assert.ok(await p.locator('#script-dialog').evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await p.click('#replace-script');
+  assert.deepEqual(await rows(), buffet);
+  await p.click('#undo');
+  assert.deepEqual(await rows(), original);
+
+  // Paste the entire script into a card with maxlength=120. The preview must see it all.
+  await p.click('#add');
+  await p.locator('#rows textarea').last().evaluate((el, value) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/plain', value);
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+  }, pasted);
+  assert.equal(await script.inputValue(), pasted);
+  await p.click('#append-script');
+  const combined = original.concat(buffet);
+  assert.deepEqual(await rows(), combined);
+  await p.reload();
+  await visiblePage(p, 'studio');
+  assert.deepEqual(await rows(), combined);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  // Keep the host clipboard untouched and exercise both permission outcomes.
+  await p.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (value) => { window.copied = value; } },
+    });
+  });
+  await p.click('#copy-script');
+  assert.equal(await p.evaluate(() => window.copied), combined.join('\n'));
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await p.click('#copy-script');
+  assert.equal(await script.inputValue(), combined.join('\n'));
+  assert.ok(await script.evaluate((el) => el.readOnly && !el.selectionStart && el.selectionEnd === el.value.length));
+  await p.keyboard.press('Escape');
+  await p.click('#import-script');
+  assert.ok(await script.isEditable());
+  assert.ok(await p.isDisabled('#replace-script'));
 }

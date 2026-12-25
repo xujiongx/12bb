@@ -1,4 +1,5 @@
 import { examples, names, preset } from './presets.js';
+import { setupScriptDialog } from './script-dialog.js';
 import { $, all, face, icon, notify } from './ui.js';
 
 const storageKey = '12bb.studio.v1';
@@ -95,18 +96,36 @@ export function createEditor({ onChange, onPreview }) {
     render(lines.length - 1);
   };
 
+  function changeScript(next, message, first = 0) {
+    const old = lines;
+    const scroll = rows.scrollTop;
+    lines = next;
+    render();
+    rows.scrollTop = rows.children[first].offsetTop - rows.children[0].offsetTop;
+    notify(message, () => {
+      lines = old;
+      render();
+      rows.scrollTop = scroll;
+    });
+  }
+
+  setupScriptDialog({
+    read,
+    onImport(incoming, append) {
+      // Fill an empty last row left by “添加一句” instead of leaving a blank in the script.
+      const current = lines.at(-1).text.trim() ? lines : lines.slice(0, -1);
+      const message = (append ? '已追加 ' : '已导入 ') + incoming.length + ' 句台词';
+      if (append) changeScript(current.concat(incoming), message, current.length);
+      else changeScript(incoming, message);
+    },
+  });
+
   examples.forEach(([title, first], i) => {
     const choice = document.createElement('button');
     choice.innerHTML = face(first[0]) + `<div>${title}<span>${first[1]}</span></div>`;
     choice.onclick = () => {
       $('#presets').close();
-      const old = lines;
-      lines = preset(i);
-      render();
-      notify('已换成「' + title + '」', () => {
-        lines = old;
-        render();
-      });
+      changeScript(preset(i), '已换成「' + title + '」');
     };
     $('#choices').append(choice);
   });

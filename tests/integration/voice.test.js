@@ -21,11 +21,13 @@ test('断网合成双人台词，切页取消后重试，导出并重排停顿',
     if (r.url().includes('/zipvoice/runtime/')) parts.push(r.url());
   });
   await page.goto(home.href + '#studio');
-  await page.locator('textarea').first().fill('布布，今天一起去看星星吧！');
-  await page.locator('textarea').last().fill('好呀，一二，我带了小蛋糕！');
+  await page.click('#import-script');
+  await page.fill('#script-text', '一二：布布，今天一起去看星星吧！\n布布：好呀，一二，我带了小蛋糕！');
+  await page.click('#replace-script');
   assert.equal(parts.length, 0);
   await page.click('#generate');
   await page.waitForSelector('#busy');
+  assert.ok(await page.isDisabled('#import-script'));
   await page.click('#studio-page .back-home');
   await page.click('#home-page [href="#studio"]');
   assert.equal(await page.textContent('#badge'), '示例');

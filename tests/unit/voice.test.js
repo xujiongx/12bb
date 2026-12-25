@@ -66,21 +66,31 @@ test('平衡句中强弱，保留抑扬和停顿', () => {
   const speech = second((i) => (i < rate * 0.4 ? 0.1 : i > rate * 0.6 ? 0.42 : 0) * tone(330, i));
   const y = finishVoice(speech);
   const span = (x) => db(x.slice(16800, 21600)) - db(x.slice(2400, 7200));
-  assert.ok(span(y) > 2 && span(y) < span(speech) - 3);
+  assert.ok(span(y) > 8 && span(y) < span(speech) - 3);
   assert.ok(rms(y.slice(11520, 12480)) < 1e-5);
+});
+
+function band(samples, hz) {
+  let sin = 0,
+    cos = 0;
+  for (let i = 10800; i < 13200; i++) {
+    sin += samples[i] * tone(hz, i);
+    cos += samples[i] * Math.cos((2 * Math.PI * hz * i) / rate);
+  }
+  return 20 * Math.log10(Math.hypot(sin, cos));
+}
+
+test('相对基音轻压中高频尖锐声，保留中频', () => {
+  const x = second((i) => 0.25 * tone(400, i) + 0.05 * (tone(1200, i) + tone(3750, i)));
+  const y = finishVoice(x);
+  const gain = (hz) => band(y, hz) - band(x, hz);
+  const cut = gain(400) - gain(3750);
+  assert.ok(cut > 1.8 && cut < 2.5);
+  assert.ok(Math.abs(gain(1200) - gain(400)) < 0.4);
 });
 
 test('抑制突出的高频嘶声，保留同一时刻的中频人声', () => {
   const x = second((i) => 0.25 * tone(400, i) + (i > 9000 && i < 15000 ? 0.22 * tone(8400, i) : 0));
-  function band(samples, hz) {
-    let sin = 0,
-      cos = 0;
-    for (let i = 10800; i < 13200; i++) {
-      sin += samples[i] * tone(hz, i);
-      cos += samples[i] * Math.cos((2 * Math.PI * hz * i) / rate);
-    }
-    return 20 * Math.log10(Math.hypot(sin, cos));
-  }
   const y = finishVoice(x);
   assert.ok(band(y, 8400) < band(x, 8400) - 8);
   assert.ok(Math.abs(band(y, 400) - band(x, 400)) < 3);
