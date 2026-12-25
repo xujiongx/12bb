@@ -1,6 +1,7 @@
+import { resample } from './pitch.js';
 import workerCode from './inference.worker.js?raw';
 import { clips, transcripts } from './recordings.js';
-import { preparePrompt } from './voice.js';
+import { preparePrompt, trimMargins } from './voice.js';
 import { rate } from './wav.js';
 
 export { clips, rate };
@@ -110,21 +111,22 @@ export async function speak(text, who, speed, progress) {
     job.controller.signal.throwIfAborted();
     if (job.failure) throw job.failure;
     progress(1);
+    const pitch = who === 'yier' ? 39 : 43;
     const { samples } = await request(job, {
       text,
       config: {
         speed,
-        numSteps: 4,
+        numSteps: 6,
         // speechText already splits at natural pauses (at most 38 characters).
         // Keep the model from hard-splicing more clips or cutting quiet tails.
         silenceScale: 1,
-        extra: { guidance_scale: 3, min_words_in_sentence: 40, max_words_in_sentence: 40 },
+        extra: { guidance_scale: 2.6, min_words_in_sentence: 40, max_words_in_sentence: 40 },
         referenceText: transcripts[who],
-        referenceAudio: preparePrompt(clips[who]),
+        referenceAudio: resample(preparePrompt(clips[who], who), 50, pitch),
         referenceSampleRate: rate,
       },
     });
-    return samples;
+    return trimMargins(resample(samples, pitch, 50));
   } catch (error) {
     if (job === session) dispose();
     throw error;

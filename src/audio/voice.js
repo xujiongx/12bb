@@ -7,14 +7,43 @@ const db = (power) => 10 * Math.log10(Math.max(1e-12, power));
 const gainFor = (decibels) => 10 ** (decibels / 20);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
+function fadeOut(samples, end, length) {
+  const span = Math.max(1, length - 1);
+  for (let i = 0; i < length; i++) {
+    samples[end - 1 - i] *= (1 - Math.cos((Math.PI * i) / span)) / 2;
+  }
+}
+
+function promptCopy(input, who) {
+  // Only this take ends mid-breath. Match its last four PCM16 samples so a
+  // replacement recording of the same duration keeps its original ending.
+  const tail = [9151, 11544, 11913, 9547];
+  if (
+    who !== 'yier' ||
+    input.length !== Math.round(7.3 * rate) ||
+    !tail.every((sample, i) => input.at(i - tail.length) === sample / 32768)
+  ) {
+    return input.slice();
+  }
+  const end = Math.round(7.22 * rate);
+  const samples = new Float32Array(end + Math.round(0.16 * rate));
+  samples.set(input.subarray(0, end));
+  fadeOut(samples, end, Math.round(0.025 * rate));
+  return samples;
+}
+
 // Match the prompt levels without changing either original recording or its preview.
-export function preparePrompt(input) {
+export function preparePrompt(input, who) {
+  const samples = promptCopy(input, who);
   let power = 0;
-  for (const x of input) power += x * x;
-  const rms = Math.sqrt(power / input.length);
+  for (const x of samples) power += x * x;
+  const rms = Math.sqrt(power / samples.length);
   // The engine raises faint prompts to 0.1 RMS but never turns loud ones down.
-  const gain = rms > 0.105 ? 0.105 / rms : 1;
-  return input.map((x) => x * gain);
+  if (rms > 0.105) {
+    const gain = 0.105 / rms;
+    for (let i = 0; i < samples.length; i++) samples[i] *= gain;
+  }
+  return samples;
 }
 
 // Second-order Butterworth filter. Each utterance starts with independent state.
@@ -44,6 +73,18 @@ function powerFrames(samples) {
     for (let i = start; i < end; i++) power += samples[i] ** 2;
     return power / (end - start);
   });
+}
+
+// Preserve 40 ms of lead-in and 60 ms of decay around speech. Only trim
+// low-level margins so the gap control never changes a pause inside a line.
+export function trimMargins(input) {
+  if (!input.length) return input;
+  const powers = powerFrames(input);
+  const floor = (powers.reduce((sum, p) => sum + p, 0) / powers.length) * 0.00025;
+  const first = powers.findIndex((p) => p > floor);
+  if (first < 0) return input;
+  const last = powers.findLastIndex((p) => p > floor);
+  return input.subarray(Math.max(0, first - 8) * hop, (last + 1 + 12) * hop);
 }
 
 function smooth(values, radius) {
@@ -133,10 +174,10 @@ export function finishVoice(input) {
   balanceSpeech(samples);
   tameSibilance(samples);
   limitPeaks(samples);
-  const fade = Math.min(Math.round(0.008 * rate), Math.floor(samples.length / 2));
-  for (let i = 0; i < fade; i++) {
-    samples[i] *= i / fade;
-    samples[samples.length - 1 - i] *= i / fade;
-  }
+  const half = Math.floor(samples.length / 2);
+  const attack = Math.min(Math.round(0.008 * rate), half);
+  for (let i = 0; i < attack; i++) samples[i] *= i / attack;
+  // A final vowel can end with a short burst even after peak limiting.
+  fadeOut(samples, samples.length, Math.min(Math.round(0.04 * rate), half));
   return samples;
 }

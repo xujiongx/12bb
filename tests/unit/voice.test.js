@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { finishVoice, preparePrompt } from '../../src/audio/voice.js';
+import { finishVoice, preparePrompt, trimMargins } from '../../src/audio/voice.js';
 import { decodeWav, rate } from '../../src/audio/wav.js';
 
 const asset = (path) => decodeWav(readFileSync(new URL('../../assets/' + path, import.meta.url)));
@@ -15,7 +15,7 @@ test('只调整送进模型的副本，原声和示例源文件保持不变', ()
   for (const actor of ['yier', 'bubu']) {
     const ref = asset('一二布布声音/' + actor + '_self_introduction.wav');
     const original = ref.slice();
-    assert.ok(Math.abs(rms(preparePrompt(ref)) - 0.105) < 1e-6);
+    assert.ok(Math.abs(rms(preparePrompt(ref, actor)) - 0.105) < 1e-6);
     assert.deepEqual(ref, original);
     const demo = asset('录音棚示例/' + actor + '.wav');
     const dry = demo.slice();
@@ -26,6 +26,27 @@ test('只调整送进模型的副本，原声和示例源文件保持不变', ()
     levels.push(db(output));
   }
   assert.ok(Math.abs(levels[0] - levels[1]) < 1);
+});
+
+test('一二提示音在末尾气声前淡出，并留出静音，布布和更换后的干净录音不裁剪', () => {
+  const yier = asset('一二布布声音/yier_self_introduction.wav');
+  const bubu = asset('一二布布声音/bubu_self_introduction.wav');
+  const prompt = preparePrompt(yier, 'yier');
+  const end = Math.round(7.22 * rate);
+  const fade = Math.round(0.025 * rate);
+  assert.equal(prompt.length, end + Math.round(0.16 * rate));
+  assert.ok(prompt.subarray(end - 1).every((x) => x === 0));
+  const gain = rms(prompt.subarray(0, rate)) / rms(yier.subarray(0, rate));
+  for (const i of [0, fade / 2, fade - 1]) {
+    const expected = yier[end - fade + i] * gain * (1 + Math.cos((Math.PI * i) / (fade - 1))) / 2;
+    assert.ok(Math.abs(prompt[end - fade + i] - expected) < 1e-6);
+  }
+  assert.deepEqual(preparePrompt(bubu, 'bubu'), preparePrompt(bubu));
+  yier.fill(0.25, end);
+  assert.deepEqual(preparePrompt(yier, 'yier'), preparePrompt(yier));
+  yier.fill(0, end);
+  assert.deepEqual(preparePrompt(yier, 'yier'), preparePrompt(yier));
+  assert.equal(preparePrompt(yier.subarray(0, end), 'yier').length, end);
 });
 
 test('弱声不会被个别峰值压低，两句相差 20 dB 时仍能拉齐音量', () => {
@@ -63,4 +84,40 @@ test('抑制突出的高频嘶声，保留同一时刻的中频人声', () => {
   const y = finishVoice(x);
   assert.ok(band(y, 8400) < band(x, 8400) - 8);
   assert.ok(Math.abs(band(y, 400) - band(x, 400)) < 3);
+});
+
+test('静音只处理首尾，保留声母、末尾余音和所有句中空白', () => {
+  const input = new Float32Array(rate);
+  const speech = second((i) => tone(288, i)).subarray(0, rate * 0.2);
+  input.set(speech, rate * 0.2);
+  input.set(speech, rate * 0.6);
+  const before = input.slice();
+  const output = trimMargins(input);
+  assert.deepEqual(input, before);
+  assert.deepEqual(output, input.subarray(rate * 0.16, rate * 0.86));
+  assert.deepEqual(trimMargins(new Float32Array(rate)), new Float32Array(rate));
+  assert.deepEqual(trimMargins(speech), speech);
+});
+
+test('裁剪保留轻声起音和尾音，不会把微弱的辅音当成空白', () => {
+  const input = new Float32Array(rate);
+  input.fill(0.004, rate * 0.2, rate * 0.8);
+  input.fill(0.2, rate * 0.3, rate * 0.7);
+  assert.deepEqual(trimMargins(input), input.subarray(rate * 0.16, rate * 0.86));
+  assert.equal(trimMargins(new Float32Array()).length, 0);
+});
+
+test('收住末尾 10 到 15 毫秒的突发声，保持尾字主体音量和短音频有效', () => {
+  const x = second((i) => 0.2 * tone(400, i));
+  const ms = rate / 1000;
+  for (let i = x.length - 15 * ms; i < x.length - 10 * ms; i++) x[i] *= 3;
+  const y = finishVoice(x);
+  const vowel = db(y.subarray(-150 * ms, -50 * ms));
+  assert.ok(Math.abs(vowel - db(y.subarray(100 * ms, 500 * ms))) < 1);
+  assert.ok(db(y.subarray(-15 * ms, -10 * ms)) < vowel - 2);
+  for (const n of [1, 2, 3, 200]) {
+    const short = finishVoice(x.slice(1, 1 + n));
+    assert.equal(short.length, n);
+    assert.ok(short.every(Number.isFinite));
+  }
 });
