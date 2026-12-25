@@ -1,5 +1,6 @@
 import workerCode from './inference.worker.js?raw';
 import { clips, transcripts } from './recordings.js';
+import { preparePrompt } from './voice.js';
 import { rate } from './wav.js';
 
 export { clips, rate };
@@ -113,9 +114,13 @@ export async function speak(text, who, speed, progress) {
       text,
       config: {
         speed,
-        numSteps: 2,
+        numSteps: 4,
+        // speechText already splits at natural pauses (at most 38 characters).
+        // Keep the model from hard-splicing more clips or cutting quiet tails.
+        silenceScale: 1,
+        extra: { guidance_scale: 3, min_words_in_sentence: 40, max_words_in_sentence: 40 },
         referenceText: transcripts[who],
-        referenceAudio: clips[who],
+        referenceAudio: preparePrompt(clips[who]),
         referenceSampleRate: rate,
       },
     });

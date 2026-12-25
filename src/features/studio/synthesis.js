@@ -1,5 +1,6 @@
 import { clips, rate, speak } from '../../audio/engine.js';
 import { speechText } from '../../audio/text.js';
+import { finishVoice } from '../../audio/voice.js';
 
 // The same sample offsets drive playback, waveform, active speaker and WAV export.
 export function compose(parts, silence) {
@@ -17,24 +18,12 @@ export function compose(parts, silence) {
   return { samples, regions, duration: total / rate };
 }
 
-function level(samples) {
-  // Keep some headroom, with a short ramp at the join to prevent edge clicks.
-  let peak = 0;
-  for (const x of samples) peak = Math.max(peak, Math.abs(x));
-  if (peak < 0.001) throw Error('这句没有发出声音，请补充中文台词再试。');
-  const gain = Math.min(1.2, 0.96 / peak);
-  for (let i = 0; i < samples.length; i++) {
-    samples[i] *= gain * Math.min(1, i / 120, (samples.length - i - 1) / 120);
-  }
-  return samples;
-}
-
 // Cached speech is independent of line order and of the silence inserted between lines.
 export function createSynthesis(demo) {
   const cache = new Map();
   const cacheKey = (who, text, speed) => JSON.stringify([who, text, Number(speed)]);
   const samples = demo.lines.map(({ who, text }, row) => {
-    const audio = clips['demo_' + who];
+    const audio = finishVoice(clips['demo_' + who]);
     cache.set(cacheKey(who, speechText(text)[0], demo.speed), audio);
     return { who, row, audio };
   });
@@ -52,7 +41,7 @@ export function createSynthesis(demo) {
           const progress = (fraction) => onProgress(fraction, who, done + 1, count);
           progress(0);
           const samples = await speak(text, who, +speed, progress);
-          cache.set(id, level(samples));
+          cache.set(id, finishVoice(samples));
           if (cache.size > 64) cache.delete(cache.keys().next().value);
         }
         audio.push({ who, audio: cache.get(id) });

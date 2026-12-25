@@ -44,6 +44,9 @@ test('断网合成双人台词，切页取消后重试，导出并重排停顿',
   }
   const first = await render();
   assert.ok(parts.length > 1 && first.length > 24000 && first.some((x) => x > 0.01));
+  const rms = Math.sqrt(first.reduce((sum, x) => sum + x * x, 0) / first.length);
+  assert.ok(rms > 0.1 && rms < 0.26, '合成音量异常，RMS = ' + rms);
+  assert.ok(first.every((x) => Math.abs(x) <= 0.891), '导出后应保留约 1 dB 峰值余量');
   const count = parts.length;
   await page.press('#gap', 'ArrowRight');
   const longer = await render();

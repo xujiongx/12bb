@@ -3,6 +3,8 @@ import { compose } from './synthesis.js';
 import { names } from './presets.js';
 import { $, all, icon, time, notify } from './ui.js';
 
+const fadeSeconds = 0.006;
+
 export function createPlayer(demoTrack) {
   const rows = $('#rows');
   let draftKey = demoTrack.key;
@@ -10,7 +12,7 @@ export function createPlayer(demoTrack) {
     preview,
     ctx,
     source,
-    started,
+    tailUntil = 0,
     raf,
     position = 0;
   const current = () => preview || track;
@@ -80,14 +82,31 @@ export function createPlayer(demoTrack) {
     }
     all('.single').forEach((el, i) => (el.innerHTML = icon(preview?.row === i ? 'close' : 'play')));
   }
+  function playhead({ offset, startTime }) {
+    return Math.min(current().duration, offset + Math.max(0, ctx.currentTime - startTime));
+  }
   function stop() {
     cancelAnimationFrame(raf);
     if (source) {
-      position = Math.max(0, ctx.currentTime - started);
-      source.onended = null;
-      source.stop();
-      source.disconnect();
+      position = playhead(source);
+      const { node, gain, startTime, endTime, fade } = source;
       source = null;
+      const now = ctx.currentTime;
+      if (now <= startTime) {
+        // A rapid seek can replace a queued source before its first sample.
+        node.stop(now);
+      } else if (now >= endTime - fade) {
+        // The scheduled end ramp is already running.
+        tailUntil = endTime;
+      } else {
+        // Compute the current attack level without relying on cancelAndHoldAtTime.
+        const level = Math.min(1, (now - startTime) / fade);
+        tailUntil = Math.min(endTime, now + fadeSeconds);
+        gain.cancelScheduledValues(now);
+        gain.setValueAtTime(level, now);
+        gain.linearRampToValueAtTime(0, tailUntil);
+        node.stop(tailUntil);
+      }
     }
     controls();
     paint();
@@ -133,15 +152,36 @@ export function createPlayer(demoTrack) {
       buffer = ctx.createBuffer(1, current().samples.length, rate);
       buffer.copyToChannel(current().samples, 0);
     }
-    source = ctx.createBufferSource();
-    source.buffer = buffer;
-    source.connect(ctx.destination);
-    source.onended = restoreTrack;
-    started = ctx.currentTime - position;
-    source.start(0, position);
+    const node = ctx.createBufferSource();
+    const envelope = ctx.createGain();
+    const gain = envelope.gain;
+    node.buffer = buffer;
+    node.connect(envelope);
+    envelope.connect(ctx.destination);
+    // Keep the new source silent until the previous playback has faded out.
+    const startTime = Math.max(ctx.currentTime, tailUntil);
+    const remaining = buffer.duration - position;
+    const endTime = startTime + remaining;
+    const fade = Math.min(fadeSeconds, remaining / 2);
+    gain.setValueAtTime(0, startTime);
+    gain.linearRampToValueAtTime(1, startTime + fade);
+    gain.setValueAtTime(1, endTime - fade);
+    gain.linearRampToValueAtTime(0, endTime);
+    const playback = { node, gain, startTime, endTime, fade, offset: position };
+    source = playback;
+    node.onended = () => {
+      node.onended = null;
+      node.disconnect();
+      envelope.disconnect();
+      if (source !== playback) return;
+      source = null;
+      restoreTrack();
+    };
+    node.start(startTime, position);
     controls();
     function tick() {
-      position = Math.min(current().duration, ctx.currentTime - started);
+      if (source !== playback) return;
+      position = playhead(playback);
       paint();
       raf = requestAnimationFrame(tick);
     }

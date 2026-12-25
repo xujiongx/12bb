@@ -116,6 +116,20 @@ async function playback(p) {
     assert.equal(Number(await p.getAttribute('#seek', 'max')), duration);
     assert.ok(await p.isVisible('#bear-' + who + '.speaking'));
   }
+  // Rapid seeks retire multiple sources. An older onended must not reset playback.
+  await p.locator('#seek').evaluate((slider) => {
+    for (const time of [1.2, 2.4, 0.9, 1.5]) {
+      slider.value = String(time);
+      slider.dispatchEvent(new Event('input'));
+    }
+  });
+  await p.waitForFunction(() => Number(document.querySelector('#seek').value) > 1.55);
+  assert.ok(await p.isVisible('#bear-bubu.speaking'));
+  await p.click('#studio-play');
+  assert.equal(await p.getAttribute('#studio-play', 'aria-label'), '播放');
+  await p.click('#studio-play');
+  await p.waitForFunction(() => Number(document.querySelector('#seek').value) > 1.7);
+  assert.equal(await p.textContent('#track-title'), '原声试听');
   await p.click('#studio-save'); // Return from the reference to the two-line demo.
   assert.equal(await p.textContent('#badge'), '示例');
   const seconds = Number(await p.getAttribute('#seek', 'max'));

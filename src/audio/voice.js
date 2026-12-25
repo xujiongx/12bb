@@ -1,0 +1,142 @@
+import { rate } from './wav.js';
+
+const hop = rate / 200; // 5 ms per gain control point
+const speechDb = -14; // Active speech RMS in dBFS, measured before limiting
+const ceiling = 0.89; // Approximately 1 dB of sample headroom
+const db = (power) => 10 * Math.log10(Math.max(1e-12, power));
+const gainFor = (decibels) => 10 ** (decibels / 20);
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+// Match the prompt levels without changing either original recording or its preview.
+export function preparePrompt(input) {
+  let power = 0;
+  for (const x of input) power += x * x;
+  const rms = Math.sqrt(power / input.length);
+  // The engine raises faint prompts to 0.1 RMS but never turns loud ones down.
+  const gain = rms > 0.105 ? 0.105 / rms : 1;
+  return input.map((x) => x * gain);
+}
+
+// Second-order Butterworth filter. Each utterance starts with independent state.
+function filter(samples, hz, highpass) {
+  const k = Math.tan((Math.PI * hz) / rate);
+  const norm = 1 / (1 + Math.SQRT2 * k + k * k);
+  const b0 = (highpass ? 1 : k * k) * norm;
+  const b1 = (highpass ? -2 : 2) * b0;
+  const a1 = 2 * (k * k - 1) * norm;
+  const a2 = (1 - Math.SQRT2 * k + k * k) * norm;
+  let z1 = 0,
+    z2 = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const x = samples[i];
+    const y = b0 * x + z1;
+    z1 = b1 * x - a1 * y + z2;
+    z2 = b0 * x - a2 * y;
+    samples[i] = y;
+  }
+}
+
+function powerFrames(samples) {
+  return Float64Array.from({ length: Math.ceil(samples.length / hop) }, (_, frame) => {
+    const start = frame * hop,
+      end = Math.min(samples.length, start + hop);
+    let power = 0;
+    for (let i = start; i < end; i++) power += samples[i] ** 2;
+    return power / (end - start);
+  });
+}
+
+function smooth(values, radius) {
+  const sums = new Float64Array(values.length + 1);
+  for (let i = 0; i < values.length; i++) sums[i + 1] = sums[i] + values[i];
+  return values.map((_, i) => {
+    const start = Math.max(0, i - radius),
+      end = Math.min(values.length, i + radius + 1);
+    return (sums[end] - sums[start]) / (end - start);
+  });
+}
+
+// Interpolate between frames so the gain itself never steps at a block boundary.
+function applyGain(samples, gains) {
+  for (let frame = 0; frame * hop < samples.length; frame++) {
+    const g = gains[frame],
+      slope = ((gains[frame + 1] ?? g) - g) / hop;
+    const start = frame * hop,
+      end = Math.min(samples.length, start + hop);
+    for (let i = start; i < end; i++) samples[i] *= g + (i - start) * slope;
+  }
+}
+
+function balanceSpeech(samples) {
+  const power = powerFrames(samples);
+  const frames = smooth(power, 3); // 35 ms
+  const average = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+  // Exclude pauses. A single loud consonant must not set the level of a whole line.
+  const threshold = Math.max(1e-6, average(frames) * 0.01);
+  const active = frames.filter((p) => p > threshold);
+  if (!active.length) throw Error('这句没有发出声音，请补充中文台词再试。');
+  const reference = db(average(active));
+  const gain = clamp(speechDb - reference, -24, 22);
+  const local = smooth(power, 26).map((p) => {
+    const delta = reference - db(p);
+    return clamp(delta * 0.5, -4, 5) * clamp((25 - delta) / 10, 0, 1);
+  });
+  const correction = smooth(local, 12);
+  const gains = frames.map((p, i) => {
+    // Gently attenuate quiet gaps without gating off the ends of words.
+    const floor = clamp((db(p) + gain + 42) * 0.8, -14, 0);
+    return gainFor(gain + correction[i] + floor);
+  });
+  applyGain(samples, smooth(gains, 2));
+}
+
+function tameSibilance(samples) {
+  // Filter forward and backward to align the high band with the dry voice.
+  const high = samples.slice();
+  filter(high, 5400, true);
+  filter(high.reverse(), 5400, true);
+  high.reverse();
+  const fullPower = smooth(powerFrames(samples), 2);
+  const reduction = smooth(powerFrames(high), 2).map((power, i) => {
+    const level = db(power);
+    const share = clamp((level - db(fullPower[i]) + 16) / 10, 0, 1);
+    const cut = clamp((level + 29) * 0.7, 0, 9) * share;
+    return 1 - gainFor(-cut);
+  });
+  applyGain(high, smooth(reduction, 1));
+  for (let i = 0; i < samples.length; i++) samples[i] -= high[i];
+}
+
+function limitPeaks(samples) {
+  const gains = new Float64Array(Math.ceil(samples.length / hop) + 1).fill(1);
+  for (let frame = 0; frame < gains.length - 1; frame++) {
+    const start = frame * hop,
+      end = Math.min(samples.length, start + hop);
+    let peak = 0;
+    for (let i = start; i < end; i++) peak = Math.max(peak, Math.abs(samples[i]));
+    if (peak <= ceiling) continue;
+    // Both endpoints cover the peak, with 10 ms lookahead and 50 ms release.
+    const cut = 1 - ceiling / peak;
+    for (let j = Math.max(0, frame - 2); j <= Math.min(gains.length - 1, frame + 11); j++) {
+      const distance = Math.max(0, (frame - j) / 2, (j - frame - 1) / 10);
+      gains[j] = Math.min(gains[j], 1 - cut * (1 - distance));
+    }
+  }
+  applyGain(samples, gains);
+}
+
+// Process once before caching. Playback and WAV export share these exact samples.
+export function finishVoice(input) {
+  const samples = input.slice();
+  filter(samples, 95, true);
+  filter(samples, 8100, false);
+  balanceSpeech(samples);
+  tameSibilance(samples);
+  limitPeaks(samples);
+  const fade = Math.min(Math.round(0.008 * rate), Math.floor(samples.length / 2));
+  for (let i = 0; i < fade; i++) {
+    samples[i] *= i / fade;
+    samples[samples.length - 1 - i] *= i / fade;
+  }
+  return samples;
+}
