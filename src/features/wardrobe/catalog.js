@@ -6,6 +6,11 @@ export const palette = [
   '#b399e3',
   '#f35147',
   '#704c42',
+  '#354e76',
+  '#f59250',
+  '#248a81',
+  '#f6e2b6',
+  '#434356',
 ];
 export const labels = [
   [
@@ -57,7 +62,20 @@ export const colors = [
   [0, 6, 6, 1, 5, 5, 0, 3, 5, 6, 1, 4],
 ];
 
-export const hueNames = ['樱花粉', '奶酪黄', '薄荷绿', '天空蓝', '香芋紫', '草莓红', '可可棕'];
+export const hueNames = [
+  '樱花粉',
+  '奶酪黄',
+  '薄荷绿',
+  '天空蓝',
+  '香芋紫',
+  '草莓红',
+  '可可棕',
+  '海军蓝',
+  '蜜橘橙',
+  '孔雀绿',
+  '奶油杏',
+  '墨灰',
+];
 
 export const sets = [
   { name: '樱花祭', items: [6, 6, 6] },
@@ -67,6 +85,27 @@ export const sets = [
   { name: '面包师', items: [10, 10, 10] },
   { name: '星月精灵', items: [11, 11, 11] },
 ];
+// Keep exported look IDs stable. Append collections without reordering the first 12 items.
+// The three pieces in each collection are also available separately for mixing.
+const collections = [
+  ['雨天探险', '小雨衣', '渔夫帽', '小鸭伞', 1, 1, 3],
+  ['森林花匠', '园艺裙', '草编帽', '向日葵', 9, 10, 1],
+  ['极地来信', '绒边袄', '毛球帽', '爱心信', 5, 5, 0],
+  ['远航船长', '船长制服', '船长帽', '望远镜', 7, 7, 6],
+  ['星河宇航', '宇航服', '星球发箍', '推进器', 3, 4, 3],
+  ['甜心派对', '糖果裙', '派对帽', '棒棒糖', 0, 0, 0],
+  ['魔术时光', '燕尾服', '高礼帽', '星光棒', 11, 11, 4],
+  ['暖冬驯鹿', '雪花毛衣', '驯鹿角', '铃铛', 9, 6, 5],
+  ['新春送福', '唐装', '瓜皮帽', '小灯笼', 5, 5, 5],
+  ['摇滚歌手', '皮夹克', '摇滚头巾', '麦克风', 11, 5, 4],
+];
+for (const entry of collections) {
+  const items = labels.map((category, k) => {
+    colors[k].push(entry[4 + k]);
+    return category.push(entry[1 + k]) - 1;
+  });
+  sets.push({ name: entry[0], items });
+}
 export const setTab = labels.length;
 export const tabs = [...labels, sets.map((s) => s.name)];
 export const currentSet = (choices) =>

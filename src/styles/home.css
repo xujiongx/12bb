@@ -344,3 +344,22 @@
     padding-inline: 6px;
   }
 }
+
+#home-page .home-voices {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(26px, 5vh, 50px);
+  padding: 11px 19px;
+  color: #345f58;
+  background: #f5fffa;
+  border: 2px solid #46776b;
+  border-radius: 26px;
+  box-shadow: 0 4px #8cbaa6;
+  font-weight: 800;
+  text-decoration: none;
+  & svg { width: 24px; color: #319480; }
+  & span { font-size: 13px; font-weight: 500; }
+  & b { line-height: 1; font-size: 22px; }
+  &:hover { background: #dcf7ed; }
+}

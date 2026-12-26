@@ -1,11 +1,12 @@
 import template from './page.html?raw';
 import { dispose } from '../../audio/engine.js';
+import { voiceNames as names } from '../../audio/registry.js';
 import { speechText } from '../../audio/text.js';
 import { renderRoom } from './art.js';
 import { createEditor } from './editor.js';
 import { matchDemo } from './demos.js';
+import { setupHistory } from './history.js';
 import { createPlayer } from './player.js';
-import { names } from './presets.js';
 import { createSynthesis } from './synthesis.js';
 import { $, all, notify, setupControls, time } from './ui.js';
 
@@ -28,6 +29,7 @@ export function mount(root) {
   setupControls();
   const synthesis = createSynthesis();
   const player = createPlayer();
+  const history = setupHistory(player);
   const editor = createEditor({
     onChange: (draft) => player.updateDraft(draft, synthesis.mixKey(draft)),
     onPreview: (row) => (player.isPreviewing(row) ? player.restoreTrack() : generate(row)),
@@ -44,6 +46,11 @@ export function mount(root) {
     const plan = draft.lines.flatMap(({ who, text }, row) =>
       index === undefined || row === index ? [{ who, row, parts: speechText(text) }] : [],
     );
+    const missing = plan.find(({ who }) => !Object.hasOwn(names, who));
+    if (missing) {
+      $('#rows').children[missing.row].querySelector('select').focus();
+      return notify('第 ' + (missing.row + 1) + ' 行的声音缺失，请重新选择，或到声音库导入原声音包。');
+    }
     const empty = plan.find((p) => !p.parts.length);
     if (empty) {
       $('#rows').children[empty.row].querySelector('textarea').focus();
@@ -66,6 +73,7 @@ export function mount(root) {
       const result = prepared || (await synthesis.render(plan, draft, progress, retake));
       if (id !== generation) return;
       player.playResult(result, synthesis.mixKey(draft), index, plan[0].who, retake);
+      if (index === undefined && !prepared) history.save(result, draft, names);
     } catch (e) {
       error = e;
     } finally {
@@ -80,7 +88,7 @@ export function mount(root) {
     else if (error) {
       console.error(error);
       notify(
-        /模型|台词|发出声音/.test(error.message)
+        /模型|台词|声音/.test(error.message)
           ? error.message
           : '生成失败，请尝试缩短台词，或用桌面 Chrome 重新打开。',
       );
@@ -97,5 +105,5 @@ export function mount(root) {
     if (editor.busy) editor.lock(false);
     for (const dialog of all('dialog[open]')) dialog.close();
   }
-  return { pause };
+  return { pause, resume: editor.refreshVoices };
 }

@@ -1,0 +1,47 @@
+<header class="v-head">
+  <a href="#home" class="back-home" aria-label="返回首页"><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 11 10-9 10 9v10h-7v-7H9v7H2Z"/></svg></a>
+  <h1>声音库</h1>
+  <nav><a href="#wardrobe" data-symbol="hanger">换装屋</a><a href="#studio" data-symbol="right">去录音棚</a></nav>
+</header>
+<main>
+  <div class="v-intro">
+    <div><h2>我的角色声音</h2><p>试听喜欢的声音，在录音棚用角色名编排对话。</p></div>
+    <div class="v-tools">
+      <button id="voice-import" data-symbol="save">导入声音包</button>
+      <input hidden id="voice-pack" type="file" accept=".json,application/json" />
+      <button class="v-primary" id="voice-new" data-symbol="plus">新建声音</button>
+    </div>
+  </div>
+  <p id="voice-warning" hidden></p>
+  <div class="v-bar">
+    <div id="voice-tabs" role="group" aria-label="声音来源"><button data-kind="all">全部</button><button data-kind="mine">我的声音</button><button data-kind="builtin">内置与仓库</button></div>
+    <label><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="voice-search" type="search" placeholder="搜索名称、标签或效果" aria-label="搜索声音"/></label>
+  </div>
+  <div id="voice-cards"></div>
+  <p hidden id="voice-none">没有匹配的声音。可以换个关键词，或新建自己的声音。</p>
+  <footer>自定义声音保存在当前浏览器。换设备前请导出声音包，包内含录音和逐字稿。<br>请使用已获授权的录音。ZipVoice-Distill 权重限署名、非商业使用。</footer>
+</main>
+<p id="voice-status" role="status" hidden></p>
+<dialog id="voice-dialog" aria-labelledby="voice-title">
+  <form id="voice-form">
+    <div class="v-heading"><h2 id="voice-title">新建声音</h2><button type="button" id="voice-close" aria-label="关闭" data-symbol="close"></button></div>
+    <fieldset>
+      <label class="v-name">角色名<input type="text" id="voice-name" placeholder="例如 小雪" maxlength="16" required /></label>
+      <label>头像<select id="voice-avatar"></select></label>
+      <label class="v-wide">标签<input type="text" id="voice-tags" placeholder="温暖、活泼、旁白（最多 5 个）" maxlength="60"/></label>
+      <div class="v-source v-wide">
+        <div><strong>参考录音</strong><p id="voice-source">请选 2 至 15 秒的单人清晰录音，推荐 5 至 10 秒。</p></div>
+        <button type="button" id="voice-upload" data-symbol="plus">选取录音</button>
+        <input hidden type="file" id="voice-file" accept="audio/*,.wav,.m4a,.mp3,.flac"/>
+        <audio hidden id="voice-audio" controls preload="metadata"></audio>
+      </div>
+      <label class="v-wide">录音逐字稿<textarea id="voice-transcript" rows="2" maxlength="160" placeholder="写下录音里说的每一个字，包含停顿和标点。" required></textarea></label>
+      <label>语速 <output id="voice-speed-value"></output><input id="voice-speed" type="range" min="0.75" max="1.25" step="0.05" value="1"/></label>
+      <label>音调 <output id="voice-pitch-value"></output><input id="voice-pitch" type="range" min="-6" max="6" step="1" value="0"/></label>
+      <label class="v-wide">声音效果<select id="voice-effect"></select></label>
+      <div class="v-wide v-read"><label>试读台词<input id="voice-text" maxlength="120" value="你好呀，今天我们一起去看星星吧！"/></label><button type="button" id="voice-test" data-symbol="play">试读</button></div>
+    </fieldset>
+    <p id="voice-hint" role="status">录音只在本机处理。请使用已获授权的声音。</p>
+    <div class="v-end"><button type="button" id="voice-cancel" hidden>取消试读</button><button type="button" id="voice-backup" data-symbol="save">导出声音包</button><button type="submit" id="voice-save" class="v-primary">保存声音</button></div>
+  </form>
+</dialog>

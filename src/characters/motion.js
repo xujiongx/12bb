@@ -355,6 +355,213 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     ];
     arms[outer] = [s * 0.489, -0.675, 0.154 - 0.718 * step];
   }
+  // Two small consecutive nods with a longer pause for listening.
+  if (id === 18) {
+    const t = (phase * 0.5) % 1;
+    const agree = pulse(t, 0.04, 0.19, 0.21, 0.37) + pulse(t, 0.4, 0.53, 0.57, 0.72);
+    nod = -0.077 + 0.34 * agree;
+    lean = 0.047 * agree;
+    stretch = 1 - 0.034 * agree;
+    blink = agree > 0.81;
+    smile = true;
+  }
+  if (id === 19) {
+    const no = sin(wave * 1.2) * pulse((phase * 0.4) % 1, 0, 0.19, 0.62, 0.87);
+    yturn = 0.45 * no;
+    roll = 0.05 * no;
+    rock = -0.26 * no;
+    tilt = 0.04 * no;
+    pout = true;
+    for (const j of [0, 1]) arms[j] = [j ? 0.62 : -0.62, -0.36, 0.68];
+  }
+  if (id === 20) {
+    const twinkle = pulse((phase * 0.65) % 1, 0.15, 0.31, 0.47, 0.79);
+    wink = twinkle > 0.55 ? outer : -1;
+    tilt = -s * 0.177 * twinkle;
+    smile = twinkle > 0.43;
+    feet[outer] = 0.6 * twinkle;
+    arms[outer] = [s * (0.38 + 0.34 * twinkle), -0.82 + 1.07 * twinkle, 0.48];
+  }
+  if (id === 21) {
+    const peek = 0.5 - 0.5 * cos(wave * 0.4);
+    lean = 0.13 * peek;
+    nod = -0.26 * peek;
+    tilt = s * 0.248 * peek;
+    yturn = -s * (0.08 + 0.34 * peek);
+    pout = peek > 0.71;
+    arms[inner] = [s * 0.26, -0.74 + 0.91 * peek, 0.9, 0.46, 0.44];
+    arms[outer] = [s * 0.33, -0.9, -0.34 * peek];
+  }
+  if (id === 22) {
+    const t = (phase * 0.86) % 1;
+    const cheer = pulse(t, 0.1, 0.33, 0.63, 0.94);
+    const spring = max(0, 1 - ((t - 0.465) / 0.228) ** 2);
+    const squat = pulse(t, 0, 0.13, 0.16, 0.24) + pulse(t, 0.69, 0.78, 0.8, 0.94);
+    hop = 0.255 * spring;
+    stretch = 1 - 0.09 * squat;
+    tuck = 0.31 * spring;
+    nod = 0.115 * squat - 0.114 * cheer;
+    blink = cheer > 0.79;
+    smile = true;
+    for (const j of [0, 1]) {
+      const sign = j ? 1 : -1;
+      arms[j] = [0.69 * sign, -0.77 + 1.54 * cheer, 0.65, 0.59, 0.282, 1.077];
+    }
+  }
+  if (id === 23) {
+    const salute = pulse((phase * 0.4) % 1, 0.05, 0.21, 0.66, 0.87);
+    tilt = s * 0.061 * salute;
+    yturn = s * 0.132 * salute;
+    nod = -0.047 * salute;
+    arms[outer] = [
+      s * 0.362,
+      -0.85 + 1.66 * salute,
+      0.18 + 0.59 * salute,
+      0.58,
+      0.19 + 0.29 * salute,
+      0.91 + 0.52 * salute,
+    ];
+  }
+  if (id === 24) {
+    // Reach towards the viewer and draw the paw back under the chin.
+    const beckon = 0.5 - 0.5 * cos(wave * 1.36);
+    tilt = -s * 0.12;
+    lean = 0.07;
+    stretch = 1 - 0.035 * beckon;
+    nod = -0.092 + 0.076 * beckon;
+    smile = true;
+    arms[outer] = [
+      s * (0.44 - 0.36 * beckon),
+      -0.28 + 0.66 * beckon,
+      1,
+      0.56,
+      0.38,
+      1.35 - 0.36 * beckon,
+    ];
+  }
+  if (id === 25) {
+    const cuddle = sin(wave * 0.61);
+    tilt = -0.185 * cuddle;
+    roll = 0.064 * cuddle;
+    pout = true;
+    squeeze = abs(cuddle) > 0.86;
+    for (const j of [0, 1]) arms[j] = [j ? 0.23 : -0.23, 0.188, 1, 0.455, 0.445, 1.16];
+  }
+  if (id === 26) {
+    const huff = sin(wave * 0.615);
+    nod = -0.094 + 0.068 * huff;
+    stretch = 1 + 0.024 * huff;
+    tilt = s * 0.074;
+    rock = 0.157 * huff;
+    pout = true;
+    feet[inner] = -0.62 * max(0, huff);
+    for (const j of [0, 1]) arms[j] = [j ? -0.19 : 0.19, -0.76, 0.56, 0.728, 0.131, 0.84];
+  }
+  if (id === 27) {
+    const step = sin(wave * 0.853);
+    yturn = 0.277;
+    roll = 0.042 * step;
+    tilt = -roll;
+    rock = 0.11 * step;
+    nod = 0.044 * cos(wave * 1.706);
+    stretch = 1 - 0.021 * step * step;
+    for (const j of [0, 1]) {
+      const stride = (j ? 1 : -1) * step;
+      feet[j] = 0.716 * stride;
+      arms[j] = [j ? 0.245 : -0.245, -0.845, 0.114 + 0.742 * stride];
+    }
+  }
+  if (id === 28) {
+    const kick = sin(wave * 0.588);
+    lean = -0.146 * kick * kick;
+    roll = 0.104 * kick;
+    tilt = -0.18 * kick;
+    smile = true;
+    for (const j of [0, 1]) {
+      const sign = j ? 1 : -1;
+      feet[j] = -1.19 * max(0, kick * sign);
+      arms[j] = [0.813 * sign, -0.368 + 0.433 * sign * kick, 0.323];
+    }
+  }
+  if (id === 29) {
+    const punch = sin(wave * 1.114);
+    yturn = -0.172 * punch;
+    rock = -0.238 * punch;
+    nod = 0.075;
+    pout = true;
+    stretch = 0.962 + 0.035 * punch * punch;
+    for (const j of [0, 1]) {
+      const sign = j ? 1 : -1;
+      const jab = max(0, sign * punch) ** 2;
+      arms[j] = [-sign * 0.184, 0.094 - 0.43 * jab, 1, 0.491, 0.427, 1.025 + 0.466 * jab];
+      feet[j] = 0.48 * jab;
+    }
+  }
+  if (id === 30) {
+    const balance = sin(wave * 0.54);
+    sway = -0.122 * s;
+    roll = s * (0.117 + 0.052 * balance);
+    tilt = -1.69 * roll;
+    feet[outer] = 1.017 + 0.123 * balance;
+    arms[outer] = [s, -0.032 - 0.224 * balance, 0.031];
+    arms[inner] = [-s, -0.032 + 0.224 * balance, 0.138];
+    pout = balance > 0.53;
+  }
+  if (id === 31) {
+    const flap = sin(wave * 1.18);
+    hop = 0.38 + 0.084 * cos(wave * 1.18);
+    lean = 0.287;
+    nod = -0.362;
+    rock = 0.223 * sin(wave * 0.276);
+    smile = true;
+    for (const j of [0, 1]) {
+      arms[j] = [j ? 1 : -1, -0.058 + 0.617 * flap, 0.187];
+      feet[j] = 0.711 + (j ? 0.14 : -0.14) * flap;
+    }
+  }
+  if (id === 32) {
+    const wish = pulse((phase * 0.274) % 1, 0.04, 0.34, 0.65, 0.95);
+    sleepy = wish > 0.28;
+    nod = -0.106 + 0.294 * wish;
+    tilt = -s * 0.044;
+    for (const j of [0, 1])
+      arms[j] = [(j ? -1 : 1) * 0.505, -0.36 + 0.27 * wish, 0.91, 0.413, 0.425, 1.12];
+  }
+  if (id === 33) {
+    const giggle = abs(sin(wave * 1.55)) * pulse((phase * 0.41) % 1, 0, 0.19, 0.59, 0.89);
+    nod = -0.164 + 0.201 * giggle;
+    lean = -0.048 + 0.212 * giggle;
+    stretch = 1 - 0.046 * giggle;
+    smile = true;
+    squeeze = giggle > 0.17;
+    for (const j of [0, 1]) arms[j] = [j ? -0.24 : 0.24, -0.74, 0.67, 0.49, 0.394, 1];
+  }
+  if (id === 34) {
+    // Pull back enough to keep the foreheads separate during a mirrored bow.
+    const greet = pulse((phase * 0.39) % 1, 0.12, 0.41, 0.55, 0.86);
+    yturn = -s * 0.844;
+    sway = s * 0.17 * greet;
+    lean = 0.153 * greet;
+    nod = 0.246 * greet;
+    sleepy = greet > 0.32;
+    smile = !sleepy;
+    for (const j of [0, 1]) arms[j] = [j ? -0.52 : 0.52, -0.41, 0.974, 0.424, 0.404];
+  }
+  if (id === 35) {
+    const beat = sin(wave * 0.612);
+    const hopTime = (phase * 1.224) % 1;
+    const flight = max(0, 1 - ((hopTime - 0.5) / 0.267) ** 2);
+    yturn = -s * (0.272 + 0.213 * beat);
+    roll = 0.085 * s * beat;
+    tilt = -0.16 * s * beat;
+    hop = 0.128 * flight;
+    smile = true;
+    blink = beat < -0.7;
+    feet[inner] = -0.865 * max(0, -beat);
+    feet[outer] = -0.865 * max(0, beat);
+    arms[inner] = [-s * 0.624, -0.218 + 0.411 * beat, 0.767, 0.555, 0.193, 0.984];
+    arms[outer] = [s * 0.906, -0.237 - 0.837 * beat, 0.312];
+  }
   // Ease into a different move, then follow its keyframes exactly. This
   // keeps short contacts in sync with the effects at any display rate.
   const follow = id >= 9 ? smooth(phase / 0.25) : 0;
@@ -373,7 +580,7 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     yturn,
     orbit: pairMoves.has(id) ? 1 : 0,
     linked: id === 9 || id === 16 || id === 17 ? 1 : 0,
-    stride: id === 11 || id === 16 || id === 17 ? 1 : 0,
+    stride: id === 11 || id === 16 || id === 17 || (id >= 27 && id <= 31) || id === 35 ? 1 : 0,
     seated: id === 8 ? 1 : 0,
   }))
     target[key] = mix(target[key] ?? val, val, blend);
@@ -410,7 +617,7 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     e.squeeze.visible = squeeze;
     e.asleep.visible = sleepy;
   }
-  b.flush.visible = id === 13;
+  b.flush.visible = id === 13 || id === 25 || id === 33;
   b.pout.visible = pout;
   b.mouth.visible = smile && !pout;
   b.smile.visible = !smile && !pout;
@@ -439,9 +646,7 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
     );
     arm.pivot.position.x = mix(
       arm.pivot.position.x,
-      arm.side *
-        (shoulder ??
-          (id === 8 ? 0.296 : id === 4 ? 0.455 : id === 6 ? 0.45 : 0.563)),
+      arm.side * (shoulder ?? (id === 8 ? 0.296 : id === 4 ? 0.455 : id === 6 ? 0.45 : 0.563)),
       blend,
     );
     arm.pivot.position.y = mix(
@@ -481,7 +686,7 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
   }
   b.shade.material.opacity = 0.493 - target.hop * 0.31 + 0.1 * seat;
   b.effects.visible = id === 4 || id === 7 || id === 14;
-  b.sparkles.visible = flash > 0 && (id === 9 || b.white);
+  b.sparkles.visible = flash > 0 && (id === 9 || b.index === 0);
   if (b.sparkles.visible) {
     const high = id === 16;
     b.sparkles.rotation.y = high ? -target.yturn : 0;

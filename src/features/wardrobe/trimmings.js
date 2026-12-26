@@ -1,3 +1,5 @@
+import { followPaw, collectionHat, collectionAccessory } from './collection.js';
+import { busyHands } from '../../characters/actions.js';
 import * as T from 'three';
 import { PI, TAU, mix, clamp } from '../../shared/math.js';
 import {
@@ -122,6 +124,7 @@ function nightcap(h, color, side) {
 const checks = new Map();
 let tartan;
 function checkFabric(color) {
+  if (typeof document === 'undefined') return felt(tint(color, 0.24), true);
   if (!checks.has(color)) {
     tartan ||= canvasTex(512, (c, n) => {
       c.fillStyle = '#fff5df';
@@ -287,6 +290,7 @@ export function themedHat(b, index, color) {
   if (index === 8 || index === 9) sportCap(h, color, index === 9);
   if (index === 10) chefHat(h, color);
   if (index === 11) moonHat(h, color);
+  if (index >= 12) collectionHat(b, index, color);
 }
 
 function carrot(parent, color, size = 1) {
@@ -364,32 +368,7 @@ function fan(p, color, side) {
     flower(panel, 0.104, -0.013, 0.031, 0.062, milk, gold, 5);
     ball(panel, leaf, 0.066, 0.103, 0.022, 0.051, 0.025, 0.018, 16).rotation.z = 0.55;
   }
-  p.userData.fit = (b, occupied, seat) => {
-    // Work in body space: the handle follows the outer paw, while its face
-    // remains upright even when the arm swings through a complete arc.
-    const arm = b.arms[b.index],
-      pivot = arm.pivot;
-    const pos = handle.position.set(0, -0.467, 0.137);
-    pos
-      .multiply(pivot.scale)
-      .applyQuaternion(pivot.quaternion)
-      .add(pivot.position)
-      .multiply(arm.socket.scale)
-      .add(arm.socket.position);
-    const stow = Math.max(seat, occupied ? 1 : clamp((0.43 - side * pos.x) * 6));
-    pos.x = mix(pos.x, 0.499 * side, stow);
-    pos.y = mix(pos.y, 0.513 + 0.192 * seat, stow);
-    pos.z = mix(pos.z, b.outfit ? 0.517 : 0.408, stow);
-    const lean = clamp(0.86 - 0.945 * (pos.x * side - 0.6), 0.244, 0.95);
-    const sweep = clamp(1 - pos.z * 2.2);
-    handle.rotation.set(
-      mix(0.295, 0.09, stow),
-      side * 0.137,
-      -side * mix(mix(lean, 1.265, sweep), 1.05, stow),
-      'YXZ',
-    );
-    handle.scale.setScalar(1 - 0.229 * stow - 0.105 * clamp((side * pos.x - 0.827) * 3));
-  };
+  followPaw(p, handle, side);
 }
 function necklace(p, color, b) {
   b.bib.visible = false;
@@ -561,9 +540,10 @@ export function themedAccessory(b, index, color) {
   if (index === 7) necklace(p, color, b);
   if (index === 9 || index === 10) pendant(p, color, side, index === 9);
   if (index === 11) wings(p, color);
+  if (index >= 12) collectionAccessory(p, index, color, side);
 }
 export function fitTrimmings(b) {
   // The wardrobe clears extras on every change, including a switch back to a classic item.
   const fit = b.extras.children[0]?.userData.fit || b.glasses.children[0]?.userData.fit;
-  if (fit) fit(b, b.heart.visible || [6, 9, 13, 14].includes(b.moveId), b.motion?.seated || 0);
+  if (fit) fit(b, busyHands.has(b.moveId), b.motion?.seated || 0);
 }

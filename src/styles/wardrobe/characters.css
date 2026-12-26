@@ -1,0 +1,344 @@
+#wardrobe-page {
+  #categories .cast-count,
+  #categories button[aria-pressed='true'] [data-icon] {
+    display: none;
+  }
+  #categories button[aria-pressed='true'] .cast-count {
+    display: inline-block;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    background: #ffe5d4;
+    color: #a13c22;
+    padding: 0 4px;
+  }
+  .actors,
+  .actors button,
+  .actors button span {
+    min-width: 0;
+  }
+  .actors button {
+    padding: 0 8px;
+  }
+  .actors button span,
+  #character-list span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #open-characters {
+    padding: 8px 10px;
+    background: #ffede1;
+    color: #a03b22;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 13px;
+    gap: 4px;
+  }
+  #open-characters:hover {
+    background: #ffdbc8;
+  }
+  #characters {
+    width: 720px;
+    max-width: calc(100vw - 28px);
+    max-height: calc(100dvh - 28px);
+    padding: 22px;
+    overscroll-behavior: contain;
+    font-size: 14px;
+  }
+  #characters input,
+  #characters select {
+    font: inherit;
+    color: var(--ink);
+    border: 1px solid #eadbcc;
+    padding: 0 10px;
+    border-radius: 12px;
+    height: 38px;
+    width: 100%;
+    min-width: 0;
+    background: #fffefa;
+  }
+  #characters input:disabled,
+  #characters input:read-only:not([type='search']),
+  #characters select:disabled {
+    opacity: 1;
+    background: #f7f1e7;
+    color: #735e50;
+  }
+  #characters #character-color {
+    padding: 4px 7px;
+  }
+  #characters button {
+    font-size: 13px;
+    font-weight: 650;
+    padding: 0 11px;
+    border-radius: 12px;
+    height: 36px;
+    background: #f5ecdf;
+  }
+  #characters button:hover {
+    background: #ffe3ce;
+  }
+  .cast-header,
+  .cast-actions,
+  .cast-intro,
+  .cast-outfit > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cast-header {
+    margin-bottom: 18px;
+  }
+  .cast-header h2 {
+    font-size: 22px;
+  }
+  #cast-slot {
+    background: #e1ede0;
+    color: #345e4a;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-right: auto;
+    font-weight: 700;
+  }
+  #characters #character-close {
+    border-radius: 50%;
+    width: 36px;
+  }
+  #characters #character-new,
+  #characters #character-copy {
+    color: #ac4527;
+    background: #ffe7d9;
+  }
+  #characters #character-new:hover,
+  #characters #character-copy:hover {
+    background: #ffd7c0;
+  }
+  #characters #character-apply {
+    background: #e55a38;
+    color: white;
+    flex: 1;
+    font-size: 14px;
+    min-width: max-content;
+    height: 42px;
+  }
+  #characters #character-apply:hover {
+    background: #bd4025;
+  }
+  #characters #character-delete {
+    color: #a03b22;
+    background: transparent;
+  }
+  #characters #character-delete:hover {
+    background: #ffded3;
+  }
+  .cast-actions {
+    justify-content: flex-end;
+    margin-top: auto;
+  }
+  .cast-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .cast-browser {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #character-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 362px;
+    overflow: auto;
+    padding: 4px;
+    margin: -4px;
+    scrollbar-width: thin;
+    scrollbar-color: #e6cbb9 transparent;
+  }
+  #character-list button {
+    flex-direction: column;
+    min-width: 0;
+    height: 113px;
+    padding: 6px;
+    gap: 4px;
+    background: #f7f0e7;
+    border: 2px solid transparent;
+    border-radius: 18px;
+  }
+  #character-list span {
+    max-width: 100%;
+  }
+  #character-list button[aria-pressed='true'] {
+    background: #ffebda;
+    border-color: #fa835f;
+    color: #9c3923;
+  }
+  #character-list .portrait {
+    width: min(88%, 78px);
+  }
+  .cast-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .cast-editor label {
+    font-size: 13px;
+    font-weight: 650;
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+  .cast-intro {
+    gap: 14px;
+  }
+  .cast-intro > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+  #character-preview {
+    display: grid;
+    place-items: center;
+    background: #f7e8d6;
+    padding: 5px;
+    border-radius: 50%;
+    width: 86px;
+    height: 86px;
+  }
+  #cast-status,
+  #character-hint {
+    font-size: 12px;
+    color: #7f6656;
+    line-height: 1.55;
+  }
+  #cast-status {
+    margin-top: 5px;
+  }
+  #character-hint.warning {
+    color: #ac341f;
+  }
+  .cast-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .cast-outfit {
+    padding: 9px 12px 12px;
+    background: #f9f1e6;
+    border-radius: 16px;
+  }
+  .cast-outfit > div {
+    justify-content: space-between;
+  }
+  .cast-outfit p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+  .cast-outfit p span {
+    white-space: nowrap;
+  }
+  #characters #character-copy {
+    height: 29px;
+    font-size: 12px;
+  }
+  @media (max-width: 900px) {
+    #panel .panel-heading {
+      gap: 8px;
+    }
+    #panel #shuffle span:last-child {
+      display: none;
+    }
+    #panel #shuffle {
+      width: 35px;
+      padding-inline: 0;
+    }
+    .actors {
+      gap: 6px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .actors button {
+      gap: 4px;
+    }
+  }
+  @media (max-width: 630px) {
+    #characters {
+      padding: 15px;
+      border-radius: 22px;
+    }
+    .cast-header {
+      margin-bottom: 12px;
+      gap: 5px;
+    }
+    .cast-header h2 {
+      font-size: 18px;
+    }
+    #characters button {
+      padding-inline: 8px;
+      gap: 3px;
+    }
+    .cast-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    #character-list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 78px;
+      gap: 7px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+    #character-list button {
+      height: 82px;
+      padding: 5px;
+      scroll-snap-align: start;
+      border-radius: 14px;
+    }
+    .cast-browser,
+    .cast-editor {
+      gap: 9px;
+    }
+    #character-list .portrait {
+      width: 54px;
+    }
+    #characters input,
+    #characters select {
+      font-size: 16px;
+      height: 36px;
+    }
+    #character-preview {
+      height: 75px;
+      width: 75px;
+    }
+  }
+  @media (max-width: 370px) {
+    #open-characters svg,
+    #character-new svg,
+    #character-export svg {
+      display: none;
+    }
+    #characters {
+      padding: 12px;
+    }
+    .actors button {
+      padding-inline: 3px;
+    }
+    .cast-actions {
+      gap: 4px;
+    }
+    .cast-header {
+      gap: 4px;
+    }
+    .cast-intro {
+      gap: 9px;
+    }
+  }
+}

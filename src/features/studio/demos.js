@@ -70,7 +70,13 @@ export const buffet = recorded('buffet', preset(1), [
   [616023, 694490],
   [701780, 798315],
 ]);
-export const demos = [picnic, buffet];
+// Sample boundaries from the studio timeline. These takes already include their effects.
+const forest = recorded('forest', preset(2), [
+  [0, 98289],
+  [105489, 189134],
+  [196334, 253193],
+]);
+export const demos = [picnic, buffet, forest];
 
 export function matchDemo({ lines, speed, gap }) {
   if (+speed !== 1) return;

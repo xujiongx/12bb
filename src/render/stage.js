@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { PI, clamp } from '../shared/math.js';
 import { group, mesh } from '../characters/geometry.js';
-import { makeBear } from '../characters/bears.js';
+import { makeBear, disposeActor } from '../characters/bears.js';
 import { backdrops } from './backdrops.js';
 import { timber, shadow, props } from './props.js';
 
@@ -85,6 +85,19 @@ export class Stage {
     });
     this.setScene('room');
     this.resize();
+  }
+  replaceCharacter(slot, profile) {
+    const original = this.bears[slot];
+    const actor = makeBear(slot, profile);
+    actor.root.position.x = (slot ? 1 : -1) * 1.134;
+    // These translucent planes belong to the stage slot. Keep their maps and
+    // material state, and release only the departing actor's own resources.
+    actor.shade = original.shade;
+    actor.feetShadow = original.feetShadow;
+    actor.root.add(actor.shade, ...actor.feetShadow);
+    disposeActor(original);
+    this.pair.add(actor.root);
+    this.bears[slot] = actor;
   }
   // Sample the mid-tones once during local import. No video pixels are read for lighting.
   matchLight(image) {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-const licenses = ['three', 'mp4-muxer', 'webm-muxer'].map((pkg) => {
+const licenses = ['three', 'mp4-muxer', 'webm-muxer', 'fflate'].map((pkg) => {
   const name = pkg === 'three' ? 'Three.js and RoundedBoxGeometry' : pkg;
   const text = readFileSync(new URL('../LICENSE', import.meta.resolve(pkg)), 'utf8');
   return '<!-- ' + name + '\n' + text + '-->\n';

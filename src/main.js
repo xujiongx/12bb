@@ -4,6 +4,10 @@ import { setupHome } from './features/home/home.js';
 
 document.querySelector('link[rel="icon"]').href = favicon;
 const pages = {
+  voices: {
+    title: '声音库 · 一二布布的小屋',
+    load: () => import('./features/voices/app.js'),
+  },
   home: { title: '一二布布的小屋', start: setupHome },
   wardrobe: {
     title: '一二布布 · 3D 换装屋',
@@ -41,6 +45,11 @@ async function navigate() {
   document.body.dataset.page = route;
   window.scrollTo(0, 0);
   try {
+    if (['studio', 'wardrobe', 'voices'].includes(route)) {
+      const { prepareLibrary } = await import('./features/voices/setup.js');
+      await prepareLibrary();
+      if (current !== next) return;
+    }
     if (!next.instance && next.load) {
       const feature = await next.load();
       if (current !== next || next.instance) return;

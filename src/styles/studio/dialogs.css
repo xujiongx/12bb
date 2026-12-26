@@ -69,6 +69,7 @@
     box-shadow: 0 0 0 2px #fff0e9;
   }
   #script-status {
+    overflow-wrap: anywhere;
     font-size: 13px;
     color: #357767;
   }
@@ -134,5 +135,71 @@
   }
   #undo {
     color: #ffd6ac;
+  }
+}
+
+:where(#studio-page) {
+  #studio-history-dialog {
+    width: min(560px, 93vw);
+    padding: clamp(16px, 4vw, 26px);
+  }
+  #studio-history-status {
+    color: #a74932;
+  }
+  #studio-history-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  #studio-history-list article {
+    min-width: 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fff5e9;
+  }
+  #studio-history-list summary {
+    cursor: pointer;
+  }
+  #studio-history-list strong {
+    display: inline-block;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  #studio-history-list summary span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #826150;
+  }
+  #studio-history-list p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #studio-history-list audio {
+    display: block;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .history-actions .minor {
+    padding-inline: clamp(6px, 1.8vw, 12px);
+    background: #fff;
+  }
+  .history-actions button:first-child {
+    color: #246657;
+    background: #ddf5eb;
+    border-color: #cdebdc;
+  }
+  .history-actions button:last-child {
+    margin-left: auto;
+    color: #a74d36;
   }
 }

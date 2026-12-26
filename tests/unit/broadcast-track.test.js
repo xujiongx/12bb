@@ -18,12 +18,13 @@ assets.deregister();
 const lines = parseScript(demoText);
 const clip = ({ samples, regions }, row) => samples.subarray(regions[row].start, regions[row].end);
 
-test('录音棚按角色、语速和台词顺序恢复两套示例，停顿只改变静音', () => {
-  for (const [i, id] of ['picnic', 'buffet'].entries()) {
+test('录音棚按角色、语速和台词顺序恢复三套示例，停顿只改变静音', () => {
+  for (const [i, id] of ['picnic', 'buffet', 'forest'].entries()) {
     const draft = { lines: preset(i), speed: '1', gap: '0.3' };
     const expected = matchDemo(draft);
     assert.equal(expected.demo, id);
-    assert.equal(expected.regions.length, i ? 8 : 2);
+    assert.equal(expected.regions.length, [2, 8, 3][i]);
+    assert.equal(expected.regions.at(-1).end, expected.samples.length);
     const changed = matchDemo({ ...draft, gap: '0.4' });
     for (const { row, who } of changed.regions) {
       assert.equal(draft.lines[row].who, who);

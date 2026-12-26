@@ -51,7 +51,7 @@ export function modelSpeed(text, prompt, speed, retry) {
 
 // Check for pitch periodicity over 25 ms frames. Ignore quiet frames, and don't
 // judge isolated fricatives as noise. A failed short decode can be all hiss.
-export function assessSpeech(samples, letters, speed) {
+export function assessSpeech(samples, letters, speed, lowRegister = false) {
   const frame = rate / 40;
   const power = samples.reduce((sum, s) => sum + s * s, 0) / samples.length;
   if (!(power > 1e-8)) return Infinity;
@@ -69,12 +69,16 @@ export function assessSpeech(samples, letters, speed) {
     active++;
     let periodic = false;
     if (delta > 0.0002 * energy && delta < 0.6 * energy) {
-      // 167–600 Hz covers both restored voices. The zero-lag energy also
+      // Allow lower registers in uploaded recordings (80–600 Hz). The zero-lag energy also
       // penalizes short, isolated transients within the analysis window.
-      for (let lag = 40; lag <= 144 && !periodic; lag += 2) {
-        let correlation = 0;
-        for (let j = i + lag; j < i + frame; j++) correlation += samples[j] * samples[j - lag];
-        periodic = correlation > 0.5 * energy;
+      for (let lag = 40; lag <= (lowRegister ? 300 : 144) && !periodic; lag += 2) {
+        let correlation = 0, left = 0, right = 0;
+        for (let j = i + lag; j < i + frame; j++) {
+          correlation += samples[j] * samples[j - lag];
+          left += samples[j] ** 2;
+          right += samples[j - lag] ** 2;
+        }
+        periodic = correlation > (lag <= 144 ? 0.5 * energy : 0.35 * (left + right));
       }
     }
     if (periodic) voiced++;
@@ -92,7 +96,7 @@ export function assessSpeech(samples, letters, speed) {
 export async function synthesize(text, who, speed, input, transcript, generate) {
   const letters = text.replace(/[，。！？]/g, '').length;
   const line = /[。！？]$/.test(text) ? text : text.replace(/，?$/, '。');
-  const pitch = who === 'yier' ? 39 : 43;
+  const pitch = who === 'yier' ? 39 : who === 'bubu' ? 43 : 50;
   let best, lowest = Infinity;
   const short = letters <= 6;
   const attempts = short ? 3 : 2;
@@ -111,12 +115,12 @@ export async function synthesize(text, who, speed, input, transcript, generate) 
         max_words_in_sentence: 40,
       },
       referenceText: prompt.text,
-      referenceAudio: resample(prompt.audio, 50, pitch),
+      referenceAudio: pitch === 50 ? prompt.audio : resample(prompt.audio, 50, pitch),
       referenceSampleRate: rate,
     }, attempt + 1);
     if (!samples.length) continue;
-    const result = trimMargins(resample(samples, pitch, 50));
-    const score = assessSpeech(result, letters, speed);
+    const result = trimMargins(pitch === 50 ? samples : resample(samples, pitch, 50));
+    const score = assessSpeech(result, letters, speed, pitch === 50);
     if (score < lowest) {
       lowest = score;
       best = result;

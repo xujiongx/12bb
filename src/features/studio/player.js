@@ -1,12 +1,23 @@
 import { clips, rate, wav } from '../../audio/engine.js';
+import { voiceNames } from '../../audio/registry.js';
+import { studioBundle } from './bundle.js';
 import { compose, matchDemo } from './demos.js';
-import { names } from './presets.js';
-import { $, all, icon, time, notify } from './ui.js';
+import { names as boothActors } from './presets.js';
+import { $, all, icon, time, notify, voiceHue, download } from './ui.js';
 
 const fadeSeconds = 0.006;
 
+function waveColor(who) {
+  if (!who) return '#d9ccbf';
+  if (who === 'yier') return '#f68b75';
+  if (who === 'bubu') return '#72beab';
+  return `hsl(${voiceHue(who)} 54% 60%)`;
+}
+
 export function createPlayer() {
   const rows = $('#rows');
+  const bundle = $('#studio-bundle');
+  let lines, exporting = false;
   let track,
     generated,
     demo,
@@ -39,7 +50,10 @@ export function createPlayer() {
         energy += samples[j] ** 2;
       const middle = (i + 0.5) * stride;
       const who = regions.find((r) => middle >= r.start && middle < r.end)?.who;
-      return { size: Math.max(3, height * Math.min(0.99, Math.sqrt(energy / stride) * 3.18)), who };
+      return {
+        size: Math.max(3, height * Math.min(0.99, Math.sqrt(energy / stride) * 3.18)),
+        color: waveColor(who),
+      };
     });
     paint();
   }
@@ -51,8 +65,8 @@ export function createPlayer() {
     const fraction = current() ? position / current().duration : 0;
     g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     g.clearRect(0, 0, w, h);
-    bars.forEach(({ size, who }, i) => {
-      g.fillStyle = who === 'yier' ? '#f68b75' : who === 'bubu' ? '#72beab' : '#d9ccbf';
+    bars.forEach(({ size, color }, i) => {
+      g.fillStyle = color;
       g.globalAlpha = i / bars.length < fraction ? 0.42 : 1;
       g.beginPath();
       g.roundRect((i + 0.5) * step - 1.55, (h - size) / 2, 3.1, size, 2);
@@ -68,7 +82,10 @@ export function createPlayer() {
     const active =
       source &&
       current().regions.find((r) => position * rate >= r.start && position * rate < r.end);
-    for (const who of Object.keys(names))
+    const speaker = $('#studio-speaking');
+    const label = active ? voiceNames[active.who] : '';
+    if (speaker.textContent !== label) speaker.textContent = label;
+    for (const who of Object.keys(boothActors))
       $('#bear-' + who).classList.toggle('speaking', active?.who === who);
     for (const [i, node] of [...rows.children].entries()) {
       const reading = active?.row === i;
@@ -126,6 +143,7 @@ export function createPlayer() {
   function updateDraft(draft, key) {
     stop();
     preview = null;
+    lines = draft.lines;
     demo = matchDemo(draft);
     track = generated?.key === key ? generated : demo;
     display();
@@ -145,6 +163,8 @@ export function createPlayer() {
       preview?.label ?? (track?.demo ? '示例' : track ? '已生成' : '待生成');
     $('#studio-empty').hidden = !!audio;
     play.disabled = seek.disabled = save.disabled = !audio;
+    bundle.hidden = Boolean(preview);
+    bundle.disabled = !track || exporting;
     save.innerHTML = preview
       ? icon('undo') + (track ? '返回成品' : '关闭试听')
       : icon('download') + '导出 WAV';
@@ -233,27 +253,35 @@ export function createPlayer() {
       const who = ref.dataset.speaker;
       if (preview?.ref === who) return restoreTrack();
       stop();
-      preview = { ...compose([{ who, audio: clips[who] }], 0), ref: who, label: names[who] };
+      preview = { ...compose([{ who, audio: clips[who] }], 0), ref: who, label: voiceNames[who] };
       display();
       start();
     };
+  const filename = () => demo ? '一二布布-' + demo.title : '录音棚-口播-' + Date.now();
   $('#studio-save').onclick = () => {
     if (preview) return restoreTrack();
-    if (!track) return;
-    const link = document.createElement('a');
-    link.download = '一二布布-' + (demo?.title ?? '口播-' + Date.now()) + '.wav';
-    link.href = URL.createObjectURL(wav(track.samples));
-    $('#player').append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    if (track) download(filename() + '.wav', wav(track.samples));
+  };
+  bundle.onclick = async () => {
+    if (!track || preview || exporting) return;
+    exporting = bundle.disabled = true;
+    bundle.textContent = '打包中…';
+    try {
+      download(filename() + '.zip', await studioBundle(track, lines, voiceNames));
+    } catch {
+      notify('打包失败，请缩短台本或分段导出。');
+    } finally {
+      exporting = false;
+      bundle.textContent = '分轨 ZIP';
+      bundle.disabled = !track;
+    }
   };
 
   function playResult(result, key, row, who, retake = false) {
     stop();
     // Drop the previous mix only after a replacement line has succeeded.
     if (retake) generated = track = null;
-    if (row !== undefined) preview = { ...result, row, label: names[who] };
+    if (row !== undefined) preview = { ...result, row, label: voiceNames[who] };
     else {
       preview = null;
       generated = track = {

@@ -1,4 +1,5 @@
 import { speak as generateVoice } from '../../audio/engine.js';
+import { getVoice } from '../../audio/registry.js';
 import { speechText } from '../../audio/text.js';
 import { finishVoice } from '../../audio/voice.js';
 import { compose, demos, recordedLines } from './demos.js';
@@ -10,10 +11,14 @@ export function createSynthesis(collection = demos, speak = generateVoice) {
   // Keep only the latest alternate for each live editor row, outside saved drafts.
   const retakes = new WeakMap();
   let revision = 0;
-  const cacheKey = (who, text, speed) => JSON.stringify([who, text, Number(speed)]);
+  const cacheKey = (who, text, speed) =>
+    JSON.stringify([who, getVoice(who)?.revision, text, Number(speed)]);
   function mixKey(draft) {
-    // Two imports can have identical text but different per-row audio.
-    return JSON.stringify([draft, draft.lines.map((line) => retakes.get(line)?.version)]);
+    // Voice edits and retakes can change the audio without changing the script.
+    return JSON.stringify([
+      draft,
+      draft.lines.map((line) => [getVoice(line.who)?.revision, retakes.get(line)?.version]),
+    ]);
   }
   function canRetake(line, speed) {
     if (!line || (!cache.size && !retakes.has(line))) return false;

@@ -139,9 +139,17 @@
     gap: 8px;
   }
   @media (min-width: 901px) {
+    #outfits {
+      grid-template-rows: none;
+      grid-auto-rows: clamp(77px, 11vh, 101px);
+      overflow: hidden auto;
+      scrollbar-color: #dbc0ac transparent;
+      scrollbar-width: thin;
+      align-content: start;
+    }
     #outfits.sets {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: clamp(94px, 14vh, 132px);
     }
     #outfits.sets button > svg {
       height: 75%;
@@ -206,12 +214,25 @@
     font-size: 14px;
   }
   #swatches {
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, auto);
     flex: 1;
+    min-width: 0;
     justify-content: space-between;
-    gap: 2px;
+    gap: 9px;
+    padding-inline: 5px;
+  }
+  @media (max-width: 900px) {
+    #swatches {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block: 5px;
+    }
   }
   #swatches button {
+    flex: none;
     width: clamp(23px, 1.96vw, 29px);
     height: clamp(23px, 1.96vw, 29px);
     border-radius: 50%;

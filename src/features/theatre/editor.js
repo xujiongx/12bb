@@ -138,6 +138,10 @@ export function editor(root, { update, select, replace, saveHistory }) {
   $('#play-studio').onclick = () => {
     try {
       const draft = JSON.parse(localStorage.getItem('12bb.studio.v1'));
+      if (draft?.lines?.some(({ who }) => who !== 'yier' && who !== 'bubu')) {
+        problem.textContent = '熊熊剧场只支持一二和布布，请粘贴这两位角色的台词。';
+        return;
+      }
       source.value = formatScript(draft?.lines || []);
       problem.textContent = '';
     } catch {

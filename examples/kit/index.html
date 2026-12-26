@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>角色试映台 · 12bb</title>
+  <style>
+    * {box-sizing:border-box} body {color:#51352b;background:#fbf6eb;margin:0;font:15px system-ui,sans-serif}
+    main {max-width:960px;margin:5vh auto;padding:20px;display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center}
+    canvas {display:block;width:100%;height:min(70vh,590px);border-radius:30px;background:radial-gradient(#ffffef,#fbe1bb)}
+    h1 {margin:0 0 8px} p,small {color:#815b4a;line-height:1.65;margin:8px 0}
+    .row {display:flex;gap:10px;align-items:end;margin-top:15px} .row>* {min-width:0;flex:1}
+    label {display:block;font-weight:650} select,input,button {display:block;width:100%;height:40px;padding:0 10px;border:1px solid #debea1;border-radius:12px;background:white;color:inherit;font:inherit;margin-top:5px}
+    button {background:#fff0dc;font-weight:650;cursor:pointer} button:hover {filter:brightness(.96)} #say {background:#27715f;color:white;border-color:#276653}
+    audio {width:100%;height:36px} #message {min-height:27px} [hidden] {display:none!important}
+    .clip {display:flex;align-items:center;gap:12px;margin-bottom:10px} .clip a {color:#27715f;white-space:nowrap;font-weight:650}
+    button:disabled {opacity:.6;cursor:progress} main>* {min-width:0}
+    @media(max-width:700px) {main{margin:0 auto;grid-template-columns:minmax(0,1fr);gap:16px}canvas {height:40svh} h1 {font-size:23px}}
+  </style>
+</head>
+<body><main>
+  <canvas aria-label="角色动作预览"></canvas>
+  <div><h1>角色试映台</h1><p>独立接入示例 · 导入角色和声音包，试一试新的搭配。</p>
+    <div class="row"><label>角色<select id="actor"></select></label><button id="load-actor">导入角色包</button></div>
+    <div class="row"><label>动作<select id="move"></select></label><label>服饰<select id="look"></select></label></div>
+    <div class="row" id="partner-row" hidden><label>右侧搭档<select id="partner"></select></label></div>
+    <div class="row"><label>音色<select id="voice"></select></label><button id="load-voice">导入声音包</button></div>
+    <input id="file" type="file" hidden accept=".json"/>
+    <div class="row"><label>台词<input id="words" value="今天我们去森林里探险吧！" maxlength="120"/></label></div>
+    <div class="row"><button id="say">合成并试听</button><button id="stop">停止并释放模型</button></div>
+    <p id="message" role="status"></p><div class="clip" hidden><audio controls></audio><a id="download" download>下载 WAV</a></div>
+    <small>导入的素材仅在本页使用。双人动作下，服饰和音色用于左侧角色。ZipVoice-Distill 权重按 CC BY-NC 授权。</small>
+  </div>
+</main><script type="module" src="./demo.js"></script></body></html>

@@ -1,13 +1,17 @@
-import { examples, names, preset } from './presets.js';
+import { listVoices, voiceNames, voiceRevision } from '../../audio/registry.js';
+import { examples, preset } from './presets.js';
 import { demos } from './demos.js';
 import { setupScriptDialog } from './script-dialog.js';
-import { $, all, face, icon, notify } from './ui.js';
+import { $, all, face, icon, notify, voiceHue } from './ui.js';
 
 const storageKey = '12bb.studio.v1';
 
 export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
   let lines = preset();
   let busy = false;
+  let revision = voiceRevision();
+  // Keep deleted voices identifiable even after saving the draft or reloading.
+  const labels = new Map();
   const speed = $('#speed'),
     gap = $('#gap'),
     rows = $('#rows');
@@ -20,9 +24,9 @@ export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
   }
 
   function changed() {
-    const key = JSON.stringify(read());
+    const voiceLabels = Object.fromEntries(lines.map(({ who }) => [who, labels.get(who)]));
     try {
-      localStorage.setItem(storageKey, key);
+      localStorage.setItem(storageKey, JSON.stringify({ ...read(), voiceLabels }));
     } catch {
       // The current in-memory script still works when storage is disabled.
     }
@@ -46,30 +50,46 @@ export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
     };
 
   function render(focus) {
+    const voices = listVoices();
+    for (const { id, name } of voices) labels.set(id, name);
     rows.replaceChildren();
     lines.forEach((line, i) => {
       const item = document.createElement('div');
       item.className = 'line';
-      item.dataset.speaker = line.who;
       item.innerHTML = `<div class="line-top">
-      <div class="speaker">${face(line.who)}<span>${names[line.who]}</span><i>${icon('down')}</i>
-        <select aria-label="第 ${i + 1} 句角色"><option value="yier">一二</option><option value="bubu">布布</option></select>
+      <div class="speaker"><span></span><i>${icon('down')}</i>
+        <select aria-label="第 ${i + 1} 句角色"></select>
       </div>
       <div class="line-tools"><em></em>
         <button class="retake" hidden title="重新生成并试听这一句" aria-label="重配第 ${i + 1} 句">重配</button>
         <button class="single" title="试听这一句" aria-label="试听第 ${i + 1} 句">${icon('play')}</button>
         <button class="remove" title="删除这一句" aria-label="删除第 ${i + 1} 句">${icon('trash')}</button>
       </div></div>
-      <textarea rows="2" maxlength="120" aria-label="第 ${i + 1} 句台词" placeholder="写下想让${names[line.who]}说的话…"></textarea>`;
+      <textarea rows="2" maxlength="120" aria-label="第 ${i + 1} 句台词"></textarea>`;
       const select = item.querySelector('select'),
         input = item.querySelector('textarea');
+      for (const { id, name } of voices) select.add(new Option(name, id));
+      if (!Object.hasOwn(voiceNames, line.who)) {
+        const missing = new Option('声音缺失 · ' + (labels.get(line.who) || '请重新选择'), line.who);
+        missing.disabled = true;
+        select.add(missing);
+      }
       select.value = line.who;
+      function updateSpeaker() {
+        const label = select.selectedOptions[0].textContent;
+        item.dataset.speaker = line.who;
+        item.style.setProperty('--voice-hue', voiceHue(line.who));
+        item.classList.toggle('missing', !Object.hasOwn(voiceNames, line.who));
+        item.querySelector('.portrait')?.remove();
+        item.querySelector('.speaker').insertAdjacentHTML('afterbegin', face(line.who));
+        item.querySelector('.speaker span').textContent = label;
+        select.title = label;
+        input.placeholder = '写下想让' + label + '说的话…';
+      }
+      updateSpeaker();
       select.onchange = () => {
         line.who = select.value;
-        item.dataset.speaker = line.who;
-        item.querySelector('.portrait').outerHTML = face(line.who);
-        item.querySelector('.speaker span').textContent = names[line.who];
-        input.placeholder = '写下想让' + names[line.who] + '说的话…';
+        updateSpeaker();
         changed();
       };
       input.value = line.text;
@@ -102,7 +122,11 @@ export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
     changed();
   }
   $('#add').onclick = () => {
-    lines.push({ who: lines.at(-1).who === 'yier' ? 'bubu' : 'yier', text: '' });
+    const speakers = [...new Set(lines.map((line) => line.who))].filter((id) =>
+      Object.hasOwn(voiceNames, id),
+    );
+    const next = speakers[speakers.indexOf(lines.at(-1).who) + 1] ?? speakers[0];
+    lines.push({ who: next ?? listVoices()[0].id, text: '' });
     render(lines.length - 1);
   };
 
@@ -151,7 +175,7 @@ export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
       button.dataset.studioDemo = demos[i].id;
       button.title = '切换台本和配音，使用正常语速，可撤销';
       button.innerHTML =
-        face(first[0]) + title + '<span>' + (examples[i].length - 1) + ' 句</span>';
+        face(first[0]) + title.split(' · ')[0] + '<span>' + (examples[i].length - 1) + ' 句</span>';
       button.onclick = select;
       $('#studio-demos').append(button);
     }
@@ -175,10 +199,14 @@ export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
       Array.isArray(saved?.lines) &&
       saved.lines.length &&
       saved.lines.every(
-        (l) => Object.hasOwn(names, l.who) && typeof l.text === 'string' && l.text.length <= 120,
+        (l) =>
+          typeof l?.who === 'string' && l.who && typeof l.text === 'string' && l.text.length <= 120,
       )
     ) {
       lines = saved.lines;
+      for (const [id, label] of Object.entries(saved.voiceLabels || {})) {
+        if (typeof label === 'string') labels.set(id, label);
+      }
       if (saved.speed != null) speed.value = saved.speed;
       if (saved.gap != null) gap.value = saved.gap;
     }
@@ -190,6 +218,13 @@ export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
   return {
     read,
     lock,
+    refreshVoices() {
+      if (revision === voiceRevision()) return;
+      revision = voiceRevision();
+      const scroll = rows.scrollTop;
+      render();
+      rows.scrollTop = scroll;
+    },
     get busy() {
       return busy;
     },

@@ -1,6 +1,9 @@
+import { animalEar, animalMarkings, animalTail } from './animals.js';
+import { builtInCharacters } from './profiles.js';
 import { TAU } from '../shared/math.js';
 import {
   group,
+  clear,
   contour,
   chinLayer,
   outlineMaterial,
@@ -158,10 +161,11 @@ function makeMouth(b) {
 }
 function makeFace(b) {
   const h = b.head;
-  const face = contour(loft(h, chinLayer(b.fur, 0.817), faceProfile, roundness, 112, 64), 0.029);
+  const face = contour(loft(h, b.faceFur, faceProfile, roundness, 112, 64), 0.029);
   const chin = face.getObjectByName('轮廓');
   chin.material = chinLayer(chin.material, 0.774);
   face.name = '脸颊与额头';
+  if (!b.bear) animalMarkings(b, patch, stroke);
   b.eyes = [];
   b.ears = [];
   b.flush = group(h, 0, 0, 0, '害羞');
@@ -169,17 +173,19 @@ function makeFace(b) {
   for (const side of [-1, 1]) {
     const ear = group(h, 0.708 * side, 1.569, -0.036, '耳朵');
     ear.rotation.y = side * 0.22;
-    const outer = ball(ear, b.white ? b.dark : b.fur, 0, 0, 0, 0.247, 0.243, 0.158, 40);
-    if (!b.white) {
-      contour(outer, 0.026);
-      ball(ear, ink, 0, -0.008, 0.107, 0.16, 0.16, 0.069, 36);
-    }
+    if (b.bear) {
+      const outer = ball(ear, b.white ? b.dark : b.fur, 0, 0, 0, 0.247, 0.243, 0.158, 40);
+      if (!b.white) {
+        contour(outer, 0.026);
+        ball(ear, ink, 0, -0.008, 0.107, 0.16, 0.16, 0.069, 36);
+      }
+    } else animalEar(b, side, ear);
     b.ears.push(ear);
     const cheekX = side * 0.683,
       cheekY = 0.362;
     const blush = patch(
       h,
-      felt(b.white ? '#ffbcb8' : '#ffcd85', false, 0.64),
+      felt(b.white || !b.bear ? '#ffbcb8' : '#ffcd85', false, 0.64),
       cheekX,
       cheekY,
       0.19,
@@ -203,11 +209,35 @@ function makeFace(b) {
   b.hat = group(h, 0, 0, 0, '头饰');
   b.glasses = group(h, 0, 0, 0, '面部配件');
 }
-export function makeBear(index) {
-  const b = { index, white: index === 0 };
-  b.fur = felt(b.white ? '#fffefd' : '#dfa889', false, 0.49);
+// Custom colors belong to this actor. Keep the shared shader cache bounded even
+// after many imports or edits and preserve the original chin depth adjustment.
+function tinted(base, color) {
+  const material = base.clone();
+  material.onBeforeCompile = base.onBeforeCompile;
+  material.customProgramCacheKey = base.customProgramCacheKey;
+  material.color.set(color);
+  return material;
+}
+export function disposeActor(b) {
+  b.root.removeFromParent();
+  clear(b.root);
+  b.fur.dispose();
+  b.faceFur.dispose();
+}
+export function makeBear(index, profile = builtInCharacters[index]) {
+  const { template, name, color } = profile;
+  const b = {
+    index,
+    template,
+    white: template === 'panda',
+    bear: ['panda', 'bear'].includes(template),
+  };
+  const base = felt('#fffefd', false, 0.49);
+  b.fur = tinted(base, color);
+  b.faceFur = tinted(chinLayer(base, 0.817), color);
   b.dark = felt('#502720', false, 0.4);
-  b.root = group(null, 0, 0, 0, b.white ? '一二' : '布布');
+  b.root = group(null, 0, 0, 0, name);
+  b.root.userData.characterId = profile.id;
   b.root.userData.actor = index;
   b.bounce = group(b.root);
   b.spine = group(b.bounce, 0, 0.49, 0, '腰');
@@ -225,7 +255,7 @@ export function makeBear(index) {
     sides.material = clothed ? covered : outlineMaterial(0.026, 0.25);
   };
   b.fitOutlines(false);
-  b.tail = contour(ball(b.body, b.fur, 0, 0.575, -0.588, 0.181, 0.211, 0.18), 0.024);
+  b.tail = animalTail(b);
   b.tail.name = '尾巴';
   b.arms = [];
   b.legs = [];

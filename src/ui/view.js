@@ -3,7 +3,8 @@ import { clamp } from '../shared/math.js';
 export function createViewControls({ stage, state, controls, select, invalidate, isActive }) {
   const { $, annotate, mark, notify } = controls;
   const { canvas } = stage;
-  const modal = $('#photo');
+  const modal = $('#photo'),
+    library = $('#characters');
   function updateView() {
     if (!isActive()) return;
     stage.resize();
@@ -98,7 +99,7 @@ export function createViewControls({ stage, state, controls, select, invalidate,
     { passive: false },
   );
   function onKeyDown(e) {
-    if (modal.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (modal.open || library.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape' && state.focus) focus(false);
     if (
       e.key === ' ' &&

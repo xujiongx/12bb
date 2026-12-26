@@ -25,6 +25,12 @@
     }
   }
   @media (min-width: 941px) and (max-width: 1180px) {
+    #studio-save svg {
+      display: none;
+    }
+    #studio-save {
+      padding-inline: 10px;
+    }
     .editor .minor {
       padding-inline: 7px;
     }
@@ -253,6 +259,21 @@
       padding: 16px 0 22px;
     }
   }
+  @media (max-width: 428px) {
+    .studio-add {
+      gap: 6px;
+    }
+    .studio-add .minor {
+      padding-inline: 8px;
+    }
+    #player h2 > i,
+    #studio-save svg {
+      display: none;
+    }
+    #studio-bundle {
+      padding-inline: 7px;
+    }
+  }
   @media (max-width: 400px) {
     #wardrobe span {
       display: none;
@@ -276,6 +297,21 @@
     }
   }
   @media (max-width: 360px) {
+    .studio-add i {
+      display: none;
+    }
+    #player .heading {
+      flex-wrap: wrap;
+    }
+    #player .studio-exports {
+      margin-left: auto;
+    }
+    #player {
+      max-height: none;
+    }
+    .line-tools em {
+      display: none;
+    }
     h1 {
       font-size: 18px;
       white-space: nowrap;

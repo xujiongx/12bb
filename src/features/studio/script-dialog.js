@@ -1,3 +1,4 @@
+import { voiceNames } from '../../audio/registry.js';
 import { formatScript, parseScript } from './script.js';
 import { $, notify } from './ui.js';
 
@@ -17,10 +18,13 @@ export function setupScriptDialog({ read, onImport }) {
     const hasText = !!text.value.trim();
     if (hasText) {
       try {
-        parsed = parseScript(text.value);
-        const count = parsed.length;
-        const bubu = parsed.filter((line) => line.who === 'bubu').length;
-        message = `共 ${count} 句 · 布布 ${bubu} 句 · 一二 ${count - bubu} 句`;
+        parsed = parseScript(text.value, voiceNames);
+        const counts = new Map();
+        for (const { who } of parsed) counts.set(who, (counts.get(who) || 0) + 1);
+        message = [
+          `共 ${parsed.length} 句`,
+          ...Array.from(counts, ([who, n]) => `${voiceNames[who]} ${n} 句`),
+        ].join(' · ');
       } catch (err) {
         message = err.message;
       }
@@ -48,7 +52,10 @@ export function setupScriptDialog({ read, onImport }) {
   // Read the user's paste before the single-line editor enforces maxlength.
   $('#rows').onpaste = (event) => {
     const value = event.clipboardData?.getData('text/plain');
-    if (!event.target.matches('textarea:enabled') || !/^\s*(一二|布布)\s*[:：]/m.test(value)) return;
+    if (!event.target.matches('textarea:enabled') || !value) return;
+    const known = new Set(Object.values(voiceNames));
+    const hasSpeaker = (row) => known.has(row.match(/^([^:：]+)[:：]/)?.[1].trim());
+    if (!value.split(/[\r\n]/).some(hasSpeaker)) return;
     event.preventDefault();
     open(value);
   };
@@ -63,7 +70,7 @@ export function setupScriptDialog({ read, onImport }) {
   $('#copy-script').onclick = async () => {
     let value;
     try {
-      value = formatScript(read().lines);
+      value = formatScript(read().lines, voiceNames);
     } catch (err) {
       return notify(err.message);
     }

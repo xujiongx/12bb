@@ -392,12 +392,7 @@ function starDress(b, m, trim, white, accessory) {
     gold = '#ffcd59';
   // Close the lining under the flounces, above the feet. The full-length
   // jacket and belly would both protrude below this shorter hem.
-  const bodice = [
-    [0.354, 0, 0],
-    [0.361, 0.499, 0.424],
-    [0.438, 0.653, 0.546],
-    ...jacket.slice(4),
-  ];
+  const bodice = [[0.354, 0, 0], [0.361, 0.499, 0.424], [0.438, 0.653, 0.546], ...jacket.slice(4)];
   contour(loft(p, m, bodice, 2.15), 0.012);
   // A single gathered sleeve keeps the cap and the cuff joined as the arm turns.
   for (const { sleeve } of b.arms) {
@@ -504,7 +499,303 @@ function starDress(b, m, trim, white, accessory) {
       0.021,
     );
 }
-const costumes = [yukata, pajamas, baseball, trench, apron, starDress];
+// Cut from the same fitted patterns as the classic collection. The decorations
+// stay in garment space, so the seat compression and animated sleeves still work.
+function tailored(b, fabric, cuff, long = false, full = true) {
+  const p = b.clothes;
+  contour(loft(p, fabric, long ? tunic : jacket, 2.15), 0.012);
+  sleeves(b, fabric, full, cuff);
+  return p;
+}
+const gold = '#ffc251';
+const navy = '#35365b';
+const scarlet = '#d83444';
+function raincoat(b, m, trim, white) {
+  const p = tailored(b, m, white, true);
+  ring(p, trim, 1.125, 0.54, 0.461, 0.129, 0, -0.077);
+  belt(p, white, tunicZ, 0.361, 0.048);
+  piping(
+    p,
+    trim,
+    tunicZ,
+    [
+      [0, 0.317],
+      [0, 0.668],
+      [0, 1.125],
+    ],
+    0.022,
+  );
+  for (const y of [0.494, 0.688, 0.882]) button(p, 0, y, tunicZ(0, y) + 0.045);
+  for (const s of [-1, 1]) {
+    const pocket = group(p, s * 0.315, 0.567, 0.567);
+    pocket.rotation.set(-0.077, s * 0.39, s * 0.166, 'YXZ');
+    box(pocket, trim, 0, 0, 0, 0.258, 0.216, 0.045, 0.038);
+    box(pocket, white, 0, 0.078, 0.024, 0.266, 0.064, 0.047, 0.022);
+  }
+}
+function gardenDress(b, m, trim, white) {
+  const p = tailored(b, white, trim, true, false);
+  panel(p, m, tunicZ, 0.254, 0.888, (t) => [-0.655 + 0.309 * t, 0.655 - 0.309 * t]);
+  for (const s of [-1, 1]) {
+    panel(
+      p,
+      m,
+      tunicZ,
+      0.846,
+      1.211,
+      (t) => [s * (0.277 + 0.068 * t) - 0.054, s * (0.277 + 0.068 * t) + 0.054],
+      0.032,
+    );
+    button(p, 0.279 * s, 0.844, 0.588);
+    for (const x of [0.196, 0.447]) {
+      const y = x < 0.4 ? 0.476 : 0.39;
+      flower(p, s * x, y, tunicZ(x, y) + 0.028, 0.087, ivory, gold, 6).rotation.y = 1.4 * x * s;
+    }
+  }
+  belt(p, trim, tunicZ, 0.679, 0.096);
+  bow(p, 0, 0.677, 0.665, 0.827, '#ffbb54');
+}
+function parka(b, m, trim, white) {
+  const p = tailored(b, m, white, true);
+  ring(p, white, 1.037, 0.589, 0.517, 0.123);
+  ring(p, white, 0.357, 0.704, 0.611, 0.087);
+  for (const { sleeve } of b.arms) ring(sleeve, white, -0.383, 0.185, 0.191, 0.048);
+  for (const y of [0.552, 0.787]) {
+    piping(
+      p,
+      trim,
+      tunicZ,
+      [
+        [-0.16, y],
+        [0, y],
+        [0.16, y],
+      ],
+      0.025,
+    );
+    box(p, '#e3ae64', 0, y, tunicZ(0, y) + 0.06, 0.206, 0.068, 0.07, 0.031);
+    for (const s of [-1, 1]) ball(p, choco, s * 0.162, y, tunicZ(0.162, y) + 0.021, 0.04);
+  }
+}
+function captain(b, m, trim, white) {
+  const p = tailored(b, m, gold, true);
+  for (const { sleeve } of b.arms) ring(sleeve, gold, -0.338, 0.204, 0.209, 0.015);
+  panel(p, white, tunicZ, 0.792, 1.19, (t) => [-0.342 * t, 0.342 * t]);
+  for (const s of [-1, 1]) {
+    for (const y of [0.471, 0.669, 0.858]) button(p, s * 0.189, y, tunicZ(0.189, y) + 0.034);
+    piping(
+      p,
+      gold,
+      tunicZ,
+      [
+        [0, 0.756],
+        [s * 0.217, 0.957],
+        [s * 0.368, 1.185],
+      ],
+      0.019,
+    );
+  }
+  belt(p, trim, tunicZ, 0.352, 0.076);
+  star(p, gold, 0.336, 0.859, 0.529, 0.09).rotation.y = 0.455;
+}
+function astronaut(b, m, trim, white) {
+  const p = tailored(b, white, m);
+  ring(p, trim, 1.034, 0.578, 0.516, 0.081);
+  belt(p, m, jZ, 0.458, 0.108);
+  for (const { sleeve } of b.arms) {
+    ring(sleeve, m, -0.299, 0.204, 0.209, 0.038);
+    ring(sleeve, '#ff7741', -0.156, 0.201, 0.205, 0.043);
+  }
+  box(p, navy, 0, 0.737, 0.597, 0.538, 0.362, 0.088, 0.038);
+  box(p, m, 0, 0.802, 0.642, 0.44, 0.126, 0.027, 0.013);
+  [scarlet, gold, '#68cf96'].forEach((light, i) =>
+    ball(p, light, 0.137 * (i - 1), 0.656, 0.644, 0.042),
+  );
+}
+function partyDress(b, m, trim, white) {
+  const p = tailored(b, m, white, false, false);
+  const ruffles = [
+    [0.283, 0.843, white],
+    [0.354, 0.845, m],
+    [0.492, 0.792, white],
+  ];
+  for (const [y, r, color] of ruffles) {
+    contour(
+      loft(
+        p,
+        color,
+        [
+          [y + 0.02, 0.52, 0.51],
+          [y, r, r - 0.12],
+          [y + 0.09, r - 0.016, r - 0.132],
+          [0.677, 0.705, 0.612],
+          [0.716, 0.59, 0.511],
+        ],
+        2.15,
+        80,
+        16,
+        ([x, y, z], a) => [x, y + 0.037 * Math.sin(10 * a), z],
+      ),
+      0.009,
+    );
+  }
+  belt(p, trim, jZ, 0.736, 0.127, 0.055);
+  for (let i = -3; i <= 3; i++) {
+    const a = i * 0.326;
+    ball(
+      p,
+      [gold, m, scarlet][(i + 3) % 3],
+      0.777 * Math.sin(a),
+      0.563,
+      0.686 * Math.cos(a),
+      0.048,
+    );
+  }
+  bow(p, 0, 0.746, 0.687, 0.884, '#ff6465');
+}
+function tuxedo(b, m, trim, white) {
+  const p = tailored(b, m, white);
+  panel(p, white, jZ, 0.479, 1.243, (t) => [-0.355 * t, 0.355 * t]);
+  for (const s of [-1, 1]) {
+    piping(
+      p,
+      trim,
+      jZ,
+      [
+        [0, 0.497],
+        [s * 0.222, 0.907],
+        [s * 0.409, 1.191],
+      ],
+      0.068,
+    );
+    ball(p, m, s * 0.196, 0.458, -0.503, 0.198, 0.36, 0.09).rotation.z = s * 0.28;
+  }
+  for (const y of [0.659, 0.798]) button(p, 0, y, jZ(0, y) + 0.047, 0.041);
+  bow(p, 0, 0.96, 0.61, 0.981, scarlet);
+}
+function sweater(b, m, trim, white) {
+  const p = tailored(b, m, trim);
+  for (const y of [0.465, 0.948]) belt(p, white, jZ, y, 0.052);
+  ring(p, trim, 1.066, 0.583, 0.502, 0.073);
+  for (const cx of [-0.335, 0, 0.335]) {
+    const crystal = group(p, cx, 0.703, jZ(cx, 0.703) + 0.017);
+    crystal.rotation.y = cx * 1.46;
+    for (let j = 0; j < 6; j++) {
+      const branch = group(crystal);
+      branch.rotation.z = (j * PI) / 3;
+      tube(
+        branch,
+        ivory,
+        [
+          [0, 0, 0],
+          [0, 0.145, 0],
+        ],
+        0.014,
+        false,
+        3,
+        6,
+      );
+      tube(
+        branch,
+        ivory,
+        [
+          [-0.045, 0.12, 0],
+          [0, 0.083, 0],
+          [0.045, 0.12, 0],
+        ],
+        0.011,
+        false,
+        6,
+        6,
+      );
+    }
+  }
+}
+function festive(b, m) {
+  const p = tailored(b, m, gold, true);
+  ring(p, gold, 1.052, 0.58, 0.512, 0.052);
+  belt(p, gold, tunicZ, 0.329, 0.046);
+  piping(
+    p,
+    gold,
+    tunicZ,
+    [
+      [0, 0.339],
+      [0, 0.722],
+      [0, 1.175],
+    ],
+    0.016,
+  );
+  for (const y of [0.451, 0.689, 0.916]) {
+    for (const s of [-1, 1]) {
+      piping(
+        p,
+        gold,
+        tunicZ,
+        [
+          [s * 0.044, y],
+          [s * 0.222, y + 0.058],
+          [s * 0.267, y],
+          [s * 0.222, y - 0.058],
+          [s * 0.044, y],
+        ],
+        0.019,
+      );
+    }
+    ball(p, gold, 0, y, tunicZ(0, y) + 0.028, 0.041);
+  }
+}
+function rocker(b, m, trim, white) {
+  const p = tailored(b, matte('#' + m.color.getHexString(), 0.45), trim);
+  const silver = matte('#c8d4e3', 0.25, 0.42);
+  panel(p, white, jZ, 0.696, 1.22, (t) => [-0.429 * t, 0.374 * t]);
+  piping(
+    p,
+    silver,
+    jZ,
+    [
+      [0.142, 0.386],
+      [0.064, 0.665],
+      [-0.144, 0.885],
+      [-0.452, 1.183],
+    ],
+    0.022,
+  );
+  for (const s of [-1, 1]) {
+    piping(
+      p,
+      silver,
+      jZ,
+      [
+        [s * 0.254, 0.552],
+        [s * 0.392, 0.632],
+        [s * 0.476, 0.659],
+      ],
+      0.023,
+    );
+    star(p, silver, s * 0.345, 0.899, 0.496, 0.094).rotation.y = s * 0.496;
+  }
+  belt(p, trim, jZ, 0.427, 0.084);
+  for (let i = -3; i <= 3; i++)
+    ball(p, silver, i * 0.14, 0.428, jZ(i * 0.14, 0.428) + 0.044, 0.034);
+}
+const costumes = [
+  yukata,
+  pajamas,
+  baseball,
+  trench,
+  apron,
+  starDress,
+  raincoat,
+  gardenDress,
+  parka,
+  captain,
+  astronaut,
+  partyDress,
+  tuxedo,
+  sweater,
+  festive,
+  rocker,
+];
 export function dress(b, index, color, accessory) {
   const p = b.clothes,
     m = felt(color, true),
@@ -512,7 +803,7 @@ export function dress(b, index, color, accessory) {
     white = felt(ivory, true);
   b.outfit = index;
   b.torso.visible = index !== 11;
-  b.tail.position.z = index === 11 ? -0.695 : -0.588;
+  b.tail.position.z = index === 11 || index === 17 ? -0.695 : -0.588;
   b.bib.visible = b.white && !index;
   if (index === 0) return;
   if (index >= 6) return costumes[index - 6](b, m, trim, white, accessory);

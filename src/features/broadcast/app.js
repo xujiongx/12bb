@@ -153,6 +153,9 @@ export function mount(root) {
   $('#movie-import').onclick = () => {
     try {
       const saved = JSON.parse(localStorage.getItem('12bb.studio.v1'));
+      if (saved?.lines?.some(({ who }) => !Object.hasOwn(names, who))) {
+        return message('演播室只支持一二和布布，请粘贴这两位角色的台词。', true);
+      }
       const text = formatScript(saved?.lines ?? preset());
       replace(text);
       message('已导入录音棚的 ' + lines.length + ' 句台词，使用默认语速和停顿。');

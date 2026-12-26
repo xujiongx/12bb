@@ -200,6 +200,7 @@ function themedArt(k, i, c) {
   const base =
     'M25 9Q36 16 47 9L58 13 68 29 54 35 51 27 54 54 Q36 59 18 54 L21 27 18 35 4 29 14 13Z';
   const stripe = (path, width = 2) => p(path, n, milk, width);
+  if (i >= 12) return collectionArt(k, i, c);
   if (k === 0)
     switch (i) {
       case 6:
@@ -409,7 +410,7 @@ function themedArt(k, i, c) {
       );
   }
 }
-export function setArt(brown, id, hue) {
+export function setArt(brown, id, hue, customFace) {
   const hatTransforms = [
     'translate(4 3) scale(.41)',
     'translate(13 -5) scale(.64)',
@@ -419,11 +420,18 @@ export function setArt(brown, id, hue) {
     'translate(16 -4) scale(.54)',
   ];
   const body = transform('translate(19 34) scale(.475)', themedArt(0, id, hue));
-  const head = transform('translate(11 4) scale(.695)', face(brown, id === 7 ? 6 : -1));
-  return wrap(body + head + transform(hatTransforms[id - 6], themedArt(1, id, hue)));
+  const head = transform(
+    'translate(11 4) scale(.695)',
+    customFace ?? face(brown, id === 7 ? 6 : -1),
+  );
+  return wrap(
+    body +
+      head +
+      transform(hatTransforms[id - 6] ?? 'translate(16 -4) scale(.55)', themedArt(1, id, hue)),
+  );
 }
 function newMoveArt(i) {
-  const brown = [10, 11, 15].includes(i),
+  const brown = [10, 11, 15, 19, 22, 23, 26, 28, 30, 33].includes(i),
     fill = brown ? '#e5a57e' : '#fffdfa';
   const head = (tx, mode) => transform(tx, face(brown, mode));
   const accent = (path) => p(path, 'none', '#ee8247', 3);
@@ -487,6 +495,119 @@ function newMoveArt(i) {
         accent('M5 25Q3 32 6 37M61 45q5-4 6-10') +
         p('M52 11l5-7 6 7h-4v7h-4v-7Z', '#f9b053', 'none')
       );
+    case 18:
+      return head('translate(6 4) scale(.83)', 4) + accent('M34 3v11l-4-4m4 4 4-4M5 33v9m62-9v9');
+    case 19:
+      return (
+        head('translate(4 3) scale(.85) rotate(-7 36 35)', 6) +
+        accent('M20 10Q36 4 55 10l-5-6M20 10l5-6')
+      );
+    case 20:
+      return (
+        head('translate(2 7) scale(.81) rotate(-12 36 35)', 1) +
+        paw(55, 43, 44) +
+        sparkle(56, 15, 1.18)
+      );
+    case 21:
+      return (
+        head('translate(7 6) scale(.8) rotate(13 36 35)', 0) +
+        paw(29, 48, 46) +
+        accent('M51 11q1-6 7-6c9 0 9 9 2 11l-2 3M58 24v0')
+      );
+    case 22:
+      return (
+        head('translate(8 8) scale(.78)', 4) +
+        paw(9, 31, -27) +
+        paw(63, 31, 27) +
+        accent('M36 4v7m-16-4 5 6M52 7l-5 6')
+      );
+    case 23:
+      return (
+        head('translate(4 5) scale(.83)', 0) + paw(54, 24, -59) + accent('M56 13l3-5m2 10 6-3')
+      );
+    case 24:
+      return (
+        head('translate(1 1) scale(.83)', 1) +
+        paw(50, 47, 34) +
+        accent('M60 28q10 8 0 17l5-1m-5 1v-6')
+      );
+    case 25:
+      return (
+        head('translate(6 1) scale(.8) rotate(-10 36 35)', 6) +
+        paw(21, 46, -24) +
+        paw(53, 40, 26) +
+        sparkle(53, 7, 0.71)
+      );
+    case 26:
+      return (
+        paw(17, 48, -36) +
+        paw(55, 48, 36) +
+        head('translate(9 -1) scale(.75)', 6) +
+        accent('M27 28l5 2m13-2-5 2')
+      );
+    case 27:
+      return (
+        head('translate(12 -2) scale(.7)', 0) +
+        paw(26, 49, 43) +
+        paw(48, 50, 70) +
+        accent('M6 53h6m-5-6h5')
+      );
+    case 28:
+      return (
+        head('translate(5 -3) scale(.75) rotate(-12 36 32)', 1) +
+        paw(24, 50, 0) +
+        paw(54, 42, 61) +
+        accent('M44 57q13-1 20-11')
+      );
+    case 29:
+      return (
+        head('translate(3 3) scale(.8)', 0) +
+        paw(27, 46, -30) +
+        dot(54, 41, 13, fill, '#5e392d') +
+        accent('M55 21l3-5m2 10 7-3')
+      );
+    case 30:
+      return (
+        head('translate(10 -4) scale(.7) rotate(14 36 32)', 0) +
+        paw(13, 35, 104) +
+        paw(59, 42, -68) +
+        paw(34, 51, 0)
+      );
+    case 31:
+      return (
+        head('translate(10 -3) scale(.72)', 1) +
+        paw(11, 25, -39) +
+        paw(61, 25, 39) +
+        accent('M14 42v8m44-8v8M24 48v9m24-9v9')
+      );
+    case 32:
+      return (
+        head('translate(7 3) scale(.78)', 6) +
+        paw(30, 48, 17) +
+        paw(42, 48, -17) +
+        star(57, 12, 0.91)
+      );
+    case 33:
+      return (
+        head('translate(6 -2) scale(.8) rotate(8 36 33)', 4) +
+        paw(23, 47, 54) +
+        paw(45, 51, -54) +
+        accent('M4 29l4 2m53-14 6-4m-5 11h6')
+      );
+    case 34:
+      return (
+        transform('translate(1 16) scale(.5) rotate(21 35 35)', face(false, 6)) +
+        transform('translate(35 16) scale(.5) rotate(-21 35 35)', face(true, 6)) +
+        accent('M17 7v10l-4-4m42-6v10l4-4')
+      );
+    case 35:
+      return (
+        transform('translate(-1 12) scale(.51) rotate(-14 35 35)', face(false, 4)) +
+        transform('translate(37 12) scale(.51) rotate(14 35 35)', face(true, 1)) +
+        paw(17, 49, 43, '#fffdfa') +
+        paw(55, 49, -43, '#e5a57e') +
+        accent('M32 14V6l9-2v9m-9 1h-4m13-1h-4')
+      );
     case 16:
     case 17: {
       const high = i === 16;
@@ -502,5 +623,233 @@ function newMoveArt(i) {
           : paw(28, 46, -64, '#fffdfa') + paw(44, 46, 64, '#e5a57e') + accent('M27 57q9 4 18 0'))
       );
     }
+  }
+}
+
+function collectionArt(tab, id, color) {
+  const milk = '#fff9e7',
+    gold = '#ffcb5b',
+    ink = '#503435',
+    red = '#ec5461';
+  const line = (d, hue = milk, width = 2.8) => p(d, 'none', hue, width);
+  const coat = (hue) =>
+    p('M24 8Q36 17 48 8L59 14 69 39 56 45 52 36 56 54Q36 60 16 54L20 36 16 45 3 39 13 14Z', hue);
+  const buttonRow = (x, ys) => ys.map((y) => dot(x, y, 2.1, gold, ink)).join('');
+  const cap = (hue) => p('M13 41Q14 10 36 10T59 41Z', hue);
+  if (tab === 0)
+    switch (id) {
+      case 12:
+        return (
+          coat(color) + line('M18 48Q36 52 54 48M26 33v7h-5m25-7v7h5') + buttonRow(36, [22, 31, 40])
+        );
+      case 13:
+        return (
+          coat(milk) +
+          p('M23 11 28 9 30 24H42L44 9 49 11V24L55 54Q36 60 17 54L23 24Z', color) +
+          line('M23 33H49', gold, 5) +
+          flower(29, 45, 3.8) +
+          flower(43, 45, 3.8)
+        );
+      case 14:
+        return (
+          coat(color) +
+          line('M17 13Q36 23 55 13M20 50Q36 54 52 50M8 37l6 3m44 0 6-3', milk, 6) +
+          line('M30 29h12m-12 11h12', ink, 4)
+        );
+      case 15:
+        return (
+          coat(color) +
+          p('M23 9Q36 17 49 9L36 30Z', milk) +
+          buttonRow(29, [31, 39, 47]) +
+          buttonRow(43, [31, 39, 47]) +
+          line('M7 34l10 4M55 38l10-4', gold)
+        );
+      case 16:
+        return (
+          coat(milk) +
+          line('M19 46H53M24 14Q36 22 48 14M7 34l10 4M55 38l10-4', color, 5) +
+          p('M24 24H48V40H24Z', ink) +
+          line('M28 29H44', color, 4) +
+          dot(30, 36, 2, red) +
+          dot(36, 36, 2, gold) +
+          dot(42, 36, 2, '#7acc8b')
+        );
+      case 17:
+        return (
+          p('M21 8Q36 16 51 8Q67 14 55 26L50 24 62 50Q36 63 10 50L22 24 17 26Q5 14 21 8Z', color) +
+          line('M18 36q18 9 36 0M13 47q23 11 46 0', milk, 5) +
+          p('M36 24Q20 11 21 24T36 28Q51 37 51 24T36 24Z', red)
+        );
+      case 18:
+        return (
+          coat(color) +
+          p('M23 9Q36 17 49 9L36 44Z', milk) +
+          p('M36 17L26 13V24L36 21 46 24V13Z', red) +
+          buttonRow(36, [28, 35])
+        );
+      case 19:
+        return coat(color) + line('M20 22H52M19 47H53M36 26V43M28 30 44 39M28 39 44 30');
+      case 20:
+        return (
+          coat(color) +
+          line('M36 14V53M17 49Q36 53 55 49', gold) +
+          [22, 32, 42]
+            .map((y) =>
+              transform(
+                'translate(36 ' + y + ')',
+                line('M0 0C-14 -11-14 11 0 0C14 -11 14 11 0 0', gold, 2),
+              ),
+            )
+            .join('')
+        );
+      case 21:
+        return (
+          coat(color) +
+          line('M22 11 40 38V53M19 48H53M21 39l8-4m14 0 8 4', '#c8d4e3') +
+          star(45, 23, 0.73)
+        );
+    }
+  if (tab === 1)
+    switch (id) {
+      case 12:
+        return (
+          p('M12 36L21 12Q36 6 51 12L60 36 68 48Q36 56 4 48Z', color) +
+          line('M13 34Q36 42 59 34') +
+          dot(36, 25, 10, gold, ink) +
+          dot(32, 23, 1.7, ink) +
+          dot(40, 23, 1.7, ink) +
+          line('M34 29H38', '#e56d39')
+        );
+      case 13:
+        return (
+          cap(color) +
+          line('M15 32Q36 38 57 32', red, 6) +
+          p('M14 37Q36 44 58 37C73 36 73 53 36 53S-1 36 14 37Z', color) +
+          flower(21, 32, 6)
+        );
+      case 14:
+        return (
+          cap(color) +
+          p('M10 36H62Q68 46 62 52H10Q4 46 10 36Z', milk) +
+          dot(36, 10, 8, milk, ink) +
+          line('M29 20L27 31M43 20L45 31')
+        );
+      case 15:
+        return (
+          p('M11 35Q-8 7 36 9Q80 7 61 35Z', milk) +
+          p('M10 32H62V43H10Z', color) +
+          p('M12 43Q36 64 60 43Z', ink) +
+          star(36, 29, 0.94)
+        );
+      case 16:
+        return (
+          line('M10 56Q35 18 62 56', color, 6) +
+          dot(36, 25, 15, color, ink) +
+          line('M9 35Q34 34 62 13', gold, 5) +
+          sparkle(58, 36, 0.92)
+        );
+      case 17:
+        return (
+          p('M36 8 58 52Q36 59 14 52Z', color) +
+          line('M23 38L45 30M19 48L50 38') +
+          dot(36, 10, 6, gold, ink)
+        );
+      case 18:
+        return (
+          p('M20 42L15 9Q36 4 57 9L52 42Q74 40 67 50Q36 59 5 50Q-2 40 20 42Z', color) +
+          line('M21 36Q36 40 51 36', red, 7) +
+          star(36, 36, 0.9)
+        );
+      case 19:
+        return (
+          line('M28 51Q14 33 19 9M18 32Q6 32 6 18M44 51Q58 33 53 9M54 32Q66 32 66 18', color, 7) +
+          line('M19 50Q36 40 53 50', '#69994c', 6) +
+          dot(31, 46, 5, red) +
+          dot(41, 46, 5, red)
+        );
+      case 20:
+        return (
+          cap(color) +
+          dot(36, 10, 5, gold, ink) +
+          p('M11 36H61V49Q36 54 11 49Z', ink) +
+          dot(36, 43, 6, gold)
+        );
+      case 21:
+        return (
+          p('M5 27Q31 16 54 24L67 9 64 29 69 45 54 38Q35 34 5 43Z', color) +
+          star(21, 31, 0.57) +
+          star(40, 29, 0.57)
+        );
+    }
+  switch (id) {
+    case 12:
+      return (
+        line('M36 23V51Q28 61 24 50', ink, 4) +
+        p('M6 37Q8 16 36 16T66 37Q52 30 46 37Q36 31 26 37Q16 30 6 37Z', color) +
+        dot(36, 14, 9, gold, ink) +
+        dot(32, 13, 1.4, ink) +
+        dot(40, 13, 1.4, ink) +
+        line('M34 17H38', '#e56d39')
+      );
+    case 13:
+      return (
+        line('M36 55V30M36 49L24 43M36 49L48 43', '#679742', 5) +
+        Array.from({ length: 10 }, (_, j) =>
+          dot(36 + 15 * Math.sin(j * 0.628), 24 + 15 * Math.cos(j * 0.628), 6, color, ink),
+        ).join('') +
+        dot(36, 24, 11, '#975233', ink)
+      );
+    case 14:
+      return (
+        p('M8 13H64V51H8Z', milk) +
+        line('M8 13 36 34 64 13', color, 3) +
+        p('M36 42C10 27 29 19 36 29C44 19 62 27 36 42Z', color)
+      );
+    case 15:
+      return (
+        p('M9 43L16 12H29L33 27H39L43 12H56L63 43Z', color) +
+        [21, 51]
+          .map((x) => dot(x, 41, 14, ink) + dot(x, 41, 10, '#4b769f') + dot(x - 4, 37, 3, milk))
+          .join('')
+      );
+    case 16:
+      return (
+        p('M12 42V15Q20 4 28 15V42ZM44 42V15Q52 4 60 15V42Z', color) +
+        line('M12 29H28M44 29H60') +
+        line('M30 26H42', ink, 9) +
+        p('M13 43 20 58 27 43ZM45 43 52 58 59 43Z', gold)
+      );
+    case 17:
+      return (
+        line('M36 32V56', ink, 5) +
+        dot(36, 25, 21, color, ink) +
+        line('M36 25q4 -5 7 0q0 10 -9 8q-13 -3 -8 -14q9 -14 21 -3q10 14 -4 22')
+      );
+    case 18:
+      return (
+        line('M17 55L44 21', color, 6) +
+        star(45, 21, 1.65) +
+        sparkle(17, 18, 0.9) +
+        sparkle(54, 46, 0.69)
+      );
+    case 19:
+      return (
+        line('M8 9Q36 48 64 9', color, 7) +
+        dot(36, 39, 17, gold, ink) +
+        line('M20 38H52', ink) +
+        dot(36, 45, 3, ink)
+      );
+    case 20:
+      return (
+        p('M21 12H51V50H21Z', gold) +
+        dot(36, 31, 22, color, ink) +
+        line('M31 11Q17 32 31 51M41 11Q55 32 41 51M36 53V60', gold)
+      );
+    case 21:
+      return (
+        p('M14 50L37 18 53 32 23 57Z', color) +
+        dot(46, 21, 16, '#566070', ink) +
+        line('M33 12L56 33M24 37L36 46', gold)
+      );
   }
 }

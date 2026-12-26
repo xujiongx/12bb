@@ -1,15 +1,24 @@
-import { icon as sharedIcon, portrait } from '../../ui/icons.js';
+import { getVoice } from '../../audio/registry.js';
+import { icon as sharedIcon } from '../../ui/icons.js';
+import { voicePortrait } from '../../ui/voice-avatars.js';
 
 const studio = () => document.getElementById('studio-page');
 export const $ = (s) => studio().querySelector(s);
 export const all = (s) => [...studio().querySelectorAll(s)];
-export const face = (who) => portrait(who === 'bubu');
+export const face = (who) => voicePortrait(getVoice(who)?.avatar);
+
+export function voiceHue(id) {
+  let hue = 0;
+  for (const letter of id) hue = (hue * 31 + letter.codePointAt(0)) % 360;
+  return hue;
+}
 export const time = (seconds) =>
   [Math.floor(seconds / 60), Math.floor(seconds % 60)]
     .map((x) => String(x).padStart(2, '0'))
     .join(':');
 
 const paths = {
+  history: 'M3 4v5h5M3 9a9 9 0 1 1 1 8M12 7v5l3 2',
   volume: 'M4 9h4l5-5v16l-5-5H4z M16.5 8.5a5 5 0 0 1 0 7 M19.5 5.5a9 9 0 0 1 0 13',
   shirt: 'M8 3a4 4 0 0 0 8 0l6 3-2 6-3-1v10H7V11l-3 1-2-6Z',
   pen: 'M11 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6 M9 15l1-4 8-8a2.12 2.12 0 0 1 3 3l-8 8Z M16.5 4.5l3 3',
@@ -32,6 +41,16 @@ export function icon(id) {
 }
 
 let lastNotice;
+export function download(name, blob) {
+  const link = document.createElement('a');
+  link.download = name;
+  link.href = URL.createObjectURL(blob);
+  (studio().querySelector('dialog[open]') ?? $('#player')).append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
 export function notify(text, undo) {
   clearTimeout(lastNotice);
   $('#studio-notice span').textContent = text;
