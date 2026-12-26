@@ -30,7 +30,9 @@ test('断网合成双人台词，切页取消后重试，导出并重排停顿',
   assert.ok(await page.isDisabled('#import-script'));
   await page.click('#studio-page .back-home');
   await page.click('#home-page [href="#studio"]');
-  assert.equal(await page.textContent('#badge'), '示例');
+  assert.equal(await page.textContent('#badge'), '待生成');
+  assert.ok(await page.isDisabled('#studio-play'));
+  assert.ok(await page.isDisabled('#studio-save'));
 
   async function render() {
     await page.click('#generate');

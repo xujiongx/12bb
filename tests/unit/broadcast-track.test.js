@@ -24,10 +24,56 @@ const assets = registerHooks({
     };
   },
 });
-const { createTracks, demoText } = await import('../../src/features/broadcast/track.js');
+const { createTracks, demoText, tourText } = await import('../../src/features/broadcast/track.js');
+const { matchDemo } = await import('../../src/features/studio/demos.js');
+const { planScenes, readScene, selectScene } = await import(
+  '../../src/features/broadcast/scenes.js'
+);
 assets.deregister();
 const lines = parseScript(demoText);
 const clip = ({ samples, regions }, row) => samples.subarray(regions[row].start, regions[row].end);
+
+test('录音棚按角色、语速和台词顺序恢复两套示例，停顿只改变静音', () => {
+  for (const [i, id] of ['picnic', 'buffet'].entries()) {
+    const draft = { lines: preset(i), speed: '1', gap: '0.3' };
+    const expected = matchDemo(draft);
+    assert.equal(expected.demo, id);
+    assert.equal(expected.regions.length, i ? 8 : 2);
+    const changed = matchDemo({ ...draft, gap: '0.4' });
+    for (const { row, who } of changed.regions) {
+      assert.equal(draft.lines[row].who, who);
+      assert.deepEqual(clip(changed, row), clip(expected, row));
+      if (row) assert.equal(changed.regions[row].start - changed.regions[row - 1].end, 0.4 * rate);
+    }
+    assert.equal(matchDemo({ ...draft, speed: '1.1' }), undefined);
+    assert.equal(matchDemo({ ...draft, lines: [...draft.lines].reverse() }), undefined);
+    draft.lines[0].who = draft.lines[1].who;
+    assert.equal(matchDemo(draft), undefined);
+  }
+});
+
+test('多场景示例逐句换景，手选场景覆盖自动匹配，旧草稿仍可读取', async () => {
+  const script = parseScript(tourText);
+  const tracks = createTracks();
+  assert.equal(await tracks.generate(script), tracks.tour());
+  assert.equal(tracks.tour().regions.at(-1).end, tracks.tour().samples.length);
+  assert.deepEqual(planScenes(script, 'cuts'), [
+    'radio',
+    'train',
+    'picnic',
+    'coast',
+    'camp',
+    'party',
+  ]);
+  assert.deepEqual(planScenes([...script, { text: '快来许个心愿吧' }], 'cuts').at(-1), 'party');
+  assert.deepEqual(planScenes(script, 'coast'), Array(6).fill('coast'));
+  assert.equal(selectScene('去海边吧！'), 'coast');
+  assert.equal(selectScene(demoText, 'train'), 'train');
+  assert.equal(readScene(false), 'daily');
+  assert.equal(readScene(true), 'buffet');
+  assert.equal(readScene('camp'), 'camp');
+  assert.equal(readScene('unknown'), undefined);
+});
 
 test('自助餐示例保留整段自然版配音以及每句对应的角色和停顿', async () => {
   const tracks = createTracks();

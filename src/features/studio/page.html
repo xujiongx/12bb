@@ -41,7 +41,9 @@
         </h2>
         <button id="studio-save"><i data-i="download"></i>导出 WAV</button>
       </div>
+      <div id="studio-demos" role="group" aria-label="切换示例台本和录音"></div>
       <div class="playback">
+        <span id="studio-empty" hidden>点击「生成口播」后试听当前台本</span>
         <button id="studio-play" aria-label="播放" title="播放"><i data-i="play"></i></button>
         <div class="timeline">
           <div class="wave">
@@ -115,7 +117,7 @@
   </p>
   <p>
     语速作用于整篇，句间停顿指相邻台词行之间额外的静音。首次生成会读取本地模型，每句可能需要几十秒。修改台词时会复用未改的音频。点击「导出
-    WAV」保存播放器中的版本，标为「上一版」时请先重新生成。
+    WAV」保存当前成品。可以在「成品试听」切换《公园野餐》和《自助餐》，会同步切换台本和配音，恢复正常语速并保留句间停顿。自定义台本修改后需要重新生成。
   </p>
   <p>
     浏览器允许时会在本机保存文字草稿。切换页面会停止播放和合成，已完成的成品会保留到刷新或关闭页面，请及时导出。

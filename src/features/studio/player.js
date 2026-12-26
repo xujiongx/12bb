@@ -1,14 +1,15 @@
 import { clips, rate, wav } from '../../audio/engine.js';
-import { compose } from './synthesis.js';
+import { compose, matchDemo } from './demos.js';
 import { names } from './presets.js';
 import { $, all, icon, time, notify } from './ui.js';
 
 const fadeSeconds = 0.006;
 
-export function createPlayer(demoTrack) {
+export function createPlayer() {
   const rows = $('#rows');
-  let draftKey = demoTrack.key;
-  let track = demoTrack,
+  let track,
+    generated,
+    demo,
     preview,
     ctx,
     source,
@@ -22,6 +23,7 @@ export function createPlayer(demoTrack) {
   let bars = [],
     buffer;
   function measure() {
+    if (!current()) return;
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
     canvas.width = Math.round(width * devicePixelRatio);
@@ -44,7 +46,7 @@ export function createPlayer(demoTrack) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight,
       step = w / bars.length;
-    const fraction = position / current().duration;
+    const fraction = current() ? position / current().duration : 0;
     g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     g.clearRect(0, 0, w, h);
     bars.forEach(({ size, who }, i) => {
@@ -67,7 +69,13 @@ export function createPlayer(demoTrack) {
     for (const who of Object.keys(names))
       $('#bear-' + who).classList.toggle('speaking', active?.who === who);
     for (const [i, node] of [...rows.children].entries()) {
-      node.classList.toggle('reading', active?.row === i && (preview || draftKey === track.key));
+      const reading = active?.row === i;
+      if (reading && !node.classList.contains('reading')) {
+        const { top, bottom } = node.getBoundingClientRect();
+        const box = rows.getBoundingClientRect();
+        if (top < box.top || bottom > box.bottom) rows.scrollTop += top - box.top - 4;
+      }
+      node.classList.toggle('reading', reading);
     }
   }
   function controls() {
@@ -112,29 +120,33 @@ export function createPlayer(demoTrack) {
     paint();
   }
 
-  function updateBadge() {
-    const stale = draftKey !== track.key;
-    const badge = $('#badge');
-    badge.textContent = preview ? preview.label : track.demo ? '示例' : stale ? '上一版' : '已生成';
-    badge.title = !preview && stale ? '台本有变动，重新生成后再导出新版' : '';
-    $('#studio-save').innerHTML = preview
-      ? icon('undo') + '返回成品'
-      : icon('download') + (stale && track.demo ? '导出示例' : '导出 WAV');
-  }
-  function updateDraft(key) {
-    draftKey = key;
-    if (preview?.row != null) restoreTrack();
-    else updateBadge();
+  function updateDraft(draft, key) {
+    stop();
+    preview = null;
+    demo = matchDemo(draft);
+    track = generated?.key === key ? generated : demo;
+    display();
   }
   function display() {
     position = 0;
     buffer = null;
-    seek.max = current().duration;
-    $('#duration').textContent = time(current().duration);
+    const audio = current();
+    const duration = audio?.duration ?? 0;
+    const save = $('#studio-save');
+    seek.max = duration;
+    $('#elapsed').textContent = time(0);
+    $('#duration').textContent = time(duration);
     $('#track-title').textContent = preview ? (preview.ref ? '原声试听' : '单句试听') : '成品试听';
+    $('#badge').textContent =
+      preview?.label ?? (track?.demo ? '示例' : track ? '已生成' : '待生成');
+    $('#studio-empty').hidden = !!audio;
+    play.disabled = seek.disabled = save.disabled = !audio;
+    save.innerHTML = preview ? icon('undo') + '返回成品' : icon('download') + '导出 WAV';
+    for (const button of all('[data-studio-demo]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.studioDemo === demo?.demo));
+    }
     controls();
     measure();
-    updateBadge();
   }
   function restoreTrack() {
     stop();
@@ -209,7 +221,7 @@ export function createPlayer(demoTrack) {
   $('#studio-save').onclick = () => {
     if (preview) return restoreTrack();
     const link = document.createElement('a');
-    link.download = '一二布布-' + (track.demo ? '公园野餐' : '口播-' + Date.now()) + '.wav';
+    link.download = '一二布布-' + (demo?.title ?? '口播-' + Date.now()) + '.wav';
     link.href = URL.createObjectURL(wav(track.samples));
     $('#player').append(link);
     link.click();
@@ -222,7 +234,12 @@ export function createPlayer(demoTrack) {
     if (row !== undefined) preview = { ...result, row, label: names[who] };
     else {
       preview = null;
-      track = { ...result, key };
+      generated = track = {
+        samples: result.samples,
+        regions: result.regions,
+        duration: result.duration,
+        key,
+      };
       if (matchMedia('(max-width:940px)').matches)
         $('#player').scrollIntoView({ block: 'nearest' });
     }
@@ -230,7 +247,6 @@ export function createPlayer(demoTrack) {
     start();
   }
 
-  display();
   return {
     pause: () => (preview ? restoreTrack() : stop()),
     updateDraft,

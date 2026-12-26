@@ -3,8 +3,9 @@ import { dispose } from '../../audio/engine.js';
 import { speechText } from '../../audio/text.js';
 import { renderRoom } from './art.js';
 import { createEditor } from './editor.js';
+import { matchDemo } from './demos.js';
 import { createPlayer } from './player.js';
-import { names, preset } from './presets.js';
+import { names } from './presets.js';
 import { createSynthesis } from './synthesis.js';
 import { $, all, notify, setupControls, time } from './ui.js';
 
@@ -24,10 +25,8 @@ export function mount(root) {
   }
   renderRoom($('#room'));
   setupControls();
-  // The bundled audio belongs to the original preset, even when restoring a saved draft.
-  const demo = { lines: preset(), speed: $('#speed').value, gap: $('#gap').value };
-  const synthesis = createSynthesis(demo);
-  const player = createPlayer(synthesis.demoTrack);
+  const synthesis = createSynthesis();
+  const player = createPlayer();
   const editor = createEditor({
     onChange: player.updateDraft,
     onPreview: (row) => (player.isPreviewing(row) ? player.restoreTrack() : generate(row)),
@@ -60,7 +59,8 @@ export function mount(root) {
     tick();
     let error;
     try {
-      const result = await synthesis.render(plan, draft, progress);
+      const prepared = index === undefined && matchDemo(draft);
+      const result = prepared || (await synthesis.render(plan, draft, progress));
       if (id !== generation) return;
       player.playResult(result, JSON.stringify(draft), index, plan[0].who);
     } catch (e) {

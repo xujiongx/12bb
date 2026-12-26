@@ -123,9 +123,9 @@ function buffetTable(ctx, t, caption) {
   });
 }
 
-export function paintSet(ctx, t, caption, buffet, buffetTopic, finale) {
-  if (buffet) buffetTable(ctx, t, caption);
-  logo(ctx, buffetTopic);
+export function paintSet(ctx, t, caption, scene, buffetTopic, finale) {
+  if (scene === 'buffet') buffetTable(ctx, t, caption);
+  if (scene === 'buffet' || scene === 'daily') logo(ctx, scene === 'buffet' && buffetTopic);
   if (finale > 0) {
     twinkle(ctx, 162, 245, 21 * finale);
     twinkle(ctx, 1090, 171, 14 * finale);

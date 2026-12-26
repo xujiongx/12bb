@@ -98,10 +98,67 @@
     padding: 21px var(--pad) 25px;
     display: flex;
     flex-direction: column;
-    gap: 17px;
+    gap: 12px;
     justify-content: space-evenly;
     flex: 1;
-    max-height: 235px;
+    max-height: 260px;
+  }
+  #studio-demos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px;
+    background: #f8efe4;
+    border-radius: 15px;
+  }
+  #studio-demos button {
+    padding: 5px 4px;
+    border-radius: 11px;
+    gap: 6px;
+    color: #815847;
+    font-size: 14px;
+  }
+  #studio-demos .portrait {
+    width: 30px;
+  }
+  #studio-demos span {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  #studio-demos [aria-pressed='true'] {
+    background: #fff;
+    color: #b6442c;
+    box-shadow: 0 1px 4px #98674130;
+  }
+  #studio-demos button:enabled:hover {
+    background: #fffaf3;
+  }
+  #studio-empty {
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+    padding: 16px 0;
+  }
+  #studio-empty:not([hidden]) ~ * {
+    display: none;
+  }
+  @media (max-width: 420px) {
+    #studio-demos button {
+      font-size: 13px;
+      gap: 4px;
+    }
+    #studio-demos .portrait {
+      width: 24px;
+    }
+    #studio-demos span {
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 350px) {
+    #studio-demos span {
+      display: none;
+    }
   }
   h2 {
     font-size: 21px;

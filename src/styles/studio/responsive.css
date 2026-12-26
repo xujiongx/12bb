@@ -275,6 +275,18 @@
       padding: 4px 8px;
     }
   }
+  @media (max-width: 360px) {
+    h1 {
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    nav {
+      gap: 3px;
+    }
+    #wardrobe {
+      padding-inline: 7px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

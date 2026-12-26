@@ -25,11 +25,12 @@
   <section class="monitor" aria-label="视频预览">
     <div class="headings">
       <h2><i data-icon="video"></i>视频预览<small id="movie-version" hidden>上一版</small></h2>
-      <div class="scenes" role="group" aria-label="演播场景">
-        <button data-scene="buffet" aria-pressed="true">自助餐</button>
-        <button data-scene="daily" aria-pressed="false">日常对话</button>
+      <div class="scene-mode" role="group" aria-label="台本配景方式">
+        <button id="movie-auto" title="为整篇台本匹配一个场景">自动选景</button>
+        <button id="movie-cuts" title="按每句台词中的场景词切换，未提到地点时沿用上一景">逐句换景</button>
       </div>
     </div>
+    <div class="scenes" role="group" aria-label="选择固定场景"></div>
     <div class="theater">
       <canvas
         id="movie-canvas"
@@ -71,7 +72,8 @@
       <span id="movie-count"></span>
     </div>
     <div class="tools">
-      <button id="movie-demo"><i data-icon="reset"></i>自助餐示例</button>
+      <button id="movie-demo">自助餐示例</button>
+      <button id="movie-tour">多场景示例</button>
       <button id="movie-import"><i data-icon="headphones"></i>从录音棚导入</button>
       <button id="movie-undo" aria-label="撤销导入" title="撤销导入" hidden>
         <i data-icon="undo"></i>

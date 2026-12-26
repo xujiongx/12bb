@@ -3,7 +3,14 @@ import { rate } from '../../audio/wav.js';
 import { pose } from '../../characters/motion.js';
 import { Stage } from '../../render/stage.js';
 import { clamp } from '../../shared/math.js';
-import { classicLook } from '../wardrobe/catalog.js';
+import { backdrops } from '../../render/backdrops.js';
+import { planScenes } from './scenes.js';
+import { camp } from './sets/camp.js';
+import { coast } from './sets/coast.js';
+import { train } from './sets/train.js';
+import { picnic } from './sets/picnic.js';
+import { party } from './sets/party.js';
+import { radio } from './sets/radio.js';
 import { wardrobe, fitWardrobe } from '../wardrobe/wardrobe.js';
 import { paintSet } from './graphics.js';
 
@@ -76,6 +83,55 @@ function act(b, t, line, voice, finale) {
   }
 }
 
+// Costumes use the wardrobe's [item, colour] pairs for suit, headwear and accessory.
+const look = (suit = [0, 0], hat = [0, 0], extra = [0, 0]) => [suit, hat, extra];
+const original = [look(undefined, [1, 0]), look()];
+const sets = {
+  buffet: { looks: original, height: 3.91 },
+  daily: { looks: original, height: 4.02 },
+  radio: {
+    paint: radio,
+    height: 4.26,
+    frame: 1.43,
+    looks: [look([4, 4], undefined, [8, 0]), look([4, 2], undefined, [8, 2])],
+    rim: '#9791ff',
+  },
+  train: {
+    paint: train,
+    height: 4.33,
+    frame: 1.42,
+    looks: [look([2, 3], [2, 5]), look([8, 2], undefined, [3, 1])],
+  },
+  picnic: {
+    paint: picnic,
+    height: 4.47,
+    frame: 1.33,
+    looks: [look([1, 0], [4, 1]), look([2, 2], [5, 2])],
+    rim: '#ffcfda',
+  },
+  coast: {
+    paint: coast,
+    height: 4.38,
+    frame: 1.34,
+    looks: [look([3, 3], [1, 5]), look([3, 3])],
+    rim: '#fffbca',
+  },
+  camp: {
+    paint: camp,
+    height: 4.63,
+    frame: 1.35,
+    looks: [look([4, 5]), look([4, 1], undefined, [4, 2])],
+    rim: '#8bafff',
+  },
+  party: {
+    paint: party,
+    height: 4.53,
+    frame: 1.41,
+    looks: [look([11, 4], [1, 0]), look(undefined, [3, 1], [5, 5])],
+    rim: '#ffd291',
+  },
+};
+
 export function createDirector(canvas) {
   canvas.width = 1280;
   canvas.height = 720;
@@ -89,15 +145,30 @@ export function createDirector(canvas) {
   stage.key.shadow.radius = 2.1;
   renderer.setSize(canvas.width, canvas.height, false);
   cam.aspect = canvas.width / canvas.height;
-  bears.forEach((b, i) => {
-    b.originX = i ? 1.31 : -1.31;
-    const look = classicLook();
-    if (!i) look[1] = [1, 0];
-    wardrobe(b, look);
-  });
+  const room = new Image();
+  room.src = backdrops.room;
+  let current;
+  function dressSet(id) {
+    if (current === id) return;
+    const set = sets[id];
+    stage.table.visible = !set.paint;
+    stage.floor.visible = !!set.paint;
+    const night = id === 'camp';
+    stage.hemi.color.set(night ? '#c1d4ff' : '#fffbf7');
+    stage.hemi.intensity = night ? 1.05 : 1.668;
+    stage.key.color.set(night ? '#ffbe81' : '#fff2e3');
+    stage.glow.color.set(set.rim ?? '#fff3e4');
+    stage.glow.intensity = night || id === 'radio' ? 2.65 : 1.756;
+    bears.forEach((b, i) => {
+      b.originX = (i ? 1 : -1) * (set.paint ? 1.39 : 1.31);
+      if (sets[current]?.looks !== set.looks) wardrobe(b, set.looks[i]);
+    });
+    current = id;
+  }
 
-  function scene(track, lines, subtitles, buffet) {
-    const buffetTopic = buffet && lines.some(({ text }) => text.includes('自助餐'));
+  function scene(track, lines, subtitles, selection) {
+    const locations = planScenes(lines, selection);
+    const buffetTopic = lines.some(({ text }) => text.includes('自助餐'));
     const turns = track.regions.map(({ start, end, who, row }) => ({
       start: start / rate,
       end: end / rate,
@@ -109,27 +180,46 @@ export function createDirector(canvas) {
     return function draw(seconds) {
       const t = clamp(seconds, 0, track.duration);
       const line = turns.find((entry) => t < entry.end + 0.14) || turns.at(-1);
+      const id = locations[line.row];
+      dressSet(id);
+      const set = sets[id];
       const voice = t >= line.start && t < line.end ? voiceAt(track.samples, t) : 0;
       const finale = smooth(1 - (track.duration - t) / 1.42);
       for (const b of bears) act(b, t, line, voice, finale);
       // Cut on dialogue breaks. Leave enough headroom for both ears and the bow.
       const close = line.row % 3 === 1 && line.row !== turns.length - 1;
-      const pan = close ? (line.who === 'yier' ? -0.29 : 0.21) : 0;
       const push = 0.5 - 0.5 * cos(t * 0.8);
-      const height = (buffet ? (close ? 3.63 : 3.91) : 4.02) - 0.087 * push;
-      const frame = (buffet ? 3.24 : 3.32) - height / 2;
+      const zoom = 1 + (close ? 0.057 : 0) + 0.016 * push;
+      const pan = close ? (line.who === 'yier' ? -0.29 : 0.21) * (set.paint ? 0.55 : 1) : 0;
+      const height = set.paint
+        ? set.height / zoom
+        : (close && id === 'buffet' ? 3.63 : set.height) - 0.087 * push;
+      const frame = set.frame ?? (id === 'buffet' ? 3.24 : 3.32) - height / 2;
       cam.position.set(pan, frame + 1.18, 11.74);
       cam.lookAt(pan, frame, 0);
       cam.fov = (360 / PI) * Math.atan(height / 23.6);
       cam.updateProjectionMatrix();
       stage.render();
-      const w = 1280 * (1.06 + (close ? 0.09 : 0) + 0.012 * push);
-      const h = (w * bg.naturalHeight) / bg.naturalWidth;
-      ctx.drawImage(bg, (1280 - w) / 2 - pan * 95, (720 - h) / 2, w, h);
+      function paintLayer(front) {
+        ctx.save();
+        ctx.translate(640 * (1 - zoom) - pan * 120, 360 * (1 - zoom));
+        ctx.scale(zoom, zoom);
+        set.paint(ctx, t, front, voice);
+        ctx.restore();
+      }
+      if (set.paint) paintLayer(false);
+      else {
+        const image = id === 'daily' ? room : bg;
+        const w = 1280 * (1.06 + (close ? 0.09 : 0) + 0.012 * push);
+        const h = (w * image.naturalHeight) / image.naturalWidth;
+        ctx.drawImage(image, (1280 - w) / 2 - pan * 95, (720 - h) / 2, w, h);
+      }
       ctx.drawImage(layer, 0, 0);
+      if (set.paint) paintLayer(true);
       const caption = subtitles.find((c) => t >= c.start && t <= c.end);
-      paintSet(ctx, t, caption, buffet, buffetTopic, finale);
+      paintSet(ctx, t, caption, id, buffetTopic, finale);
+      return id;
     };
   }
-  return { ready: bg.decode(), scene };
+  return { ready: Promise.all([bg.decode(), room.decode()]), scene };
 }

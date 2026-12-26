@@ -4,7 +4,7 @@ import { icon, time } from '../studio/ui.js';
 import { captions } from './captions.js';
 import { createDirector } from './director.js';
 
-export function createPreview(root) {
+export function createPreview(root, onScene) {
   const $ = (selector) => root.querySelector(selector);
   const canvas = $('#movie-canvas');
   const director = createDirector(canvas);
@@ -20,12 +20,17 @@ export function createPreview(root) {
     draw,
     frame,
     active,
+    currentScene,
     position = 0;
 
   function paint(at) {
     if (!draw) return;
     position = Math.min(at, track.duration);
-    draw(position);
+    const id = draw(position);
+    if (id !== currentScene) {
+      currentScene = id;
+      onScene(id);
+    }
     seek.value = position;
     seek.style.setProperty('--done', (100 * position) / track.duration + '%');
     $('#movie-time').textContent = time(position);
@@ -116,11 +121,11 @@ export function createPreview(root) {
     updateScreen();
   };
 
-  function setScene(buffet) {
-    draw = director.scene(track, lines, cues, buffet);
+  function setScene(scene) {
+    draw = director.scene(track, lines, cues, scene);
     paint(position);
   }
-  function load(script, recording, buffet) {
+  function load(script, recording, scene) {
     pause();
     track = recording;
     lines = script;
@@ -143,7 +148,7 @@ export function createPreview(root) {
       chapters.append(button);
     }
     chapters.scrollLeft = 0;
-    setScene(buffet);
+    setScene(scene);
   }
   return {
     ready: director.ready,
@@ -151,6 +156,7 @@ export function createPreview(root) {
     exitScreen,
     load,
     setScene,
+    rewind: () => jump(0),
     refresh: () => paint(position),
     get movie() {
       return { canvas, draw, samples: track.samples, rate };

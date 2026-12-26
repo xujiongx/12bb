@@ -60,6 +60,7 @@ test('offline Chrome build', async (t) => {
   await scenario('dress both bears, capture a photo and visit the studio', 'wardrobe', wardrobe);
   await scenario('chin outlines survive waving and removing outfits', 'wardrobe', chinOutlines);
   await scenario('play both references and export the demo', 'studio', playback);
+  await scenario('switch, restore and edit recorded demos offline', 'studio', studioDemos);
   await scenario('preview, edit and export a movie without the model', 'broadcast', broadcast);
   await scenario('paste, validate, undo, append and copy dialogue', 'studio', scripts, {
     viewport: { width: 390, height: 844 },
@@ -98,9 +99,34 @@ async function broadcast(p) {
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   });
   assert.equal(await position(), 9.25);
+  const scenes = ['buffet', 'daily', 'radio', 'train', 'picnic', 'coast', 'camp', 'party'];
+  const buttons = p.locator('button[data-scene]');
+  assert.deepEqual(await buttons.evaluateAll((els) => els.map((el) => el.dataset.scene)), scenes);
+  async function checkScene(selected) {
+    assert.deepEqual(
+      await buttons.evaluateAll((els) => els.map((el) => el.getAttribute('aria-pressed'))),
+      scenes.map((scene) => String(scene === selected)),
+    );
+    assert.equal(await position(), 9.25);
+    assert.equal(await script.inputValue(), buffet.join('\n'));
+  }
+  for (const scene of scenes) {
+    await p.click('[data-scene="' + scene + '"]');
+    await checkScene(scene);
+  }
+  await p.click('#movie-auto');
+  await checkScene('buffet');
   await p.click('#movie-play');
   await p.waitForFunction(() => document.querySelector('#movie-seek').valueAsNumber > 9.35);
   await p.click('#movie-play');
+
+  await p.click('#movie-tour');
+  assert.equal((await script.inputValue()).trim().split('\n').length, 6);
+  assert.ok(Math.abs((await duration()) - 18.596) < 0.02);
+  assert.equal(await position(), 0);
+  await p.click('#movie-demo');
+  assert.equal(await script.inputValue(), buffet.join('\n'));
+  assert.ok(Math.abs((await duration()) - 33.263) < 0.02);
 
   await script.fill(buffet[0] + '\n小兔：好呀！');
   assert.match(await p.textContent('#movie-status'), /第 2 行/);
@@ -114,11 +140,12 @@ async function broadcast(p) {
 
   // Export an unpreviewed edit. The result must use only the short third line.
   await script.fill(buffet[2]);
+  await p.click('[data-scene="camp"]');
   const [file] = await Promise.all([
     p.waitForEvent('download', { timeout: 90000 }),
     p.click('#movie-export'),
   ]);
-  assert.match(file.suggestedFilename(), /[.](mp4|webm)$/);
+  assert.match(file.suggestedFilename(), /星空露营.*[.](mp4|webm)$/);
   const movie = await readFile(await file.path());
   const media = await p.evaluate(async (base64) => {
     const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
@@ -291,6 +318,62 @@ async function playback(p) {
   await visiblePage(p, 'studio');
   assert.equal(await p.textContent('#badge'), '已生成');
   assert.equal(Number(await p.getAttribute('#seek', 'max')), updated);
+}
+
+async function studioDemos(p) {
+  const picnic = p.locator('[data-studio-demo="picnic"]');
+  const meal = p.locator('[data-studio-demo="buffet"]');
+  const samples = async () => Math.round(Number(await p.getAttribute('#seek', 'max')) * 24000);
+  const unavailable = async () => {
+    assert.ok(await p.isDisabled('#studio-play'));
+    assert.ok(await p.isDisabled('#studio-save'));
+    assert.equal(await p.locator('#room.playing, #rows .reading, #room .speaking').count(), 0);
+  };
+
+  const original = await samples();
+  await p.click('#studio-play');
+  await meal.click();
+  assert.equal(await samples(), 798315);
+  await picnic.click();
+  assert.equal(await samples(), original);
+  await p.click('#undo');
+  await p.press('#gap', 'ArrowRight');
+  await p.reload();
+  await visiblePage(p, 'studio');
+  assert.equal(await meal.getAttribute('aria-pressed'), 'true');
+  assert.equal(await p.inputValue('#gap'), '0.4');
+  assert.equal(await p.locator('#rows textarea').count(), buffet.length);
+  const full = 746795 + 7 * 9600; // Eight recorded lines and seven 400 ms pauses at 24 kHz.
+  assert.equal(await samples(), full);
+  const [file] = await Promise.all([p.waitForEvent('download'), p.click('#studio-save')]);
+  assert.match(file.suggestedFilename(), /自助餐[.]wav$/);
+  const wav = await readFile(await file.path());
+  assert.equal(wav.length, 44 + full * 2);
+  assert.ok(wav.subarray(44, 44 + 80738 * 2).some((byte) => byte !== 0));
+  assert.ok(wav.subarray(44 + 80738 * 2, 44 + (80738 + 9600) * 2).every((byte) => byte === 0));
+
+  await p.click('#studio-play');
+  await p.locator('#rows .line:first-child.reading').waitFor();
+  assert.ok(await p.isVisible('#bear-bubu.speaking'));
+  await p.locator('#rows .single').nth(1).click();
+  await p.locator('#rows .line:nth-child(2).reading').waitFor();
+  assert.ok(await p.isVisible('#bear-yier.speaking'));
+  assert.equal(await samples(), 200986 - 88019);
+  await p.click('#studio-save'); // Return from the second line to the complete demo.
+  assert.equal(await samples(), full);
+
+  await p.click('#studio-play');
+  await p.locator('#rows textarea').first().fill('一二，今晚我们吃什么？');
+  await unavailable();
+  await meal.click();
+  assert.equal(await samples(), full);
+  const speaker = p.locator('#rows select').first();
+  await speaker.selectOption('yier');
+  await unavailable();
+  await speaker.selectOption('bubu');
+  assert.equal(await samples(), full);
+  assert.ok(await p.isEnabled('#studio-play'));
+  assert.ok(await p.isEnabled('#studio-save'));
 }
 
 async function editing(p) {

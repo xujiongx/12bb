@@ -1,4 +1,5 @@
 import { examples, names, preset } from './presets.js';
+import { demos } from './demos.js';
 import { setupScriptDialog } from './script-dialog.js';
 import { $, all, face, icon, notify } from './ui.js';
 
@@ -20,7 +21,7 @@ export function createEditor({ onChange, onPreview }) {
       // The current in-memory script still works when storage is disabled.
     }
     gap.disabled = busy || lines.length === 1;
-    onChange(key);
+    onChange(read(), key);
   }
 
   function sliders() {
@@ -96,14 +97,21 @@ export function createEditor({ onChange, onPreview }) {
     render(lines.length - 1);
   };
 
-  function changeScript(next, message, first = 0) {
-    const old = lines;
+  function changeScript(next, message, first = 0, demo = false) {
+    const old = read();
+    if (demo) {
+      speed.value = '1';
+      sliders();
+    }
     const scroll = rows.scrollTop;
     lines = next;
     render();
     rows.scrollTop = rows.children[first].offsetTop - rows.children[0].offsetTop;
     notify(message, () => {
-      lines = old;
+      lines = old.lines;
+      speed.value = old.speed;
+      gap.value = old.gap;
+      sliders();
       render();
       rows.scrollTop = scroll;
     });
@@ -123,16 +131,27 @@ export function createEditor({ onChange, onPreview }) {
   examples.forEach(([title, first], i) => {
     const choice = document.createElement('button');
     choice.innerHTML = face(first[0]) + `<div>${title}<span>${first[1]}</span></div>`;
-    choice.onclick = () => {
-      $('#presets').close();
-      changeScript(preset(i), '已换成「' + title + '」');
+    const select = () => {
+      if ($('#presets').open) $('#presets').close();
+      changeScript(preset(i), '已换成「' + title + '」', 0, !!demos[i]);
     };
+    choice.onclick = select;
     $('#choices').append(choice);
+    if (demos[i]) {
+      const button = document.createElement('button');
+      button.dataset.studioDemo = demos[i].id;
+      button.title = '切换台本和配音，使用正常语速，可撤销';
+      button.innerHTML =
+        face(first[0]) + title + '<span>' + (examples[i].length - 1) + ' 句</span>';
+      button.onclick = select;
+      $('#studio-demos').append(button);
+    }
   });
 
   function lock(on) {
     busy = on;
-    for (const el of all('.editor :is(button,select,textarea,input)')) el.disabled = on;
+    for (const el of all('.editor :is(button,select,textarea,input), [data-studio-demo]'))
+      el.disabled = on;
     $('#cancel').disabled = false;
     $('#gap').disabled = on || lines.length === 1;
     $('#generate').hidden = on;
@@ -150,8 +169,8 @@ export function createEditor({ onChange, onPreview }) {
       )
     ) {
       lines = saved.lines;
-      speed.value = saved.speed;
-      gap.value = saved.gap;
+      if (saved.speed != null) speed.value = saved.speed;
+      if (saved.gap != null) gap.value = saved.gap;
     }
   } catch {
     // Start with the demo if an old draft is unreadable.

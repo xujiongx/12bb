@@ -36,6 +36,11 @@ test('导出 24 kHz 单声道 PCM WAV，过载时限幅，往返误差不超过�
   });
 });
 
+test('预录的 PCM16 再次导出不会降低电平或改变采样值', async () => {
+  const samples = Float32Array.from({ length: 65536 }, (_, i) => (i - 32768) / 32768);
+  assert.deepEqual(decodeWav(await wav(samples).arrayBuffer()), samples);
+});
+
 test('跳过奇数长度的可选块及对齐字节，支持具有偏移量的字节视图', async () => {
   const base = Buffer.from(await wav([0, 0.5]).arrayBuffer());
   const junk = Buffer.concat([Buffer.from('JUNK'), Buffer.from([1, 0, 0, 0, 42, 0])]);

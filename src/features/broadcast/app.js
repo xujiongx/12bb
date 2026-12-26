@@ -2,7 +2,9 @@ import template from './page.html?raw';
 import { formatScript, parseScript } from '../studio/script.js';
 import { names, preset } from '../studio/presets.js';
 import { face, icon, time } from '../studio/ui.js';
-import { createTracks, demoText } from './track.js';
+import { createTracks, demoText, tourText } from './track.js';
+import { matchDemo } from '../studio/demos.js';
+import { scenes, selectScene, readScene } from './scenes.js';
 import { createPreview } from './preview.js';
 import { encodeMovie } from './export.js';
 
@@ -23,6 +25,15 @@ export function mount(root) {
   const all = (selector) => root.querySelectorAll(selector);
   for (const node of all('[data-icon]')) node.innerHTML = icon(node.dataset.icon);
   $('.cast').innerHTML = face('yier') + face('bubu');
+  scenes.forEach(({ id, name }, i) => {
+    const button = document.createElement('button');
+    button.dataset.scene = id;
+    button.style.setProperty('--thumb', (100 * i) / (scenes.length - 1) + '%');
+    button.textContent = name;
+    button.title = '整片使用「' + name + '」';
+    button.onclick = () => choose(id);
+    $('.scenes').append(button);
+  });
   const input = $('#movie-script');
   const status = $('#movie-status');
   const bar = $('#movie-progress');
@@ -39,12 +50,12 @@ export function mount(root) {
   let lines,
     scriptKey,
     shown,
-    buffet = true;
+    scene = 'buffet';
   input.value = demoText;
   try {
     const saved = JSON.parse(localStorage.getItem(draftKey));
     if (typeof saved?.text === 'string') input.value = saved.text;
-    if (typeof saved?.scene === 'boolean') manualScene = saved.scene;
+    manualScene = readScene(saved?.scene);
   } catch {
     /* A private window can still edit and render. */
   }
@@ -68,15 +79,36 @@ export function mount(root) {
     generate.disabled = save.disabled = locked || !lines;
     $('#movie-version').hidden = !ready || shown === scriptKey;
     undo.hidden = !previous;
+    $('#movie-auto').setAttribute('aria-pressed', String(!manualScene));
+    $('#movie-cuts').setAttribute('aria-pressed', String(scene === 'cuts'));
+  }
+  function highlight(id) {
     for (const button of all('[data-scene]')) {
-      button.setAttribute('aria-pressed', String((button.dataset.scene === 'buffet') === buffet));
+      button.setAttribute('aria-pressed', String(button.dataset.scene === id));
     }
+  }
+  function choose(id) {
+    manualScene = id;
+    scene = selectScene(scriptKey ?? shown, id);
+    preview.setScene(scene);
+    persist();
+    controls();
+    if (lines && scene === 'cuts') message('提到火车、海边等场景时切换，其他台词沿用上一景。');
+    else if (lines)
+      message(
+        shown === scriptKey ? '预览已就绪，可以直接导出。' : '台本已修改，导出时会自动生成新配音。',
+      );
   }
   function validate() {
     lines = scriptKey = undefined;
     try {
       lines = parseScript(input.value);
       scriptKey = formatScript(lines);
+      if (shown !== scriptKey) {
+        const recording =
+          scriptKey === tourText ? tracks.tour() : matchDemo({ lines, speed: 1, gap: 0.3 });
+        if (recording) show(lines, recording);
+      }
       message(
         scriptKey === shown ? '预览已就绪，可以直接导出。' : '台本已修改，导出时会自动生成新配音。',
       );
@@ -86,17 +118,16 @@ export function mount(root) {
     input.setAttribute('aria-invalid', String(!lines));
     $('#movie-count').textContent = lines ? '共 ' + lines.length + ' 句' : '';
     // Keep the visible scene selector and the next export in agreement while editing.
-    const next = manualScene ?? scriptKey?.includes('自助餐');
-    if (next !== undefined && next !== buffet) {
-      buffet = next;
-      preview.setScene(buffet);
+    if (shown && scriptKey && selectScene(scriptKey, manualScene) !== scene) {
+      scene = selectScene(scriptKey, manualScene);
+      preview.setScene(scene);
     }
     controls();
   }
   function show(script, recording) {
     const key = formatScript(script);
-    buffet = manualScene ?? key.includes('自助餐');
-    preview.load(script, recording, buffet);
+    scene = selectScene(key, manualScene);
+    preview.load(script, recording, scene);
     shown = key;
   }
   input.oninput = () => {
@@ -111,11 +142,14 @@ export function mount(root) {
     preview.pause();
     input.value = text;
     input.scrollTop = 0;
-    if (text === demoText) show(parseScript(demoText), tracks.demo());
+    if (text === shown) preview.rewind();
     persist();
     validate();
   }
   $('#movie-demo').onclick = () => replace(demoText);
+  $('#movie-tour').onclick = () => replace(tourText, 'cuts');
+  $('#movie-auto').onclick = () => choose(undefined);
+  $('#movie-cuts').onclick = () => choose('cuts');
   $('#movie-import').onclick = () => {
     try {
       const saved = JSON.parse(localStorage.getItem('12bb.studio.v1'));
@@ -127,13 +161,6 @@ export function mount(root) {
     }
   };
   undo.onclick = () => replace(previous.text, previous.scene, false);
-  for (const button of all('[data-scene]'))
-    button.onclick = () => {
-      manualScene = buffet = button.dataset.scene === 'buffet';
-      preview.setScene(buffet);
-      persist();
-      controls();
-    };
 
   async function produce(exportFile) {
     if (!ready || running || !lines) return;
@@ -176,7 +203,8 @@ export function mount(root) {
         },
       });
       signal.throwIfAborted();
-      const ext = download(blob, buffet ? '自助餐演播室' : '日常对话');
+      const name = scene === 'cuts' ? '多场景演播室' : scenes.find((s) => s.id === scene).name;
+      const ext = download(blob, name);
       message(ext + ' 视频已生成，请在浏览器下载列表中查看。');
     } catch (error) {
       if (!signal.aborted) message(error.message || '生成失败，请用桌面版 Chrome 重试。', true);
@@ -203,12 +231,15 @@ export function mount(root) {
   cancel.onclick = stop;
   controls();
   try {
-    preview = createPreview(root);
+    preview = createPreview(root, highlight);
     preview.ready
       .then(() => {
-        show(parseScript(demoText), tracks.demo());
         ready = true;
         validate();
+        if (!shown) {
+          show(parseScript(demoText), tracks.demo());
+          validate();
+        }
       })
       .catch(() => message('画面加载失败，请刷新页面重试。', true));
   } catch {
