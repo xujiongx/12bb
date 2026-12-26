@@ -2,9 +2,9 @@
 
 [返回使用说明](../README.md)
 
-## 一个入口，三个视图
+## 一个入口，四个视图
 
-[首页](../index.html) 提供两张入口卡片和两个房间容器。[主模块](../src/main.js) 根据地址中的片段显示视图。空片段、`#home` 和未知地址均显示首页。`#wardrobe` 与 `#studio` 可直接收藏，不需要服务器重写路径。
+[首页](../index.html) 提供三张入口卡片和三个房间容器。[主模块](../src/main.js) 根据地址中的片段显示视图。空片段、`#home` 和未知地址均显示首页。`#wardrobe`、`#studio` 与 `#broadcast` 可直接收藏，不需要服务器重写路径。
 
 | 模块 | 负责的内容 |
 | --- | --- |
@@ -13,9 +13,10 @@
 | [characters](../src/characters) | 参数化几何、角色骨骼、动作和双人同步 |
 | [render](../src/render) | Three.js 场景、光照、舞台道具、相机投影及三张摄影背景 |
 | [features/studio](../src/features/studio) | 台本编辑、草稿、预设、逐句合成、播放、波形和下载 |
+| [features/broadcast](../src/features/broadcast) | 对话视频的台本、配音、动画、字幕、预览与导出 |
 | [audio](../src/audio) | 录音与转写、口播文本处理、WAV 编解码、Worker 和模型加载 |
 | [ui](../src/ui) 和 [shared](../src/shared) | 共享头像和图标、舞台控制、基础数学函数 |
-| [styles/index.css](../src/styles/index.css) | 汇总共享样式、首页与两个房间的样式，房间内的选择器以各自的页面容器为范围 |
+| [styles/index.css](../src/styles/index.css) | 汇总共享样式、首页与三个房间的样式，房间内的选择器以各自的页面容器为范围 |
 
 首次进入房间时，主模块通过 `import()` 取得模块，调用 `mount(root)` 装入同目录的 `page.html` 并创建控制器。切换时先调用旧控制器的 `pause()`，再隐藏旧容器。重新进入时复用原有 DOM 和状态，按需调用 `resume()`。开发时 Vite 按需提供模块，生产构建将它们一起内联。打开首页无需创建 WebGL 场景、音频上下文或推理线程。
 
@@ -39,9 +40,15 @@ Vite 将两段参考录音和两段预制示例作为数据 URL 内联，首次�
 
 新合成的浮点样本和两段预制示例在写入缓存前走同一套处理流程。先减弱低频振动和过高频率，在 3.75 kHz 附近衰减 2 dB（Q = 1.1），再根据发声段的均方根电平调整音量，目标为 −14 dBFS。用 365 毫秒窗口平滑电平，补偿与参考值之差的 28%，限制在 −2.5 到 +3 dB 之间，保留音节间的轻重变化。停顿单独衰减，高频能量突出时只压低齿音频段。最后用前瞻限幅将样本峰值控制在 0.89 以内，并在片段开头加 8 毫秒淡入，末尾加 40 毫秒余弦淡出。示例 WAV 应保存未做这套处理的合成音，以免重复处理。播放器用 6 毫秒音量渐变处理播放、暂停和拖动，不会改变缓存或导出的音频。
 
+## 演播室
+
+演播室独立保存草稿到 `12bb.broadcast.v1`，复用录音棚的台本格式和合成引擎。示例配音保存在 [buffet.wav](../src/features/broadcast/buffet.wav)，[音轨模块](../src/features/broadcast/track.js) 按 24 kHz 采样区间匹配可复用的台词。替换音频时要同步校准每行起止采样点。[字幕模块](../src/features/broadcast/captions.js) 按标点和词边界拆分长句，在预计切换点附近搜索静音。
+
+[导演模块](../src/features/broadcast/director.js) 按绝对时间更新表情、口型、手势和相机。Three.js 画面与场景、菜品和字幕合成在同一块画布。预览按音频的播放时间取帧。[导出模块](../src/features/broadcast/export.js) 以 24 帧每秒逐帧调用相同的绘制函数，音频先重采样至 48 kHz，再按画面时间戳分段送入 WebCodecs，最后封装为 MP4 或 WebM。
+
 ## 构建和验收
 
-- [Vite 配置](../vite.config.js) 使用相对路径和 `vite-plugin-singlefile`。构建输出只有一个 HTML 入口，附带 Three.js 许可。除显式引入的照片和 WAV 外，原始素材库及预览文件不会被整目录复制。
+- [Vite 配置](../vite.config.js) 使用相对路径和 `vite-plugin-singlefile`。构建输出只有一个 HTML 入口，附带 Three.js、mp4-muxer 和 webm-muxer 许可。除显式引入的照片和 WAV 外，原始素材库及预览文件不会被整目录复制。
 - `public/zipvoice/` 由 Vite 直接复制。`runtime/` 可用 [prepare-model.py](../scripts/prepare-model.py) 重建。普通打包不会下载模型。
 - [offline.js](../scripts/offline.js) 读取本次构建、模型清单和许可，逐块写入临时文件，校验总字节数后再替换完整离线文件。缺少分片时保留上一份成功产物。
 - [单元测试](../tests/unit) 验证动作、换装、台词处理、重采样、起音与尾音处理和 WAV 编解码。[离线测试](../tests/e2e/offline.test.js) 在临时目录构建不带模型的应用，验证浏览器导航、换装拍照、原声、示例导出与草稿恢复。[语音集成测试](../tests/integration/voice.test.js) 单独调用实际模型，避免常规测试依赖大文件。

@@ -1,0 +1,101 @@
+<header>
+  <h1>
+    <a class="back-home" href="#home" title="返回首页" aria-label="返回首页">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 10 12 2.5 21 10v9a2 2 0 0 1-2 2h-4.5v-7h-5v7H5a2 2 0 0 1-2-2Z" />
+      </svg>
+    </a>
+    <span class="cast"></span><span>一二布布<b>演播室</b></span>
+  </h1>
+  <nav>
+    <a href="#wardrobe"><i data-icon="shirt"></i>换装屋</a>
+    <a href="#studio"><i data-icon="headphones"></i>录音棚</a>
+  </nav>
+</header>
+<main>
+  <section class="monitor" aria-label="视频预览">
+    <div class="headings">
+      <h2><i data-icon="video"></i>视频预览<small id="movie-version" hidden>上一版</small></h2>
+      <div class="scenes" role="group" aria-label="演播场景">
+        <button data-scene="buffet" aria-pressed="true">自助餐</button>
+        <button data-scene="daily" aria-pressed="false">日常对话</button>
+      </div>
+    </div>
+    <div class="theater">
+      <canvas
+        id="movie-canvas"
+        width="1280"
+        height="720"
+        aria-label="一二和布布的动画画面"
+      ></canvas>
+      <div class="transport">
+        <button id="movie-play" title="播放" aria-label="播放" disabled>
+          <i data-icon="play"></i>
+        </button>
+        <span id="movie-time">00:00</span>
+        <input
+          id="movie-seek"
+          type="range"
+          aria-label="视频播放位置"
+          min="0"
+          step="0.01"
+          value="0"
+          disabled
+        />
+        <span id="movie-length">00:00</span>
+        <button id="movie-full" aria-label="全屏预览" title="全屏预览">
+          <i data-icon="screen"></i>
+        </button>
+      </div>
+    </div>
+    <div class="chapters">
+      <div class="headings">
+        <h3>台词定位</h3>
+        <span id="movie-index"></span>
+      </div>
+      <div id="movie-lines" role="group" aria-label="点击跳到对应台词"></div>
+    </div>
+  </section>
+  <section class="manuscript" aria-labelledby="movie-label">
+    <div class="headings">
+      <h2 id="movie-label"><i data-icon="pen"></i>对话台本</h2>
+      <span id="movie-count"></span>
+    </div>
+    <div class="tools">
+      <button id="movie-demo"><i data-icon="reset"></i>自助餐示例</button>
+      <button id="movie-import"><i data-icon="headphones"></i>从录音棚导入</button>
+      <button id="movie-undo" aria-label="撤销导入" title="撤销导入" hidden>
+        <i data-icon="undo"></i>
+      </button>
+    </div>
+    <textarea
+      id="movie-script"
+      aria-labelledby="movie-label"
+      spellcheck="false"
+      placeholder="在这里粘贴对话，每行一句。&#10;布布：今天去哪里玩呀？&#10;一二：一起去公园吧！"
+    ></textarea>
+    <span class="format">每行一句，用「一二：」或「布布：」开头。</span>
+    <div class="feedback">
+      <span id="movie-status" role="status">正在准备画面…</span>
+      <button id="movie-cancel" hidden>取消</button>
+    </div>
+    <progress id="movie-progress" max="1" aria-label="制作进度" hidden></progress>
+    <div class="actions">
+      <button id="movie-generate" disabled><i data-icon="shine"></i>生成预览</button>
+      <button id="movie-export" disabled><i data-icon="download"></i>导出视频</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <span><i data-icon="lock"></i>本机生成 · ZipVoice 模型限非商业使用</span
+  ><span>横屏 1280 × 720 · 24 帧/秒</span>
+</footer>

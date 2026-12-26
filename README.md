@@ -1,6 +1,6 @@
 # 一二布布的小屋
 
-从首页选择**换装屋**或**录音棚**。点左上角的小房子返回首页，点另一个房间的图标可以直接切换。浏览器的前进、后退也能用。切换房间时保留当前穿搭、台本和已生成的成品，停止摄像头、播放和未完成的合成。
+从首页选择**换装屋**、**录音棚**或**演播室**。点左上角的小房子返回首页，点另一个房间的图标可以直接切换。浏览器的前进、后退也能用。切换房间时保留当前穿搭、台本和已生成的成品，停止摄像头、播放和未完成的合成。
 
 [首页预览](docs/screenshots/home.png) · [项目架构](docs/architecture.md) · [第三方语音许可](public/zipvoice/THIRD-PARTY.md)
 
@@ -13,23 +13,30 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开终端显示的本地地址。根目录的 `index.html` 是 Vite 的源码入口。离线使用可双击构建后的 HTML，推荐桌面 Chrome。换装屋需要 WebGL 2，生成新口播需要 WebAssembly SIMD。
+打开终端显示的本地地址。根目录的 `index.html` 是 Vite 的源码入口。离线使用可双击构建后的 HTML，推荐桌面 Chrome。换装屋和演播室需要 WebGL 2，生成新口播需要 WebAssembly SIMD，视频导出需要 WebCodecs 音视频编码支持。
 
 | 命令 | 用途 |
 | --- | --- |
 | `pnpm dev` | 启动开发服务器，支持热更新 |
 | `pnpm model:setup` | 用 Python 3 标准库下载、校验并拆分模型，已有模型可跳过 |
-| `pnpm build` | 一次构建首页和两个房间，入口为 `dist/index.html`。复制或部署时带上整个 `dist/` |
+| `pnpm build` | 一次构建首页和三个房间，入口为 `dist/index.html`。复制或部署时带上整个 `dist/` |
 | `pnpm preview` | 在本机预览最近一次构建 |
-| `pnpm build:offline` | 生成一个可单独复制的 `offline/一二布布的小屋.html`，内含模型、录音和许可，约 259 MiB |
+| `pnpm build:offline` | 生成一个可单独复制的 `offline/一二布布的小屋.html`，内含模型、录音和许可，约 261 MiB |
 | `pnpm test` | 运行 Node 单元测试，并用本机 Chrome 断网验证新构建。无需语音模型 |
 | `pnpm test:voice` | 重新构建，在 Chrome 断网状态下验证真实双人合成、切页取消、缓存和 WAV 导出。需要本地模型 |
 
 ### 本地语音模型
 
-`public/zipvoice/runtime/` 中的 `loader.js` 和 16 个分片约 255 MiB，未提交到 Git。全新检出时可直接进入两个房间、听原声和导出示例。要合成新台词或生成完整离线文件，先运行 `pnpm model:setup`。已有固定版本的官方压缩包时，可改用 `python3 scripts/prepare-model.py --model /path/to/model.tar.bz2`。准备脚本会先校验 SHA-256。如果此前构建过，请重新构建。
+`public/zipvoice/runtime/` 中的 `loader.js` 和 16 个分片约 255 MiB，未提交到 Git。全新检出时可直接进入三个房间、听原声和导出示例。要合成新台词或生成完整离线文件，先运行 `pnpm model:setup`。已有固定版本的官方压缩包时，可改用 `python3 scripts/prepare-model.py --model /path/to/model.tar.bz2`。准备脚本会先校验 SHA-256。如果此前构建过，请重新构建。
 
 普通构建将模型放在 `dist/zipvoice/runtime/`，首次合成未缓存的台词时才加载。完整离线文件把模型也嵌入 HTML，适合单独复制，打开时需要读取更大的文件。开发地址、预览地址和离线文件的本地存储可能各自独立。刷新或关闭页面前请导出成品，浏览器只保存文字草稿和参数。
+
+## 一二布布演播室
+
+1. 点击首页的「演播室」，直接播放《自助餐怎么吃？》。示例带有八句配音，点击画面下方的角色名可跳到对应台词。
+2. 在「对话台本」里整篇粘贴，每行用「一二：」或「布布：」开头，每句最多 120 字。也可以点「从录音棚导入」读取当前浏览器保存的台词。导入只带入文字和角色，演播室使用正常语速和 0.3 秒的句间停顿。
+3. 选择「自助餐」或「日常对话」，点「生成预览」检查配音、字幕与动作。也可以直接点「导出视频」，程序会先合成修改过的台词，再按每秒 24 帧生成 1280 × 720 的横屏视频。优先导出 MP4（H.264 与 AAC），浏览器只支持 VP8 与 Opus 时改为 WebM。
+4. 生成期间点击「取消」或切换房间可以停止任务。演播室草稿独立保存，重新打开后自定义台本需要再次生成。口型随声音强弱变化，长句按字数和停顿估算字幕切换点。语音模型限非商业使用。
 
 ## 一二布布录音棚
 
@@ -93,4 +100,3 @@ pnpm dev
 - 一二、布布的角色原作者为黄小B。模型依据用户提供的 `assets/一二布布/three-views.png` 和动作素材制作。使用角色形象进行商业发布前请确认授权。
 - Three.js r180 与 RoundedBoxGeometry 以 MIT 许可在本地打包，详见 [许可文件](docs/THREE-LICENSE.txt)。
 - 实景图来自 Poly Haven 的 CC0 摄影素材。[Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) 与 [Comfy Café](https://polyhaven.com/a/comfy_cafe) 由 Sergej Majboroda 制作。实景合照使用后者的 DSC_6910 照片。[Garden Nook](https://polyhaven.com/a/garden_nook) 由 Dimitrios Savva 摄影、Jarod Guest 处理。内置背景经过取景、调色和焦外模糊处理。
-

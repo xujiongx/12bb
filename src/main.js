@@ -13,6 +13,10 @@ const pages = {
     title: '一二布布 · 录音棚',
     load: () => import('./features/studio/app.js'),
   },
+  broadcast: {
+    title: '一二布布 · 演播室',
+    load: () => import('./features/broadcast/app.js'),
+  },
 };
 let current;
 

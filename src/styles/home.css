@@ -105,9 +105,9 @@
   }
   .rooms {
     display: grid;
-    width: min(100%, 1130px, max(860px, 124vh));
-    gap: clamp(20px, 3vw, 46px);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 1390px, max(1140px, 157vh));
+    gap: clamp(16px, 2.1vw, 34px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .room-card {
     --accent: #ee785a;
@@ -138,6 +138,10 @@
   .booth {
     --accent: #57b6a2;
     --shadow: #358d79;
+  }
+  .cinema {
+    --accent: #9d83d8;
+    --shadow: #7454b4;
   }
   .illustration {
     display: block;
@@ -202,6 +206,19 @@
     }
     .room-card:hover .room-info::after {
       transform: translateX(3px);
+    }
+  }
+  @media (min-width: 731px) and (max-width: 1100px) {
+    .room-info {
+      padding: 15px;
+    }
+    .room-info::after {
+      grid-row: 1;
+      width: 32px;
+    }
+    .room-info p {
+      grid-column: 1 / -1;
+      font-size: clamp(12px, 1.38vw, 14px);
     }
   }
   @media (max-width: 730px) {

@@ -39,7 +39,7 @@ test('offline Chrome build', async (t) => {
       await p.goto(home);
       await visiblePage(p, 'home');
       assert.equal(await p.locator('link[rel=stylesheet]').count(), 0);
-      assert.equal(await p.locator('#stage, #rows').count(), 0);
+      assert.equal(await p.locator('#stage, #rows, #movie-canvas').count(), 0);
       assert.equal(
         await p
           .locator('#home-page img')
@@ -60,6 +60,7 @@ test('offline Chrome build', async (t) => {
   await scenario('dress both bears, capture a photo and visit the studio', 'wardrobe', wardrobe);
   await scenario('chin outlines survive waving and removing outfits', 'wardrobe', chinOutlines);
   await scenario('play both references and export the demo', 'studio', playback);
+  await scenario('preview, edit and export a movie without the model', 'broadcast', broadcast);
   await scenario('paste, validate, undo, append and copy dialogue', 'studio', scripts, {
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -74,8 +75,85 @@ test('offline Chrome build', async (t) => {
 
 async function visiblePage(p, section) {
   await p.locator('#' + section + '-page:not([hidden])').waitFor({ state: 'attached' });
-  const active = p.locator(':is(#home-page, #wardrobe-page, #studio-page):not([hidden])');
+  const active = p.locator(
+    ':is(#home-page, #wardrobe-page, #studio-page, #broadcast-page):not([hidden])',
+  );
   assert.equal(await active.count(), 1);
+}
+
+async function broadcast(p) {
+  const script = p.locator('#movie-script');
+  const position = () => p.locator('#movie-seek').evaluate((el) => el.valueAsNumber);
+  const duration = async () => Number(await p.getAttribute('#movie-seek', 'max'));
+  await p.locator('#movie-play:enabled').waitFor();
+  assert.ok(await p.isVisible('#movie-canvas'));
+  assert.equal(await script.inputValue(), buffet.join('\n'));
+  assert.ok(Math.abs((await duration()) - 33.263) < 0.02);
+  await p.click('#movie-play');
+  await p.waitForFunction(() => document.querySelector('#movie-seek').valueAsNumber > 0.1);
+  await p.click('#movie-play');
+  await p.locator('#movie-seek').evaluate(async (slider) => {
+    slider.value = '9.25';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  assert.equal(await position(), 9.25);
+  await p.click('#movie-play');
+  await p.waitForFunction(() => document.querySelector('#movie-seek').valueAsNumber > 9.35);
+  await p.click('#movie-play');
+
+  await script.fill(buffet[0] + '\n小兔：好呀！');
+  assert.match(await p.textContent('#movie-status'), /第 2 行/);
+  assert.ok(await p.isDisabled('#movie-generate'));
+  assert.ok(await p.isDisabled('#movie-export'));
+  await script.fill(buffet.slice(0, 2).join('\\\n'));
+  await p.click('#movie-generate');
+  await p.locator('#movie-play:enabled').waitFor();
+  assert.ok(Math.abs((await duration()) - 8.37) < 0.02);
+  assert.equal(await position(), 0);
+
+  // Export an unpreviewed edit. The result must use only the short third line.
+  await script.fill(buffet[2]);
+  const [file] = await Promise.all([
+    p.waitForEvent('download', { timeout: 90000 }),
+    p.click('#movie-export'),
+  ]);
+  assert.match(file.suggestedFilename(), /[.](mp4|webm)$/);
+  const movie = await readFile(await file.path());
+  const media = await p.evaluate(async (base64) => {
+    const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
+    const video = document.createElement('video');
+    const url = URL.createObjectURL(new Blob([bytes]));
+    try {
+      await new Promise((resolve, reject) => {
+        video.onloadedmetadata = () => {
+          video.currentTime = video.duration / 2;
+        };
+        video.onseeked = resolve;
+        video.onerror = () => reject(new Error(video.error.message));
+        video.src = url;
+      });
+      const ctx = new OffscreenCanvas(64, 36).getContext('2d');
+      ctx.drawImage(video, 0, 0, 64, 36);
+      const pixels = ctx.getImageData(0, 0, 64, 36).data;
+      const audio = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes.buffer);
+      return {
+        duration: video.duration,
+        picture: pixels.some((v, i) => i % 4 === 0 && Math.abs(v - pixels[0]) > 30),
+        speech: audio.getChannelData(0).some((v) => Math.abs(v) > 0.05),
+        audioDuration: audio.duration,
+      };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }, movie.toString('base64'));
+  assert.ok(media.picture && media.speech);
+  assert.ok(Math.abs(media.duration - 1.303) < 0.1);
+  assert.ok(Math.abs(media.audioDuration - media.duration) < 0.1);
+  await p.click('#movie-demo');
+  assert.equal(await script.inputValue(), buffet.join('\n'));
+  await p.click('#broadcast-page a[href="#home"]');
+  await visiblePage(p, 'home');
 }
 
 async function wardrobe(p) {

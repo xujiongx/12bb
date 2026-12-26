@@ -19,7 +19,9 @@
     "test:voice": "pnpm run build && node --test tests/integration/voice.test.js"
   },
   "dependencies": {
-    "three": "0.180.0"
+    "mp4-muxer": "5.2.2",
+    "three": "0.180.0",
+    "webm-muxer": "5.1.4"
   },
   "devDependencies": {
     "playwright-core": "1.56.1",

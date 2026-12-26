@@ -2,7 +2,11 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-const license = readFileSync(new URL('../LICENSE', import.meta.resolve('three')), 'utf8');
+const licenses = ['three', 'mp4-muxer', 'webm-muxer'].map((pkg) => {
+  const name = pkg === 'three' ? 'Three.js and RoundedBoxGeometry' : pkg;
+  const text = readFileSync(new URL('../LICENSE', import.meta.resolve(pkg)), 'utf8');
+  return '<!-- ' + name + '\n' + text + '-->\n';
+});
 
 export default defineConfig({
   base: './',
@@ -11,13 +15,10 @@ export default defineConfig({
   plugins: [
     viteSingleFile(),
     {
-      name: 'three-license',
+      name: 'third-party-licenses',
       apply: 'build',
       transformIndexHtml(html) {
-        return html.replace(
-          '</head>',
-          () => '<!-- Three.js and RoundedBoxGeometry\n' + license + '-->\n</head>',
-        );
+        return html.replace('</head>', () => licenses.join('') + '</head>');
       },
     },
   ],
