@@ -15,7 +15,7 @@ import { head } from './face.js';
 
 import { hands, ease, beat, portion } from './arms.js';
 const { sin, cos, abs, PI, max } = Math;
-export {ease};
+export { ease };
 const pulse = (t, center, width) => ease(1 - abs(t - center) / width);
 
 // The body and feet share a single contour. Only the last few pixels of
@@ -28,13 +28,24 @@ function body(c, p) {
     path(
       c,
       'M-48 -91 Q-67 -68 -74 -39 C-86 -39 -95 -30 -93 -17 Q-91 4 -65 -2 Q-48 -6 -31 -5 L33 -5 Q51 -6 64 -2 C88 4 97 -10 92 -25 Q89 -36 75 -39 Q67 -70 50 -91Z',
-      coat,
+      coat
     );
-    if (!brown) for (const s of [-1, 1]) {
-      // Fold the inner foot under the lap to leave space for the embrace.
-      const tuck = s === 1 ? p.cuddle : 0;
-      oval(c, (78-6*tuck) * s, -20+6*tuck, 13+2*tuck, 18-6*tuck, ink, ink, 3, 0.32 * s);
-    }
+    if (!brown)
+      for (const s of [-1, 1]) {
+        // Fold the inner foot under the lap to leave space for the embrace.
+        const tuck = s === 1 ? p.cuddle : 0;
+        oval(
+          c,
+          (78 - 6 * tuck) * s,
+          -20 + 6 * tuck,
+          13 + 2 * tuck,
+          18 - 6 * tuck,
+          ink,
+          ink,
+          3,
+          0.32 * s
+        );
+      }
   } else {
     const body = new Path2D();
     const feet = [];
@@ -101,7 +112,11 @@ function poseFor(stage, who) {
   const taste = eat || pick ? beat(biteTime, 0.07, 0.42) * (1 - beat(biteTime, 0.52, 0.76)) : 0;
   const bite = eat || pick ? pulse(biteTime, 0.405, 0.155) : 0;
   const chew =
-    eat || pick ? beat(biteTime,.5,.545)*(1-beat(biteTime,.87,.93))*(0.53 + 0.45 * cos(biteTime * 49)) : 0;
+    eat || pick
+      ? beat(biteTime, 0.5, 0.545) *
+        (1 - beat(biteTime, 0.87, 0.93)) *
+        (0.53 + 0.45 * cos(biteTime * 49))
+      : 0;
   const reaction = pulse(u, 0.61, 0.31);
   const laugh =
     (excited && u > 0.18 && u < 0.86) ||
@@ -127,10 +142,14 @@ function poseFor(stage, who) {
     10 * inspect +
     8 * squash -
     3 * jump +
-    10 * taste + 3 * chew +
+    10 * taste +
+    3 * chew +
     (shy ? 5 : 0);
   const chin =
-    inspect * (pick ? 11 : 6) + cuddle * (brown ? -25 : 7) + step * 3 + (give && active ? 4 * approach : 0);
+    inspect * (pick ? 11 : 6) +
+    cuddle * (brown ? -25 : 7) +
+    step * 3 +
+    (give && active ? 4 * approach : 0);
 
   const turn = walking
     ? 0.75 + 0.05 * step
@@ -251,7 +270,7 @@ function accents(c, p) {
         -91 - 27 * sin(v * 4 + j),
         dip - 73 - 157 * v,
         0.72 * sin(v * PI) * (cuddle || 1),
-        -0.2,
+        -0.2
       );
     }
 }
@@ -271,35 +290,42 @@ export function pair(c, stage) {
     basket(c, -235, -45, -0.09);
   }
   if (action === 'pick') strawberryPlant(c, pulse(u, 0.37, 0.11));
-  const actors = (action === 'hug'||who==='yier'? ['bubu','yier']:['yier','bubu']).map((actor)=>{
-    const p=poseFor({...stage,seated},actor);
-    return {p,...hands(p)};
-  });
-  const local=(p,draw)=>{
-    const side=p.brown?-1:1;
+  const actors = (action === 'hug' || who === 'yier' ? ['bubu', 'yier'] : ['yier', 'bubu']).map(
+    (actor) => {
+      const p = poseFor({ ...stage, seated }, actor);
+      return { p, ...hands(p) };
+    }
+  );
+  const local = (p, draw) => {
+    const side = p.brown ? -1 : 1;
     c.save();
-    c.translate(side*p.reach,-p.lift);
-    c.scale(p.walking?1:-side,1);
+    c.translate(side * p.reach, -p.lift);
+    c.scale(p.walking ? 1 : -side, 1);
     draw();
     c.restore();
   };
-  for(const {p} of actors) {
-    const x=(p.brown?-1:1)*p.reach;
+  for (const { p } of actors) {
+    const x = (p.brown ? -1 : 1) * p.reach;
     oval(c, x, 2, (p.seated ? 102 : 79) - p.lift * 0.4, 11, '#56291832');
     oval(c, x, 0, p.seated ? 83 : 59, 6, '#5a341c26');
   }
-  for (const {p,back} of actors) local(p,()=>{
-    if (p.walking) oval(c, -62, -36, 16, 16, p.coat, ink);
-    body(c,p);
-    for(const arm of back)arm(c);
-    head(c,p);
-  });
-  if (action==='peek') basket(c,0,-42,-.06);
-  for (const {p,objects} of actors) local(p,()=>{for(const object of objects)object(c)});
-  if (action==='split') {
-    const {p}=actors[0];
-    const progress=p.apart,by=p.neck+portion(p).y;
-    if(!progress)berry(c,0,by);
+  for (const { p, back } of actors)
+    local(p, () => {
+      if (p.walking) oval(c, -62, -36, 16, 16, p.coat, ink);
+      body(c, p);
+      for (const arm of back) arm(c);
+      head(c, p);
+    });
+  if (action === 'peek') basket(c, 0, -42, -0.06);
+  for (const { p, objects } of actors)
+    local(p, () => {
+      for (const object of objects) object(c);
+    });
+  if (action === 'split') {
+    const { p } = actors[0];
+    const progress = p.apart,
+      by = p.neck + portion(p).y;
+    if (!progress) berry(c, 0, by);
     if (progress > 0 && progress < 1)
       for (let j = 0; j < 6; j++) {
         const a = (j * TAU) / 6 + progress * 0.5;
@@ -307,13 +333,14 @@ export function pair(c, stage) {
           c,
           (24 + 36 * progress) * cos(a),
           by + (24 + 36 * progress) * sin(a),
-          sin(PI * progress) * 0.64,
+          sin(PI * progress) * 0.64
         );
       }
   }
-  for (const {p,front} of actors) local(p,()=>{
-    for(const arm of front)arm(c);
-    accents(c,p);
-  });
+  for (const { p, front } of actors)
+    local(p, () => {
+      for (const arm of front) arm(c);
+      accents(c, p);
+    });
   c.restore();
 }

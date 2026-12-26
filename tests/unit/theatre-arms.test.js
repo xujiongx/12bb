@@ -63,6 +63,30 @@ test('递草莓切到等等时，双方的内侧手掌仍托着同一颗草莓',
       assert.ok(y > fruit.y + neck);
       assert.ok(Math.hypot(x - fruit.x, y - neck - fruit.y) < 30);
     }
+    const still = { ...wait, u: 1 };
+    const split = { ...pose, action: 'split', split: true, apart: 0 };
+    const grip = paws(split)[1];
+    assert.deepEqual(paws({ ...still, holding: true })[1], grip);
+    assert.deepEqual(paws({ ...still, active: true, stop: true })[1], grip);
+    near(offer(still).x, portion(split).x);
+    near(offer(still).y, portion(split).y);
+  }
+});
+
+test('贴贴时布布的手绕到身后，一二的手搭在身前，吃完后手臂回到下巴下方', () => {
+  const pose = { action: 'hug', u: 1, t: 2, age: 2 };
+  const bubu = hands({ ...pose, brown: true });
+  const yier = hands({ ...pose, brown: false });
+  assert.equal(bubu.front.length, 0);
+  assert.equal(bubu.back.length, 2);
+  assert.equal(yier.front.length, 1);
+  assert.equal(yier.back.length, 1);
+  for (const seated of [true, false]) {
+    const eating = { ...pose, action: 'eat', eat: true, apart: 1, seated };
+    assert.equal(hands({ ...eating, biteTime: 0.45 }).front.length, 1);
+    const rested = hands({ ...eating, biteTime: 1 });
+    assert.equal(rested.front.length, 0);
+    assert.equal(rested.back.length, 2);
   }
 });
 

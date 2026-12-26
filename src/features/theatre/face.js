@@ -70,7 +70,8 @@ function mouthLocal({ turn, gaze, lookDown }) {
 export function mouthPosition(p) {
   const local = mouthLocal(p);
   const x = p.turn < 0 ? -local.x : local.x;
-  const a = Math.cos(p.tilt), b = Math.sin(p.tilt);
+  const a = Math.cos(p.tilt),
+    b = Math.sin(p.tilt);
   return { x: p.chin + a * x - b * local.y, y: p.dip + b * x + a * local.y };
 }
 
@@ -113,7 +114,7 @@ export function head(c, p) {
       'M0 0 C-6 -3 -14 3 -16 10 C-19 22 -4 23 0 14 C5 23 19 22 16 10 Q14 1 0 0Z',
       ink,
       ink,
-      3,
+      3
     );
     c.restore();
   }
@@ -136,7 +137,7 @@ export function head(c, p) {
       cy,
       20.1 * (1 - s * 0.22 * angle),
       20.1,
-      brown ? '#fac388' : blush ? '#ffaca6' : '#ffc2bb',
+      brown ? '#fac388' : blush ? '#ffaca6' : '#ffc2bb'
     );
     if (blush) {
       c.save();
