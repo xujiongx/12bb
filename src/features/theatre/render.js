@@ -29,7 +29,7 @@ function staging(w, shot, t, u) {
   const forward = ease(u);
   const gap =
     action === 'hug'
-      ? mix(126, 82, ease((u - 0.05) / 0.33))
+      ? mix(126, 73, ease((u - 0.05) / 0.33))
       : ['split', 'eat', 'give', 'stop'].includes(action)
       ? 114
       : action === 'basket'

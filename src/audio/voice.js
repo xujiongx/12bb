@@ -57,11 +57,10 @@ function filter(samples, hz, highpass) {
   biquad(samples, b0, b1, b0, a1, a2);
 }
 
-// A shallow bell tames the upper-mid emphasis in both synthesized voices
-// without rolling off the breath and consonants above it.
-function softenPresence(samples) {
-  const w = (2 * Math.PI * 3750) / rate;
-  const a = 10 ** (-2 / 40); // -2 dB at the center
+// A shallow bell adjusts the upper mids without rolling off the consonants.
+function bell(samples, hz, decibels) {
+  const w = (2 * Math.PI * hz) / rate;
+  const a = 10 ** (decibels / 40);
   const alpha = Math.sin(w) / (2 * 1.1); // Q = 1.1
   const norm = 1 / (1 + alpha / a);
   const mid = -2 * Math.cos(w) * norm;
@@ -183,11 +182,15 @@ function limitPeaks(samples) {
 }
 
 // Process once before caching. Playback and WAV export share these exact samples.
-export function finishVoice(input) {
+export function finishVoice(input, who) {
   const samples = input.slice();
   filter(samples, 95, true);
   filter(samples, 8100, false);
-  softenPresence(samples);
+  bell(samples, 3750, -2);
+  // Mild corrections measured against the two original reference recordings.
+  // Leave the original processing of the pre-recorded picnic demo unchanged.
+  if (who === 'yier') bell(samples, 2000, 1.8);
+  if (who === 'bubu') bell(samples, 3100, -1.2);
   balanceSpeech(samples);
   tameSibilance(samples);
   limitPeaks(samples);
@@ -197,4 +200,38 @@ export function finishVoice(input) {
   // A final vowel can end with a short burst even after peak limiting.
   fadeOut(samples, samples.length, Math.min(Math.round(0.04 * rate), half));
   return samples;
+}
+
+// Work on one synthesized segment only. Deliberate gaps between rows, demo
+// timings, and low-level consonants at either end of a pause are untouched.
+export function shortenPauses(samples, punctuated) {
+  if (samples.length < rate * 0.38) return samples;
+  const frames = powerFrames(samples);
+  const threshold = (frames.reduce((sum, p) => sum + p, 0) / frames.length) * 0.0005;
+  const keep = punctuated ? 72 : 44; // 360 / 220 ms
+  const max = punctuated ? 100 : 76;
+  const blend = 2 * hop;
+  let output, read = 0, written = 0;
+  for (let i = 0; i < frames.length;) {
+    if (frames[i] >= threshold) {
+      i++;
+      continue;
+    }
+    const start = i;
+    while (i < frames.length && frames[i] < threshold) i++;
+    if (!start || i === frames.length || i - start <= max) continue;
+    output ??= new Float32Array(samples.length);
+    const left = (start + keep / 2) * hop;
+    const right = (i - keep / 2) * hop;
+    output.set(samples.subarray(read, left), written);
+    written += left - read;
+    for (let j = 0; j < blend; j++) {
+      const w = j / (blend - 1);
+      output[written++] = samples[left + j] * (1 - w) + samples[right + j] * w;
+    }
+    read = right + blend;
+  }
+  if (!output) return samples;
+  output.set(samples.subarray(read), written);
+  return output.subarray(0, written + samples.length - read);
 }

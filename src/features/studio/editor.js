@@ -5,13 +5,19 @@ import { $, all, face, icon, notify } from './ui.js';
 
 const storageKey = '12bb.studio.v1';
 
-export function createEditor({ onChange, onPreview }) {
+export function createEditor({ onChange, onPreview, canRetake, onRetake }) {
   let lines = preset();
   let busy = false;
   const speed = $('#speed'),
     gap = $('#gap'),
     rows = $('#rows');
   const read = () => ({ lines, speed: speed.value, gap: gap.value });
+
+  function refreshRetakes() {
+    all('.retake').forEach((button, i) => {
+      button.hidden = !canRetake(lines[i], speed.value);
+    });
+  }
 
   function changed() {
     const key = JSON.stringify(read());
@@ -21,7 +27,8 @@ export function createEditor({ onChange, onPreview }) {
       // The current in-memory script still works when storage is disabled.
     }
     gap.disabled = busy || lines.length === 1;
-    onChange(read(), key);
+    refreshRetakes();
+    onChange(read());
   }
 
   function sliders() {
@@ -49,6 +56,7 @@ export function createEditor({ onChange, onPreview }) {
         <select aria-label="第 ${i + 1} 句角色"><option value="yier">一二</option><option value="bubu">布布</option></select>
       </div>
       <div class="line-tools"><em></em>
+        <button class="retake" hidden title="重新生成并试听这一句" aria-label="重配第 ${i + 1} 句">重配</button>
         <button class="single" title="试听这一句" aria-label="试听第 ${i + 1} 句">${icon('play')}</button>
         <button class="remove" title="删除这一句" aria-label="删除第 ${i + 1} 句">${icon('trash')}</button>
       </div></div>
@@ -73,6 +81,7 @@ export function createEditor({ onChange, onPreview }) {
         changed();
       };
       item.querySelector('.single').onclick = () => onPreview(i);
+      item.querySelector('.retake').onclick = () => onRetake(i);
       item.querySelector('.remove').onclick = () => {
         const original = lines.slice();
         if (lines.length === 1) lines = [{ who: line.who, text: '' }];
@@ -157,6 +166,7 @@ export function createEditor({ onChange, onPreview }) {
     $('#generate').hidden = on;
     $('#busy').hidden = !on;
     $('#studio-notice').hidden = true;
+    if (!on) refreshRetakes();
   }
 
   try {

@@ -131,3 +131,15 @@ test('收住末尾 10 到 15 毫秒的突发声，保持尾字主体音量和短
     assert.ok(short.every(Number.isFinite));
   }
 });
+
+test('新配音单独校正两个角色的音色，预制示例沿用原有处理', () => {
+  const x = second((i) => 0.25 * tone(400, i) + 0.05 * (tone(2000, i) + tone(3100, i)));
+  const reference = finishVoice(x);
+  const delta = (who, hz) => {
+    const voice = finishVoice(x, who);
+    return band(voice, hz) - band(reference, hz) - (band(voice, 400) - band(reference, 400));
+  };
+  assert.ok(delta('yier', 2000) > 1.5);
+  assert.ok(delta('bubu', 3100) < -1);
+  assert.deepEqual(finishVoice(x), reference);
+});

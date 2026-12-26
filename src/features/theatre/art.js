@@ -34,7 +34,7 @@ function ramp(c, top, bottom, ...colors) {
   colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
   return g;
 }
-export function berry(c, x, y, scale = 1, tilt = 0, half = false) {
+export function berry(c, x, y, scale = 1, tilt = 0, half = 0) {
   c.save();
   c.translate(x, y);
   c.rotate(tilt);
@@ -46,7 +46,18 @@ export function berry(c, x, y, scale = 1, tilt = 0, half = false) {
     '#752530',
     3.3,
   );
-  if (half)
+  if (half < 1) {
+    c.save();
+    c.globalAlpha *= 1 - half;
+    oval(c, -16, -10, 3, 6, '#ffe7d1aa', null, 0, 0.58);
+    for (const [sx, sy] of [
+      [-8, -6], [4, -9], [15, -6], [-16, 1], [-2, 3], [10, 4], [-5, 13], [4, 14],
+    ]) oval(c, sx, sy, 1.55, 2.4, '#ffe496');
+    c.restore();
+  }
+  if (half) {
+    c.save();
+    c.scale(half,1);
     path(
       c,
       'M0 -15 C19 -26 29 -10 13 11 Q0 32 -13 11 C-29 -10 -19 -26 0 -15Z',
@@ -54,19 +65,7 @@ export function berry(c, x, y, scale = 1, tilt = 0, half = false) {
       '#ff9584',
       2,
     );
-  else {
-    oval(c, -16, -10, 3, 6, '#ffe7d1aa', null, 0, 0.58);
-    for (const [sx, sy] of [
-      [-8, -6],
-      [4, -9],
-      [15, -6],
-      [-16, 1],
-      [-2, 3],
-      [10, 4],
-      [-5, 13],
-      [4, 14],
-    ])
-      oval(c, sx, sy, 1.55, 2.4, '#ffe496');
+    c.restore();
   }
   path(
     c,
@@ -77,11 +76,17 @@ export function berry(c, x, y, scale = 1, tilt = 0, half = false) {
   );
   c.restore();
 }
+// Point on the cubic handle in basket-local coordinates, measured from the rim.
+const basketScale = .94;
+export function basketGrip(t) {
+  const q=1-t;
+  return {x:basketScale*(38*(t**3-q**3)+117*t*q*(t-q)), y:basketScale*(1-192*t*q)};
+}
 export function basket(c, x, y, tilt) {
   c.save();
   c.translate(x, y);
   c.rotate(tilt);
-  c.scale(0.94, 0.94);
+  c.scale(basketScale,basketScale);
   for (const [color, width] of [
     ['#6b3823', 9],
     ['#efb364', 4],

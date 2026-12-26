@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { chromium } from 'playwright-core';
-import { decodeWav } from '../../src/audio/wav.js';
+import { decodeWav, rate } from '../../src/audio/wav.js';
 
-// Explicit opt-in: this test requires the real local model and takes tens of seconds.
-test('断网合成双人台词，切页取消后重试，导出并重排停顿', async (t) => {
+// Explicit opt-in: this test requires the real local model and can take several minutes.
+test('断网合成双人台词，切页取消后重试，重排停顿及重配快速短句后导出', async (t) => {
   const home = new URL('../../dist/index.html', import.meta.url);
   await access(new URL('zipvoice/runtime/loader.js', home)).catch(() => {
     assert.fail('请先运行 pnpm model:setup');
@@ -34,9 +34,10 @@ test('断网合成双人台词，切页取消后重试，导出并重排停顿',
   assert.ok(await page.isDisabled('#studio-play'));
   assert.ok(await page.isDisabled('#studio-save'));
 
+  const waitForRender = () => page.locator('#busy').waitFor({ state: 'hidden', timeout: 360000 });
   async function render() {
     await page.click('#generate');
-    await page.locator('#busy').waitFor({ state: 'hidden', timeout: 240000 });
+    await waitForRender();
     assert.equal(
       await page.textContent('#badge'),
       '已生成',
@@ -57,5 +58,29 @@ test('断网合成双人台词，切页取消后重试，导出并重排停顿',
   assert.equal(longer.length - first.length, 2400);
   assert.deepEqual(first.slice(-24000), longer.slice(-24000));
   assert.equal(parts.length, count);
+
+  // Two identical lines share the first take. This gives exact row boundaries
+  // for the comparison even if the new take has a different duration.
+  await page.click('#import-script');
+  await page.fill('#script-text', '一二：等一下\n一二：等一下');
+  await page.click('#replace-script');
+  await page.press('#speed', 'End');
+  assert.equal(await page.inputValue('#speed'), '1.2');
+  const gap = Math.round(Number(await page.inputValue('#gap')) * rate);
+  const fast = await render();
+  const length = (fast.length - gap) / 2;
+  assert.ok(Number.isInteger(length) && length > 0);
+  const original = fast.slice(0, length);
+  assert.ok(original.some((x) => Math.abs(x) > 0.01));
+  assert.deepEqual(fast.slice(-length), original);
+  await page.click('#rows .line:first-child .retake');
+  await waitForRender();
+  // After the preview ends, the old mix must no longer be downloadable.
+  await page.waitForSelector('#studio-save:disabled');
+  const mixed = await render();
+  const replacement = mixed.slice(0, mixed.length - length - gap);
+  assert.ok(replacement.some((x) => Math.abs(x) > 0.01));
+  assert.notDeepEqual(replacement, original);
+  assert.deepEqual(mixed.slice(-length), original);
   assert.deepEqual(errors, []);
 });

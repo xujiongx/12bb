@@ -1,0 +1,128 @@
+import { resample } from './pitch.js';
+import { preparePrompt, trimMargins, shortenPauses } from './voice.js';
+import { rate } from './wav.js';
+
+// The sentence boundaries apply only to the two shipped recordings. Check PCM
+// samples at four positions so a replacement of the same length stays intact.
+const takes = {
+  yier: {
+    duration: 7.3, marks: [23452, -13054, 3150, 521], from: 0.15, to: 4.9, pad: 0.11,
+    prefix: '大家好，我叫一二。听说大家都在问我为什么叫一二',
+  },
+  bubu: {
+    duration: 7, marks: [-12669, 28437, 10605, 2862], from: 0.07, to: 4.55, pad: 0.02,
+    prefix: '大家好，我叫布布。上个视频，一二宝做了自我介绍',
+  },
+};
+
+export function reference(input, transcript, who, shorter) {
+  const take = takes[who];
+  if (
+    shorter && take && transcript.startsWith(take.prefix + '，') &&
+    input.length === Math.round(take.duration * rate) &&
+    take.marks.every((mark, i) => input[(input.length * (i + 1)) / 5] === mark / 32768)
+  ) {
+    const clip = input.subarray(Math.round(take.from * rate), Math.round(take.to * rate));
+    const padded = new Float32Array(clip.length + Math.round(take.pad * rate));
+    padded.set(clip);
+    return { audio: preparePrompt(padded), text: take.prefix + '。' };
+  }
+  return { audio: preparePrompt(input, who), text: transcript };
+}
+
+// Most Chinese syllables use two tokens in the bundled lexicon. Punctuation
+// and common syllables without an initial use one. This is a time estimate only.
+function tokenCount(text) {
+  return text.length * 2 - (text.match(/[，。！？二儿而啊哦哎爱安饿耳阿奥]/g)?.length ?? 0);
+}
+
+export function modelSpeed(text, prompt, speed, retry) {
+  // This encoder divides the COMBINED duration by speed, then discards the
+  // reference frames. Passing the slider straight through can leave zero frames
+  // for a fast short reply. Solve for a budget for just the new speech instead.
+  const seconds = prompt.audio.length / rate;
+  const symbols = text.replace(/[，。！？]/g, '').length;
+  const natural = (seconds * tokenCount(text)) / tokenCount(prompt.text);
+  const spoken = 0.21 * symbols + 0.105 * (text.length - symbols);
+  // Reserve time for the last syllable to decay even at the fastest speed.
+  const margin = (symbols <= 2 ? 0.65 : symbols <= 5 ? 0.46 : 0.18) + (retry ? 0.18 : 0);
+  return (seconds + natural) / (seconds + spoken / speed + margin);
+}
+
+// Check for pitch periodicity over 25 ms frames. Ignore quiet frames, and don't
+// judge isolated fricatives as noise. A failed short decode can be all hiss.
+export function assessSpeech(samples, letters, speed) {
+  const frame = rate / 40;
+  const power = samples.reduce((sum, s) => sum + s * s, 0) / samples.length;
+  if (!(power > 1e-8)) return Infinity;
+  let active = 0, voiced = 0, rough = 0, longest = 0;
+  for (let i = 0; i + frame <= samples.length; i += frame) {
+    let energy = 0, delta = 0;
+    for (let j = i; j < i + frame; j++) {
+      energy += samples[j] ** 2;
+      if (j > i) delta += (samples[j] - samples[j - 1]) ** 2;
+    }
+    if (energy < power * frame * 0.05) {
+      rough = 0;
+      continue;
+    }
+    active++;
+    let periodic = false;
+    if (delta > 0.0002 * energy && delta < 0.6 * energy) {
+      // 167–600 Hz covers both restored voices. The zero-lag energy also
+      // penalizes short, isolated transients within the analysis window.
+      for (let lag = 40; lag <= 144 && !periodic; lag += 2) {
+        let correlation = 0;
+        for (let j = i + lag; j < i + frame; j++) correlation += samples[j] * samples[j - lag];
+        periodic = correlation > 0.5 * energy;
+      }
+    }
+    if (periodic) voiced++;
+    rough = periodic ? 0 : rough + 1;
+    longest = Math.max(longest, rough);
+  }
+  if (voiced < Math.max(3, letters * 1.5 / speed) || voiced < active * 0.28) return Infinity;
+  const tail = samples.subarray(-rate / 100);
+  const tailPower = tail.reduce((sum, s) => sum + s * s, 0) / tail.length;
+  // A strong final 10 ms before the output fade can indicate an unfinished vowel.
+  if (tailPower > power * 3) return Infinity;
+  return tailPower / power + (longest >= 10 ? 1 : 0) + (voiced < active * 0.52 ? 1 : 0);
+}
+
+export async function synthesize(text, who, speed, input, transcript, generate) {
+  const letters = text.replace(/[，。！？]/g, '').length;
+  const line = /[。！？]$/.test(text) ? text : text.replace(/，?$/, '。');
+  const pitch = who === 'yier' ? 39 : 43;
+  let best, lowest = Infinity;
+  const short = letters <= 6;
+  const attempts = short ? 3 : 2;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const shorter = attempt === 0 ? short : !short;
+    const prompt = reference(input, transcript, who, shorter);
+    const samples = await generate(line, {
+      speed: modelSpeed(line, prompt, speed, attempt),
+      numSteps: 8,
+      silenceScale: 1,
+      // A lower guidance value is less likely to turn a two-syllable reply
+      // into a clipped, metallic tail. Keep the original value for sentences.
+      extra: {
+        guidance_scale: short ? 2.5 : 3,
+        min_words_in_sentence: 40,
+        max_words_in_sentence: 40,
+      },
+      referenceText: prompt.text,
+      referenceAudio: resample(prompt.audio, 50, pitch),
+      referenceSampleRate: rate,
+    }, attempt + 1);
+    if (!samples.length) continue;
+    const result = trimMargins(resample(samples, pitch, 50));
+    const score = assessSpeech(result, letters, speed);
+    if (score < lowest) {
+      lowest = score;
+      best = result;
+    }
+    if (score < 0.16) break;
+  }
+  if (!best) throw Error('台词「' + text.slice(0, 16) + '」未能生成清晰人声，请重试或改写这一句。');
+  return shortenPauses(best, /[，。！？]/.test(line.slice(0, -1)));
+}

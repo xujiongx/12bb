@@ -62,6 +62,18 @@ function mouth(c, { voice, chew, bite, stain, surprise, grin }) {
   path(c, 'M-10.5 -2 C-12 5 -4 5 0 -1 C3.5 4.8 11.8 5 10.6 -2', null, ink, 4.1);
 }
 
+// Use the same face coordinates both for drawing and for feeding the actor.
+function mouthLocal({ turn, gaze, lookDown }) {
+  return { x: Math.abs(turn) * 80 + gaze, y: -58 + lookDown * 13 };
+}
+
+export function mouthPosition(p) {
+  const local = mouthLocal(p);
+  const x = p.turn < 0 ? -local.x : local.x;
+  const a = Math.cos(p.tilt), b = Math.sin(p.tilt);
+  return { x: p.chin + a * x - b * local.y, y: p.dip + b * x + a * local.y };
+}
+
 export function head(c, p) {
   const { brown, coat, turn, tilt, chin, dip, puff, eyes, blush, blink, concern, lookDown, gaze } =
     p;
@@ -95,7 +107,7 @@ export function head(c, p) {
   } else {
     path(c, 'M-61 -4 Q-12 5 61 -4 Q37 10 -5 9 Q-45 8 -61 -4Z', ink, ink, 2.8);
     c.save();
-    c.translate(angle * 55, 5);
+    c.translate(angle * 30, 5);
     path(
       c,
       'M0 0 C-6 -3 -14 3 -16 10 C-19 22 -4 23 0 14 C5 23 19 22 16 10 Q14 1 0 0Z',
@@ -138,8 +150,8 @@ export function head(c, p) {
     eye(c, s, eyes, blink, concern);
     c.restore();
   }
-  if (p.cuddle > 0.35 && !brown) path(c, 'M83 -80 Q78 -54 85 -29', null, ink, 3.5);
-  c.translate(fx + angle * 4, fy + 5);
+  const lip = mouthLocal(p);
+  c.translate(lip.x, lip.y);
   c.scale(1 - angle * angle * 0.35, 1);
   mouth(c, p);
   c.restore();

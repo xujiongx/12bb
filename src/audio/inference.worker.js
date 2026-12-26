@@ -38,7 +38,9 @@ self.onmessage = ({ data }) => {
       });
     } else if (data.text) {
       const { samples, sampleRate } = model.generateWithConfig(data.text, data.config);
-      if (sampleRate !== 24000 || !samples.length || !samples.every(Number.isFinite)) {
+      // A duration shorter than the reference can return zero frames and rate 0.
+      // Let the caller retry without tearing down the model or swallowing real errors.
+      if (samples.length && (sampleRate !== 24000 || !samples.every(Number.isFinite))) {
         throw Error('没有可播放的音频');
       }
       postMessage({ samples }, [samples.buffer]);

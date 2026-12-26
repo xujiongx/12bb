@@ -6,15 +6,17 @@ import { examples, preset } from './presets.js';
 
 // One timeline drives the waveform, speaker highlights, subtitles and video.
 export function compose(parts, silence) {
-  const pause = Math.round(silence * rate);
-  const total = parts.reduce((n, p) => n + p.audio.length, 0) + (parts.length - 1) * pause;
+  const pauses = parts.map(({ pauseAfter }, i) =>
+    i === parts.length - 1 ? 0 : Math.round((pauseAfter ?? silence) * rate),
+  );
+  const total = parts.reduce((n, p, i) => n + p.audio.length + pauses[i], 0);
   const samples = new Float32Array(total);
   let start = 0;
-  const regions = parts.map(({ who, audio, row }) => {
+  const regions = parts.map(({ who, audio, row }, i) => {
     samples.set(audio, start);
     const end = start + audio.length;
     const region = { who, start, end, row };
-    start = end + pause;
+    start = end + pauses[i];
     return region;
   });
   return { samples, regions, duration: total / rate };

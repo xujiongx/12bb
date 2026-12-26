@@ -13,6 +13,8 @@ export function createPlayer() {
     preview,
     ctx,
     source,
+    dragging = false,
+    resumeAfterSeek = false,
     tailUntil = 0,
     raf,
     position = 0;
@@ -94,6 +96,7 @@ export function createPlayer() {
     return Math.min(current().duration, offset + Math.max(0, ctx.currentTime - startTime));
   }
   function stop() {
+    resumeAfterSeek = false;
     cancelAnimationFrame(raf);
     if (source) {
       position = playhead(source);
@@ -128,6 +131,7 @@ export function createPlayer() {
     display();
   }
   function display() {
+    dragging = false;
     position = 0;
     buffer = null;
     const audio = current();
@@ -141,7 +145,9 @@ export function createPlayer() {
       preview?.label ?? (track?.demo ? '示例' : track ? '已生成' : '待生成');
     $('#studio-empty').hidden = !!audio;
     play.disabled = seek.disabled = save.disabled = !audio;
-    save.innerHTML = preview ? icon('undo') + '返回成品' : icon('download') + '导出 WAV';
+    save.innerHTML = preview
+      ? icon('undo') + (track ? '返回成品' : '关闭试听')
+      : icon('download') + '导出 WAV';
     for (const button of all('[data-studio-demo]')) {
       button.setAttribute('aria-pressed', String(button.dataset.studioDemo === demo?.demo));
     }
@@ -200,13 +206,26 @@ export function createPlayer() {
     tick();
   }
   play.onclick = () => (source ? stop() : start());
+  // A drag can dispatch dozens of inputs. Restarting at each one would play
+  // little disconnected fragments of speech, even with the 6 ms gain ramps.
+  seek.onpointerdown = () => (dragging = true);
+  function finishSeek() {
+    dragging = false;
+    if (!resumeAfterSeek) return;
+    resumeAfterSeek = false;
+    // Seeking to the end should not trigger start()'s replay-from-zero path.
+    if (position < current().duration - 0.01) start();
+  }
+  seek.onchange = seek.onpointerup = seek.onpointercancel = seek.onblur = finishSeek;
   seek.oninput = () => {
-    const value = +seek.value,
-      resume = !!source;
-    stop();
+    const value = +seek.value;
+    if (source) {
+      stop();
+      resumeAfterSeek = true;
+    }
     position = value;
     paint();
-    if (resume) start();
+    if (!dragging) finishSeek();
   };
   new ResizeObserver(measure).observe(canvas);
   for (const ref of all('.ref'))
@@ -220,6 +239,7 @@ export function createPlayer() {
     };
   $('#studio-save').onclick = () => {
     if (preview) return restoreTrack();
+    if (!track) return;
     const link = document.createElement('a');
     link.download = '一二布布-' + (demo?.title ?? '口播-' + Date.now()) + '.wav';
     link.href = URL.createObjectURL(wav(track.samples));
@@ -229,8 +249,10 @@ export function createPlayer() {
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   };
 
-  function playResult(result, key, row, who) {
+  function playResult(result, key, row, who, retake = false) {
     stop();
+    // Drop the previous mix only after a replacement line has succeeded.
+    if (retake) generated = track = null;
     if (row !== undefined) preview = { ...result, row, label: names[who] };
     else {
       preview = null;
@@ -248,7 +270,11 @@ export function createPlayer() {
   }
 
   return {
-    pause: () => (preview ? restoreTrack() : stop()),
+    pause() {
+      dragging = false;
+      if (preview) restoreTrack();
+      else stop();
+    },
     updateDraft,
     unlock,
     restoreTrack,

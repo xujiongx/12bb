@@ -9,11 +9,12 @@ import { names } from './presets.js';
 import { createSynthesis } from './synthesis.js';
 import { $, all, notify, setupControls, time } from './ui.js';
 
-function progress(fraction, who, index, count) {
+function progress(fraction, who, index, count, attempt) {
   $('#progress').textContent =
     fraction < 1
       ? '正在加载声音模型 ' + Math.round(fraction * 100) + '%'
-      : '正在生成' + names[who] + '的台词 · ' + index + '/' + count;
+      : '正在生成' + names[who] + '的台词 · ' + index + '/' + count +
+        (attempt > 1 ? ' · 第 ' + attempt + ' 次尝试' : '');
 }
 
 export function mount(root) {
@@ -28,14 +29,16 @@ export function mount(root) {
   const synthesis = createSynthesis();
   const player = createPlayer();
   const editor = createEditor({
-    onChange: player.updateDraft,
+    onChange: (draft) => player.updateDraft(draft, synthesis.mixKey(draft)),
     onPreview: (row) => (player.isPreviewing(row) ? player.restoreTrack() : generate(row)),
+    canRetake: synthesis.canRetake,
+    onRetake: (row) => generate(row, true),
   });
 
   let idleTimer;
   // Leaving the studio also invalidates a render that just resolved from cache.
   let generation = 0;
-  async function generate(index) {
+  async function generate(index, retake = false) {
     if (editor.busy) return;
     const draft = editor.read();
     const plan = draft.lines.flatMap(({ who, text }, row) =>
@@ -60,9 +63,9 @@ export function mount(root) {
     let error;
     try {
       const prepared = index === undefined && matchDemo(draft);
-      const result = prepared || (await synthesis.render(plan, draft, progress));
+      const result = prepared || (await synthesis.render(plan, draft, progress, retake));
       if (id !== generation) return;
-      player.playResult(result, JSON.stringify(draft), index, plan[0].who);
+      player.playResult(result, synthesis.mixKey(draft), index, plan[0].who, retake);
     } catch (e) {
       error = e;
     } finally {
@@ -81,7 +84,7 @@ export function mount(root) {
           ? error.message
           : '生成失败，请尝试缩短台词，或用桌面 Chrome 重新打开。',
       );
-    }
+    } else if (retake) notify('第 ' + (index + 1) + ' 句已重配，导出前请再点「生成口播」。');
   }
   $('#generate').onclick = () => generate();
   $('#cancel').onclick = dispose;
