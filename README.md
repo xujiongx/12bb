@@ -4,6 +4,8 @@
 
 [改造方案](docs/asset-library-plan.md) · [素材库使用与接入](docs/asset-library.md) · [首页预览](docs/screenshots/home.png) · [项目架构](docs/architecture.md) · [第三方语音许可](public/zipvoice/THIRD-PARTY.md)
 
+开发者请先阅读[项目开发约定](AGENTS.md)和[开发与验收指南](docs/development-guidelines.md)。每项需求验收通过后，更新[需求开发进度](docs/development-progress.md)，在当前本地分支单独提交。
+
 ## 从这里开始制作素材
 
 | 想做什么 | 入口与操作 | 可交给其他项目的文件 |
