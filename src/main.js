@@ -17,6 +17,10 @@ const pages = {
     title: '一二布布 · 演播室',
     load: () => import('./features/broadcast/app.js'),
   },
+  theatre: {
+    title: '一二布布 · 熊熊剧场',
+    load: () => import('./features/theatre/app.js'),
+  },
 };
 let current;
 

@@ -2,9 +2,9 @@
 
 [返回使用说明](../README.md)
 
-## 一个入口，四个视图
+## 一个入口，五个视图
 
-[首页](../index.html) 提供三张入口卡片和三个房间容器。[主模块](../src/main.js) 根据地址中的片段显示视图。空片段、`#home` 和未知地址均显示首页。`#wardrobe`、`#studio` 与 `#broadcast` 可直接收藏，不需要服务器重写路径。
+[首页](../index.html) 提供四张入口卡片和四个房间容器。[主模块](../src/main.js) 根据地址中的片段显示视图。空片段、`#home` 和未知地址均显示首页。`#wardrobe`、`#studio`、`#broadcast` 与 `#theatre` 可直接收藏，不需要服务器重写路径。
 
 | 模块 | 负责的内容 |
 | --- | --- |
@@ -14,9 +14,10 @@
 | [render](../src/render) | Three.js 场景、光照、舞台道具、相机投影及三张摄影背景 |
 | [features/studio](../src/features/studio) | 台本编辑、草稿、预设、逐句合成、播放、波形和下载 |
 | [features/broadcast](../src/features/broadcast) | 对话视频的台本、配音、动画、字幕、预览与导出 |
+| [features/theatre](../src/features/theatre) | 熊熊剧场的分镜剧本、角色表演、生活化场景、配音、字幕与三种画幅导出 |
 | [audio](../src/audio) | 录音与转写、口播文本处理、WAV 编解码、Worker 和模型加载 |
 | [ui](../src/ui) 和 [shared](../src/shared) | 共享头像和图标、舞台控制、基础数学函数 |
-| [styles/index.css](../src/styles/index.css) | 汇总共享样式、首页与三个房间的样式，房间内的选择器以各自的页面容器为范围 |
+| [styles/index.css](../src/styles/index.css) | 汇总共享样式、首页与原有三个房间的样式，房间内的选择器以各自的页面容器为范围 |
 
 首次进入房间时，主模块通过 `import()` 取得模块，调用 `mount(root)` 装入同目录的 `page.html` 并创建控制器。切换时先调用旧控制器的 `pause()`，再隐藏旧容器。重新进入时复用原有 DOM 和状态，按需调用 `resume()`。开发时 Vite 按需提供模块，生产构建将它们一起内联。打开首页无需创建 WebGL 场景、音频上下文或推理线程。
 
@@ -45,6 +46,10 @@
 演播室独立保存草稿到 `12bb.broadcast.v1`，复用录音棚的台本格式和合成引擎。预制配音来自 [buffet.wav](../src/features/broadcast/buffet.wav) 和 [tour.wav](../src/features/broadcast/tour.wav)，[音轨模块](../src/features/broadcast/track.js) 按 24 kHz 采样区间匹配可复用的台词。替换音频时要同步校准每行起止采样点。[字幕模块](../src/features/broadcast/captions.js) 按标点和词边界拆分长句，在预计切换点附近搜索静音。
 
 [场景列表](../src/features/broadcast/scenes.js) 管理固定场景、整篇匹配与逐句切换，兼容已保存的布尔值选择。缩略图按列表顺序排列。[导演模块](../src/features/broadcast/director.js) 按绝对时间选取场景，切场时更新穿搭与灯光，每帧更新表情、口型、手势和相机。六组[动态布景](../src/features/broadcast/sets) 分前后两层，分别在角色画面之前和之后绘制。Three.js 画面与场景、菜品和字幕合成在同一块画布。预览按音频的播放时间取帧。[导出模块](../src/features/broadcast/export.js) 以 24 帧每秒逐帧调用相同的绘制函数，音频先重采样至 48 kHz，再按画面时间戳分段送入 WebCodecs，最后封装为 MP4 或 WebM。
+
+## 熊熊剧场
+
+[剧本解析器](../src/features/theatre/script.js) 接收录音棚格式的「一二：」和「布布：」台词，也支持场景、动作、景别指令和无对白时长。编辑时先用预览计划保留卡片位置，只有校验通过才允许播放与导出。配音按角色和文字键复用录音棚示例，修改角色或文字会自动标记为待生成。[角色绘制](../src/features/theatre/actors.js) 参考项目三视图与 039、080、102、108、116 等动作素材，分别处理站姿、短黑脚尖、下巴衔接、递草莓、摘草莓、坐姿和贴贴。湖畔镜头增加野餐垫、篮子和环境音。剧场草稿独立保存到 `12bb.theatre.v1`。[播放器](../src/features/theatre/player.js) 共用预览时间线，并用独立画布导出，避免导出时改变预览中的选中镜头。支持横屏 1920 × 1080、竖屏 1080 × 1920 和方形 1080 × 1080。
 
 ## 构建和验收
 

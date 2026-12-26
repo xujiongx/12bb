@@ -1,0 +1,50 @@
+<header>
+  <h1><a class="back-home" href="#home" aria-label="返回首页" title="返回首页"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 2.5 21 10v9a2 2 0 0 1-2 2h-4.5v-7h-5v7H5a2 2 0 0 1-2-2Z" /></svg></a><span class="duo"></span><span>熊熊<b>剧场</b></span></h1>
+  <div class="publish">
+    <div class="ratios" role="group" aria-label="选择画幅">
+      <button data-ratio="wide"><i></i>16:9</button><button data-ratio="vertical"><i></i>9:16</button><button data-ratio="square"><i></i>1:1</button>
+    </div>
+    <button id="play-export" class="primary"><i data-glyph="download"></i>导出视频</button>
+  </div>
+</header>
+<main>
+  <section class="screen-card" aria-label="剧场预览">
+    <div class="heading">
+      <button class="title" id="play-title" title="修改片名"><strong></strong><i data-glyph="pen"></i></button>
+      <div class="settings"><label><input id="play-effects" type="checkbox" checked/>环境音</label><label><input id="play-subtitles" type="checkbox" checked/>字幕</label></div>
+    </div>
+    <div class="player">
+      <div class="screen"><canvas id="play-frame" width="1920" height="1080" aria-label="一二和布布的动画预览"></canvas></div>
+      <div class="transport">
+        <button id="play-toggle" title="播放" aria-label="播放"><i data-glyph="play"></i></button>
+        <time id="play-time">00:00</time><input id="play-seek" type="range" min="0" step="0.001" value="0" aria-label="短剧播放进度"/><time id="play-duration"></time>
+        <button id="play-full" aria-label="全屏预览" title="全屏预览"><i data-glyph="screen"></i></button>
+      </div>
+    </div>
+    <div class="strip-heading"><h3>镜头预览 <span id="play-counter"></span></h3><div><button id="play-prev" aria-label="上一镜" title="上一镜"><i data-glyph="right"></i></button><button id="play-next" aria-label="下一镜" title="下一镜"><i data-glyph="right"></i></button></div></div>
+    <div class="strip" aria-label="定位镜头"></div>
+  </section>
+  <section class="script-card" aria-label="剧本编辑">
+    <div class="heading"><h2><i data-glyph="cards"></i>分镜剧本</h2><div class="tools">
+      <button id="play-demo">示例</button><button id="play-import"><i data-glyph="pen"></i>导入剧本</button>
+    </div></div>
+    <div class="rows"></div>
+    <div class="bottom"><div class="add"><button id="play-add"><i data-glyph="plus"></i>添加台词</button><button id="play-silent"><i data-glyph="video"></i>无对白镜头</button></div>
+      <div class="production">
+        <div class="status"><span id="play-status" role="status"></span><button id="play-undo" hidden>撤销</button><button id="play-generate" hidden>生成配音</button><button id="play-cancel" hidden>取消</button></div>
+        <progress id="play-progress" max="1" aria-label="制作进度" hidden></progress>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span><i data-glyph="lock"></i>本机生成 · ZipVoice 模型限非商业使用</span><span id="play-size"></span></footer>
+<dialog id="play-dialog" aria-labelledby="play-dialog-title">
+  <div class="heading"><h2 id="play-dialog-title">导入剧本</h2><button class="dismiss" aria-label="关闭"><i data-glyph="close"></i></button></div>
+  <p>每行一句，以「一二：」或「布布：」开头。也可以在行首加上【场景/动作/景别】。</p>
+  <textarea rows="9" spellcheck="false" aria-label="粘贴剧本" placeholder="一二：今天去哪儿呀？&#10;【草莓园/挥手/双人】布布：快来摘草莓！&#10;【夕阳湖畔/贴贴/全景】无对白：2秒"></textarea>
+  <div class="helpers"><button id="play-copy">复制当前剧本</button><button id="play-studio">从录音棚读取</button></div>
+  <p class="error" role="alert"></p>
+  <div class="actions"><button id="play-append">追加到末尾</button><button class="primary" id="play-replace">替换剧本</button></div>
+</dialog>
+<dialog id="play-name"><form><h2>修改片名</h2><input aria-label="片名" maxlength="36" placeholder="输入片名" required/><div class="actions"><button class="dismiss" type="button">取消</button><button class="primary">保存</button></div></form></dialog>
+<dialog id="play-result"><div class="heading"><h2>短片已生成</h2><button class="dismiss" aria-label="关闭"><i data-glyph="close"></i></button></div><p></p><div class="actions"><a download>再次下载</a><button class="primary" id="play-share">分享视频</button></div></dialog>

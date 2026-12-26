@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import test from 'node:test';
 import { chromium } from 'playwright-core';
+import { episode } from '../../src/features/theatre/script.js';
 import { buffet } from '../fixtures/buffet.js';
 
 test('offline Chrome build', async (t) => {
@@ -39,7 +40,7 @@ test('offline Chrome build', async (t) => {
       await p.goto(home);
       await visiblePage(p, 'home');
       assert.equal(await p.locator('link[rel=stylesheet]').count(), 0);
-      assert.equal(await p.locator('#stage, #rows, #movie-canvas').count(), 0);
+      assert.equal(await p.locator('#stage, #rows, #movie-canvas, #play-frame').count(), 0);
       assert.equal(
         await p
           .locator('#home-page img')
@@ -62,6 +63,12 @@ test('offline Chrome build', async (t) => {
   await scenario('play both references and export the demo', 'studio', playback);
   await scenario('switch, restore and edit recorded demos offline', 'studio', studioDemos);
   await scenario('preview, edit and export a movie without the model', 'broadcast', broadcast);
+  await scenario('preview and export a vertical play without a model', 'theatre', theatre);
+  await scenario('edit, import and restore a play on mobile', 'theatre', theatreDraft, {
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
   await scenario('paste, validate, undo, append and copy dialogue', 'studio', scripts, {
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -77,7 +84,7 @@ test('offline Chrome build', async (t) => {
 async function visiblePage(p, section) {
   await p.locator('#' + section + '-page:not([hidden])').waitFor({ state: 'attached' });
   const active = p.locator(
-    ':is(#home-page, #wardrobe-page, #studio-page, #broadcast-page):not([hidden])',
+    ':is(#home-page, #wardrobe-page, #studio-page, #broadcast-page, #theatre-page):not([hidden])',
   );
   assert.equal(await active.count(), 1);
 }
@@ -146,8 +153,19 @@ async function broadcast(p) {
     p.click('#movie-export'),
   ]);
   assert.match(file.suggestedFilename(), /星空露营.*[.](mp4|webm)$/);
+  const media = await decodeMovie(p, file);
+  assert.ok(media.picture && media.firstSpeech >= 0);
+  assert.ok(Math.abs(media.duration - 1.303) < 0.1);
+  assert.ok(Math.abs(media.audioDuration - media.duration) < 0.1);
+  await p.click('#movie-demo');
+  assert.equal(await script.inputValue(), buffet.join('\n'));
+  await p.click('#broadcast-page a[href="#home"]');
+  await visiblePage(p, 'home');
+}
+
+async function decodeMovie(p, file) {
   const movie = await readFile(await file.path());
-  const media = await p.evaluate(async (base64) => {
+  return p.evaluate(async (base64) => {
     const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
     const video = document.createElement('video');
     const url = URL.createObjectURL(new Blob([bytes]));
@@ -166,21 +184,15 @@ async function broadcast(p) {
       const audio = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes.buffer);
       return {
         duration: video.duration,
+        size: [video.videoWidth, video.videoHeight],
         picture: pixels.some((v, i) => i % 4 === 0 && Math.abs(v - pixels[0]) > 30),
-        speech: audio.getChannelData(0).some((v) => Math.abs(v) > 0.05),
+        firstSpeech: audio.getChannelData(0).findIndex((v) => Math.abs(v) > 0.05) / audio.sampleRate,
         audioDuration: audio.duration,
       };
     } finally {
       URL.revokeObjectURL(url);
     }
   }, movie.toString('base64'));
-  assert.ok(media.picture && media.speech);
-  assert.ok(Math.abs(media.duration - 1.303) < 0.1);
-  assert.ok(Math.abs(media.audioDuration - media.duration) < 0.1);
-  await p.click('#movie-demo');
-  assert.equal(await script.inputValue(), buffet.join('\n'));
-  await p.click('#broadcast-page a[href="#home"]');
-  await visiblePage(p, 'home');
 }
 
 async function wardrobe(p) {
@@ -454,4 +466,103 @@ async function scripts(p) {
   await p.click('#import-script');
   assert.ok(await script.isEditable());
   assert.ok(await p.isDisabled('#replace-script'));
+}
+
+async function theatre(p) {
+  const frame = p.locator('#play-frame');
+  const size = () => frame.evaluate((el) => [el.width, el.height]);
+  const position = () => p.locator('#play-seek').evaluate((el) => el.valueAsNumber);
+  assert.deepEqual(await size(), [1920, 1080]);
+  assert.equal(await p.locator('#theatre-page .strip button').count(), episode().length);
+  assert.match(await p.textContent('#play-status'), /可直接播放/);
+  await p.click('#play-toggle');
+  await p.waitForFunction(() => document.querySelector('#play-seek').valueAsNumber > 0.1);
+  await p.click('#play-next');
+  assert.equal(await p.getAttribute('#play-toggle', 'aria-label'), '播放');
+  assert.equal(await p.textContent('#play-counter'), '02 / ' + episode().length);
+  const second = await position();
+  await p.click('[data-ratio="square"]');
+  assert.deepEqual(await size(), [1080, 1080]);
+  await p.click('[data-ratio="vertical"]');
+  assert.deepEqual(await size(), [1080, 1920]);
+  assert.equal(await position(), second);
+
+  // Interrupt a full export and make sure a shorter edit can be exported immediately.
+  await p.click('#play-export');
+  await p.click('#play-cancel');
+  await p.locator('#play-export:enabled').waitFor();
+  assert.match(await p.textContent('#play-status'), /已取消/);
+  assert.equal(await position(), second);
+  await p.click('#play-import');
+  await p.fill('#play-dialog textarea', '【夕阳湖畔/散步/全景】无对白：0.5秒\n' + buffet[2]);
+  await p.click('#play-replace');
+  await p.click('#theatre-page .strip button:last-child');
+  assert.equal(await position(), 0.5);
+  await p.uncheck('#play-effects');
+  const [file] = await Promise.all([
+    p.waitForEvent('download', { timeout: 90000 }),
+    p.click('#play-export'),
+  ]);
+  assert.match(file.suggestedFilename(), /1080x1920[.](mp4|webm)$/);
+  const media = await decodeMovie(p, file);
+  assert.deepEqual(media.size, [1080, 1920]);
+  assert.ok(media.picture && media.firstSpeech >= 0.5 && media.firstSpeech < 1);
+  const duration = Number(await p.getAttribute('#play-seek', 'max'));
+  assert.ok(Math.abs(media.duration - duration) < 0.1);
+  assert.ok(Math.abs(media.audioDuration - duration) < 0.1);
+  await p.click('#play-result .dismiss');
+  assert.equal(await position(), 0.5);
+}
+
+async function theatreDraft(p) {
+  const rows = p.locator('#theatre-page .shot');
+  const first = rows.first().locator('textarea');
+  const source = p.locator('#play-dialog textarea');
+  const status = () => p.textContent('#play-status');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.tap('#play-import');
+  await source.fill('一二：早上好！\n小兔：嗨');
+  await p.tap('#play-replace');
+  assert.match(await p.textContent('#play-dialog .error'), /第 2 行/);
+  assert.equal(await rows.count(), episode().length);
+  await source.fill(buffet.slice(0, 2).join('\\\n'));
+  await p.tap('#play-replace');
+  assert.equal(await rows.count(), 2);
+  assert.match(await status(), /可直接播放/);
+
+  // Changing either the speaker or the line must stop playback and invalidate its recording.
+  await p.tap('#play-toggle');
+  await p.locator('#play-toggle[aria-label="暂停"]').waitFor();
+  await rows.first().locator('.speaker select').selectOption('yier');
+  assert.equal(await p.getAttribute('#play-toggle', 'aria-label'), '播放');
+  assert.match(await status(), /1 句待配音/);
+  await p.tap('#play-undo');
+  assert.match(await status(), /可直接播放/);
+  const original = await first.inputValue();
+  await first.fill('一二，我们去散步吧。');
+  assert.match(await status(), /1 句待配音/);
+  await first.fill(original);
+  assert.match(await status(), /可直接播放/);
+
+  await p.tap('#play-silent');
+  const seconds = rows.last().locator('input');
+  await seconds.fill('-3');
+  assert.match(await status(), /第 3 镜.*时长/);
+  assert.ok(await p.isDisabled('#play-toggle'));
+  assert.ok(await p.isDisabled('#play-export'));
+  await seconds.fill('1.75');
+  assert.ok(await p.isEnabled('#play-export'));
+  await rows.last().locator('.earlier').tap();
+  await p.tap('[data-ratio="square"]');
+  await p.reload();
+  await visiblePage(p, 'theatre');
+  assert.equal(await rows.count(), 3);
+  assert.equal(await first.inputValue(), original);
+  assert.equal(await rows.nth(1).locator('input').inputValue(), '1.75');
+  assert.equal(await p.getAttribute('[data-ratio="square"]', 'aria-pressed'), 'true');
+  assert.match(await status(), /可直接播放/);
+  await p.tap('#play-demo');
+  assert.equal(await rows.count(), episode().length);
+  await p.tap('#play-undo');
+  assert.equal(await rows.count(), 3);
 }

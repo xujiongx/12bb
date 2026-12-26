@@ -13,11 +13,11 @@ async function selectFormat({ width, height }, fps) {
   if (globalThis.VideoEncoder && globalThis.AudioEncoder) {
     for (const format of formats) {
       const video = {
-        codec: format.video,
+        codec: format.v === 'avc' && width * height > 1280 * 720 ? 'avc1.420028' : format.video,
         width,
         height,
         framerate: fps,
-        bitrate: 4_000_000,
+        bitrate: width * height > 1280 * 720 ? 8_000_000 : 4_000_000,
         latencyMode: 'quality',
       };
       const audio = { codec: format.audio, sampleRate, numberOfChannels: 1, bitrate: 96_000 };
@@ -28,7 +28,7 @@ async function selectFormat({ width, height }, fps) {
       if (v.supported && a.supported) return { format, video, audio };
     }
   }
-  throw Error('当前浏览器不支持视频编码，请用桌面版 Chrome 或 Edge 打开演播室。');
+  throw Error('当前浏览器不支持视频编码，请用桌面版 Chrome 或 Edge 导出视频。');
 }
 
 function addAudio(muxer, packets, codec, samples) {

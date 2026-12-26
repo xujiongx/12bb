@@ -4,6 +4,7 @@ import demoYier from '../../assets/录音棚示例/yier.wav?inline';
 import demoBubu from '../../assets/录音棚示例/bubu.wav?inline';
 import buffet from '../features/broadcast/buffet.wav?inline';
 import tour from '../features/broadcast/tour.wav?inline';
+import strawberry from '../features/theatre/strawberry.wav?inline';
 import { decodeWav } from './wav.js';
 
 export const transcripts = {
@@ -37,6 +38,7 @@ export const clips = Object.defineProperties(
     bubu: lazyClip(bubu),
     buffet: lazyClip(buffet),
     tour: lazyClip(tour),
+    strawberry: lazyClip(strawberry),
     demo_yier: lazyClip(demoYier),
     demo_bubu: lazyClip(demoBubu),
   },

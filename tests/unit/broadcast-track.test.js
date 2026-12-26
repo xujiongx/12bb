@@ -1,29 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { registerHooks } from 'node:module';
 import test from 'node:test';
 import { decodeWav, rate } from '../../src/audio/wav.js';
 import { captions } from '../../src/features/broadcast/captions.js';
 import { preset } from '../../src/features/studio/presets.js';
 import { parseScript } from '../../src/features/studio/script.js';
 import { buffet } from '../fixtures/buffet.js';
+import { inlineAssets } from '../fixtures/inline-assets.js';
 
-// Load the same inline assets as Vite without starting a web server or a speech model.
-const assets = registerHooks({
-  load(url, context, next) {
-    const file = new URL(url);
-    if (!['?inline', '?raw'].includes(file.search)) return next(url, context);
-    const content =
-      file.search === '?inline'
-        ? 'data:audio/wav;base64,' + readFileSync(file, 'base64')
-        : readFileSync(file, 'utf8');
-    return {
-      format: 'module',
-      source: 'export default ' + JSON.stringify(content),
-      shortCircuit: true,
-    };
-  },
-});
+const assets = inlineAssets();
 const { createTracks, demoText, tourText } = await import('../../src/features/broadcast/track.js');
 const { matchDemo } = await import('../../src/features/studio/demos.js');
 const { planScenes, readScene, selectScene } = await import(

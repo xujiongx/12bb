@@ -27,9 +27,9 @@ const tour = recorded(
 export const tourText = formatScript(tour.lines);
 const settings = { speed: '1', gap: '0.3' };
 
-export function createTracks() {
+export function createTracks(extraDemos = []) {
   let active, idleTimer;
-  const synthesis = createSynthesis([...demos, tour]);
+  const synthesis = createSynthesis([...demos, tour, ...extraDemos]);
   function cancel() {
     active?.abort();
     if (active || idleTimer) dispose();
