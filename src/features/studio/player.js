@@ -3,7 +3,7 @@ import { createPlayback } from '../../audio/playback.js';
 import { voiceNames } from '../../audio/registry.js';
 import { studioBundle } from './bundle.js';
 import { compose, matchDemo } from './demos.js';
-import { names as boothActors } from './presets.js';
+import { createBooth } from './booth.js';
 import { $, all, icon, time, notify, voiceHue, download } from './ui.js';
 
 function waveColor(who) {
@@ -93,8 +93,7 @@ export function createPlayer() {
     const speaker = $('#studio-speaking');
     const label = active ? voiceNames[active.who] : '';
     if (speaker.textContent !== label) speaker.textContent = label;
-    for (const who of Object.keys(boothActors))
-      $('#bear-' + who).classList.toggle('speaking', active?.who === who);
+    booth.highlight(active?.who);
     const line = rows.children[active?.row];
     if (line === reading) return;
     reading?.classList.remove('reading');
@@ -131,6 +130,7 @@ export function createPlayer() {
     stop();
     preview = null;
     lines = draft.lines;
+    booth.cast(lines);
     demo = matchDemo(draft);
     track = generated?.key === key ? generated : demo;
     display();
@@ -202,15 +202,13 @@ export function createPlayer() {
     if (!dragging) finishSeek();
   };
   new ResizeObserver(measure).observe(canvas);
-  for (const ref of all('.ref'))
-    ref.onclick = () => {
-      const who = ref.dataset.speaker;
-      if (preview?.ref === who) return restoreTrack();
-      stop();
-      preview = { ...compose([{ who, audio: clips[who] }], 0), ref: who, label: voiceNames[who] };
-      display();
-      start();
-    };
+  const booth = createBooth($('#room'), (who) => {
+    if (preview?.ref === who) return restoreTrack();
+    stop();
+    preview = { ...compose([{ who, audio: clips[who] }], 0), ref: who, label: voiceNames[who] };
+    display();
+    start();
+  });
   const filename = () => demo ? '一二布布-' + demo.title : '录音棚-口播-' + Date.now();
   $('#studio-save').onclick = () => {
     if (preview) return restoreTrack();

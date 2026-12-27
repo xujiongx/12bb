@@ -1,11 +1,15 @@
 import yier from '../../assets/一二布布声音/yier_self_introduction.wav?inline';
 import bubu from '../../assets/一二布布声音/bubu_self_introduction.wav?inline';
+import fm from '../../assets/伙伴配音/fm.wav?inline';
+import bolt from '../../assets/伙伴配音/bolt.wav?inline';
+import moss from '../../assets/伙伴配音/moss.wav?inline';
+import nova from '../../assets/伙伴配音/nova.wav?inline';
+import yoyo from '../../assets/伙伴配音/yoyo.wav?inline';
+import bobo from '../../assets/伙伴配音/bobo.wav?inline';
+import sprout from '../../assets/伙伴配音/sprout.wav?inline';
 import { decodeWav } from './wav.js';
 
-export const transcripts = {
-  yier: '大家好，我叫一二。听说大家都在问我为什么叫一二，下面我来介绍一下我的来历吧。',
-  bubu: '大家好，我叫布布。上个视频，一二宝做了自我介绍，我也给大家做个自我介绍吧。',
-};
+export { transcripts } from './transcripts.js';
 
 // Vite embeds data URLs so the offline build can open via file://. Keep them encoded
 // until the studio actually requests the individual demo or reference recording.
@@ -29,4 +33,11 @@ export function lazyClip(url) {
 export const referenceClips = Object.defineProperties({}, {
   yier: lazyClip(yier),
   bubu: lazyClip(bubu),
+  fm: lazyClip(fm),
+  bolt: lazyClip(bolt),
+  moss: lazyClip(moss),
+  nova: lazyClip(nova),
+  yoyo: lazyClip(yoyo),
+  bobo: lazyClip(bobo),
+  sprout: lazyClip(sprout),
 });

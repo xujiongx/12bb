@@ -597,6 +597,11 @@ export function pose(b, id, time, phase, delta, yaw, paused, force = false) {
   b.bounce.scale.y = target.stretch;
   // Compress the torso around its base without distorting the face or headwear.
   const seat = target.seated;
+  if (!b.bear && b.tail.isGroup) {
+    const wag = sin(time * 3.07 + s) * (sleepy ? 0.025 : 0.108 + target.stride * 0.095);
+    b.tail.rotation.y = wag;
+    b.tail.rotation.x = 0.044 * breath - 0.162 * target.hop + 0.148 * seat;
+  }
   b.body.scale.set(1 + 0.104 * seat, 1 - 0.184 * seat, 1 + 0.17 * seat);
   b.body.position.y = -0.49 - mix(0.038, 0.15, seat);
   // Nest the cheeks over the shoulders. In a seated pose the shorter torso

@@ -1,9 +1,13 @@
 import { ball, contour, felt, group, loft, tube } from './geometry.js';
+import { companionEar, companionFace, companionTail } from './companions.js';
+
+const companions = new Set(['fox', 'otter', 'dragon']);
 
 // The moving ear joint is shared with the original rig. Separate child transforms
 // retain the species-specific tilt when the motion controller flicks the ears.
 export function animalEar(b, side, joint) {
   const { template, fur } = b;
+  if (companions.has(template)) return companionEar(b, side, joint);
   const pink = felt('#ffa69f');
   if (template === 'rabbit') {
     joint.position.set(0.636 * side, 1.476, -0.13);
@@ -51,7 +55,9 @@ export function animalEar(b, side, joint) {
 
 // Patches are sampled on the head loft, keeping their depth behind the eyes
 // and expression meshes. No billboarding when the user rotates a costume.
-export function animalMarkings({ head, template }, patch, stroke) {
+export function animalMarkings(b, patch, stroke) {
+  const { head, template } = b;
+  if (companions.has(template)) return companionFace(b, patch, stroke);
   const milk = felt('#fff4d7');
   if (template === 'puppy') patch(head, felt('#ce8460'), -0.387, 0.701, 0.291, 0.325, 0.003, 0.002);
   if (template === 'rabbit' || template === 'puppy' || template === 'fawn') {
@@ -104,6 +110,7 @@ export function animalMarkings({ head, template }, patch, stroke) {
 }
 
 export function animalTail(b) {
+  if (companions.has(b.template)) return companionTail(b);
   if (b.template === 'cat' || b.template === 'puppy') {
     const tail = group(b.body, 0, 0.464, -0.588);
     const path = [

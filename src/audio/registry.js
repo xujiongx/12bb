@@ -1,16 +1,24 @@
 // No DOM or recording imports here. Script editors only need this small catalogue.
 export const effects = { dry: '自然', radio: '复古电台', robot: '机器人', echo: '山谷回声', fairy: '星光和声' };
-export const avatars = ['bear', 'brown', 'radio', 'robot', 'leaf', 'star'];
+export const avatarLabels = {
+  star: '星星', leaf: '嫩芽', radio: '电台', robot: '机器人', bear: '黑耳熊', brown: '棕熊',
+  rabbit: '长耳兔', cat: '虎斑猫', puppy: '垂耳犬', fawn: '梅花鹿',
+  fox: '赤狐', otter: '海獭', dragon: '云朵小龙',
+};
+export const avatars = Object.keys(avatarLabels);
 export const builtins = [
-  ['yier', '一二', 'yier', ['甜美', '轻快'], 'bear', 1, 0, 'dry'],
-  ['bubu', '布布', 'bubu', ['温暖', '憨厚'], 'brown', 1, 0, 'dry'],
-  ['fm', '晚安电台', 'bubu', ['旁白', '复古'], 'radio', 0.9, -4, 'radio'],
-  ['bolt', '小电波', 'bubu', ['机械', '科幻'], 'robot', 1, -2, 'robot'],
-  ['moss', '林间向导', 'bubu', ['低沉', '回声'], 'leaf', 0.95, -6, 'echo'],
-  ['nova', '星铃', 'yier', ['精灵', '轻快'], 'star', 1.1, 3, 'fairy'],
-].map(([id, name, source, tags, avatar, speed, pitch, effect]) => Object.freeze({
-  id, name, source, tags: Object.freeze(tags), avatar, speed, pitch, effect, version: 1,
-  duration: source === 'yier' ? 7.3 : 7, builtin: true, revision: 0,
+  ['yier', '一二', ['甜美', '轻快'], 'bear', 7.3],
+  ['bubu', '布布', ['温暖', '憨厚'], 'brown', 7],
+  ['fm', '晚安电台', ['吐司', '温柔'], 'puppy', 6.085],
+  ['bolt', '小电波', ['芒果', '机灵'], 'cat', 2.985],
+  ['moss', '林间向导', ['枫枫', '沉静'], 'fawn', 3.025],
+  ['nova', '星铃', ['棉糖', '甜软'], 'rabbit', 2.64],
+  ['yoyo', '柚柚', ['赤狐信使', '爽朗'], 'fox', 4.385],
+  ['bobo', '泊泊', ['海獭船长', '沉稳'], 'otter', 6.98],
+  ['sprout', '青芽', ['云朵小龙', '俏皮'], 'dragon', 4.145],
+].map(([id, name, tags, avatar, duration]) => Object.freeze({
+  id, name, source: id, tags: Object.freeze(tags), avatar, duration,
+  speed: 1, pitch: 0, effect: 'dry', version: 1, builtin: true, revision: 0,
 }));
 
 export const voiceNames = Object.create(null);

@@ -48,7 +48,18 @@ async function checkDemo(browser, outDir, withAssets) {
       .evaluateAll((nodes) => Object.fromEntries(nodes.map((node) => [node.value, node.textContent])));
     assert.equal((await options('#actor'))[actor.id], withAssets ? actor.name : undefined);
     assert.equal((await options('#voice'))[voice.id], withAssets ? voice.name : undefined);
+    await page.selectOption('#actor', 'sprout');
+    assert.equal(await page.inputValue('#voice'), 'sprout');
+    await page.locator('#audition').evaluate((button) => {
+      button.click();
+      button.click();
+    });
+    assert.equal(await page.getAttribute('#audition', 'aria-pressed'), 'false');
+    await page.click('#audition');
+    await page.waitForSelector('#audition[aria-pressed="true"]');
+    assert.match(await page.textContent('#message'), /云/);
     await page.selectOption('#actor', 'yier');
+    assert.equal(await page.getAttribute('#audition', 'aria-pressed'), 'false');
     assert.equal(await page.inputValue('#voice'), 'yier');
     assert.equal(await page.locator('#move option').count(), actionNames.length);
     assert.ok(await page.isHidden('#partner-row'));

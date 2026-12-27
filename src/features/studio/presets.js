@@ -1,3 +1,5 @@
+import { transcripts } from '../../audio/transcripts.js';
+
 export const names = { yier: '一二', bubu: '布布' };
 export const examples = [
   [
@@ -18,9 +20,15 @@ export const examples = [
   ],
   [
     '星光森林 · 三人对话',
-    ['moss', '穿过这片树林，就能看见星星落下的地方。'],
-    ['bolt', '收到信号啦，前方有个发光的小东西！'],
-    ['nova', '是我呀，我给你们留了一盏灯。'],
+    ['moss', transcripts.moss],
+    ['bolt', transcripts.bolt],
+    ['nova', transcripts.nova],
+  ],
+  [
+    '云朵来信 · 三人对话',
+    ['yoyo', transcripts.yoyo],
+    ['bobo', transcripts.bobo],
+    ['sprout', transcripts.sprout],
   ],
   ['早安电台', ['yier', '早上好呀！今天是晴天，记得把好心情也一起带出门哦。']],
   ['布布的晚安', ['bubu', '忙了一天，辛苦啦。把今天的烦恼交给我，祝你做个甜甜的梦。']],

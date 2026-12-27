@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { decodeWav, rate } from '../../src/audio/wav.js';
+import { getVoice } from '../../src/audio/registry.js';
+import { checkVoice } from '../../scripts/check-voices.js';
 import { captions } from '../../src/features/broadcast/captions.js';
 import { preset } from '../../src/features/studio/presets.js';
 import { parseScript } from '../../src/features/studio/script.js';
@@ -14,16 +16,18 @@ const { matchDemo } = await import('../../src/features/studio/demos.js');
 const { planScenes, readScene, selectScene } = await import(
   '../../src/features/broadcast/scenes.js'
 );
+const { referenceClips, transcripts } = await import('../../src/audio/references.js');
+const { mouthOpenness } = await import('../../src/audio/audition.js');
 assets.deregister();
 const lines = parseScript(demoText);
 const clip = ({ samples, regions }, row) => samples.subarray(regions[row].start, regions[row].end);
 
-test('录音棚按角色、语速和台词顺序恢复三套示例，停顿只改变静音', () => {
-  for (const [i, id] of ['picnic', 'buffet', 'forest'].entries()) {
+test('录音棚按角色、语速和台词顺序恢复四套示例，停顿只改变静音', () => {
+  for (const [i, id] of ['picnic', 'buffet', 'forest', 'cloud'].entries()) {
     const draft = { lines: preset(i), speed: '1', gap: '0.3' };
     const expected = matchDemo(draft);
     assert.equal(expected.demo, id);
-    assert.equal(expected.regions.length, [2, 8, 3][i]);
+    assert.equal(expected.regions.length, [2, 8, 3, 3][i]);
     assert.equal(expected.regions.at(-1).end, expected.samples.length);
     const changed = matchDemo({ ...draft, gap: '0.4' });
     for (const { row, who } of changed.regions) {
@@ -35,6 +39,47 @@ test('录音棚按角色、语速和台词顺序恢复三套示例，停顿只�
     assert.equal(matchDemo({ ...draft, lines: [...draft.lines].reverse() }), undefined);
     draft.lines[0].who = draft.lines[1].who;
     assert.equal(matchDemo(draft), undefined);
+  }
+});
+
+test('口型随当前播放时间改变，静音、回放、强音和结束时使用同一尺度', () => {
+  const samples = new Float32Array(rate);
+  samples.fill(-0.125, rate / 4, rate / 2);
+  samples.fill(0.8, rate / 2);
+  assert.equal(mouthOpenness(samples, 0), 0);
+  assert.equal(mouthOpenness(samples, 0.8), 1);
+  assert.equal(mouthOpenness(samples, 0.35), 0.5);
+  assert.equal(mouthOpenness(samples, 1), 0);
+});
+
+test('七份独立设计录音与两组对白逐句吻合，正常和零停顿连播无爆点或重复块', () => {
+  const voices = ['yoyo', 'bobo', 'sprout', 'fm', 'moss', 'bolt', 'nova'];
+  const references = [];
+  for (const id of voices) {
+    const voice = getVoice(id);
+    assert.equal(voice.source, id);
+    assert.equal(voice.pitch, 0);
+    assert.equal(voice.effect, 'dry');
+    const samples = referenceClips[id];
+    assert.equal(samples.length / rate, voice.duration);
+    assert.ok(voice.duration >= 2 && voice.duration <= 15);
+    assert.ok(transcripts[id].length >= 10);
+    for (const previous of references) assert.notDeepEqual(previous, samples);
+    references.push(samples);
+    const report = checkVoice(samples);
+    assert.equal(report.status, 'pass', id + JSON.stringify(report));
+    assert.ok(report.peakDb <= -0.95 && report.rmsDb > -24);
+  }
+  for (const index of [2, 3]) {
+    const lines = preset(index);
+    const standard = matchDemo({ lines, speed: 1, gap: 0.3 });
+    assert.equal(checkVoice(standard.samples).status, 'pass');
+    const track = matchDemo({ lines, speed: 1, gap: 0 });
+    for (const [row, { who, text }] of lines.entries()) {
+      assert.equal(text, transcripts[who]);
+      assert.deepEqual(clip(track, row), referenceClips[who]);
+    }
+    assert.equal(checkVoice(track.samples).status, 'pass');
   }
 });
 

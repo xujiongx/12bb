@@ -161,6 +161,7 @@ export function roomArtwork(preview = false) {
     '<g stroke="' + ink + '" stroke-width="5">',
     bear(false),
     bear(true),
+    '<g id="guest-stage"></g>',
     '<g transform="translate(72 365) rotate(8)"><ellipse cy="19" rx="43" ry="8" stroke="none" fill="#c07b4d" opacity=".25"/>',
     '<path d="M-32-26c-34-10-24 42 3 27l-2-10c-13 5-14-12 0-7Z" fill="#ffefc9" stroke-width="4"/><path d="M-35-27l5 37q3 15 48 8 8-2 9-13l4-36" fill="#fff5de" stroke-width="4"/>',
     '<ellipse cx="-2" cy="-30" rx="33" ry="9" fill="#b9754e" stroke-width="4"/><path d="M-3 7c-27-19-5-25 0-13C4-19 21-9-3 7Z" stroke="none" fill="#ff8c79"/></g>',
@@ -171,6 +172,7 @@ export function roomArtwork(preview = false) {
     '<rect x="-33" y="-66" width="66" height="103" rx="32" fill="url(#steel)"/>',
     '<path d="M-11-50h22M-21-37h42M-21-24h42M-21-11h42M-30 2h60" fill="none" stroke-width="5.4"/>',
     '<path d="M0 25C-22 13-5 4 0 14 5 3 22 13 0 25Z" fill="#ff836c" stroke="none"/></g></g>',
+    '<g class="room-notes">',
     note(75, 94, -14, 1.1),
     note(660, 145, 14, 0.8),
     spark(55, 147, 0.78),
@@ -178,6 +180,6 @@ export function roomArtwork(preview = false) {
     spark(339, 119, 0.7),
     spark(371, 181, 0.54),
     '<path d="M375 142c-49-27-13-49-2-29 9-26 47-9 2 29Z" fill="#ff9987" stroke="#a35845" stroke-width="3.6" transform="rotate(9 375 130)"/>',
-    '<path d="m334 204 9 11m-2-29 10 17m23 1 8-13m-4 24 10-10" fill="none" stroke="#ad684b" stroke-width="4"/></g></svg>',
+    '<path d="m334 204 9 11m-2-29 10 17m23 1 8-13m-4 24 10-10" fill="none" stroke="#ad684b" stroke-width="4"/></g></g></svg>',
   ].join('');
 }

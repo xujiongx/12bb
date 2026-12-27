@@ -38,6 +38,32 @@ test('离线角色库可换人、编辑、保存、迁移、删除并在独立�
     page.evaluate(() => window.workspace.stage.bears.map((b) => b.root.name));
   const name = '松果兔';
   await p.click('#open-characters');
+  const states = await p.evaluate(async () => {
+    const dialog = document.querySelector('#characters');
+    const listen = document.querySelector('#character-listen');
+    const playing = () => listen.getAttribute('aria-pressed');
+    listen.click();
+    listen.click(); // Cancel the first request while resolveVoice is pending.
+    await Promise.resolve();
+    const cancelled = playing();
+    listen.click();
+    await Promise.resolve();
+    const closed = new Promise((resolve) => dialog.addEventListener('close', resolve, { once: true }));
+    document.querySelector('#character-close').click();
+    const stopped = playing();
+    document.querySelector('#open-characters').click();
+    listen.click();
+    await closed;
+    return [cancelled, stopped, playing()];
+  });
+  assert.deepEqual(states, ['false', 'false', 'true']);
+  for (const id of ['yoyo', 'bobo', 'sprout']) {
+    await p.click('[data-character="' + id + '"]');
+    assert.equal(await p.inputValue('#character-voice'), id);
+    assert.equal(await p.getAttribute('#character-listen', 'aria-pressed'), 'false');
+    await p.click('#character-listen');
+    await p.waitForSelector('#character-listen[aria-pressed="true"]');
+  }
   await p.fill('#character-search', '长耳兔');
   await p.click('[data-character="cotton"]');
   assert.ok(await p.isDisabled('#character-template'));
@@ -47,7 +73,10 @@ test('离线角色库可换人、编辑、保存、迁移、删除并在独立�
   assert.match(await p.textContent('#character-hint'), /已有这个名字/);
   await p.fill('#character-name', name);
   await p.fill('#character-color', '#f8d09a');
+  await p.selectOption('#character-voice', '');
+  assert.ok(await p.isDisabled('#character-listen'));
   await p.selectOption('#character-voice', 'fm');
+  assert.ok(await p.isEnabled('#character-listen'));
   await p.selectOption('#character-action', '1');
   await p.click('#character-apply');
   assert.deepEqual(await actors(p), [name, '布布']);
@@ -105,5 +134,10 @@ test('离线角色库可换人、编辑、保存、迁移、删除并在独立�
   await phone.getByText('已删除本机角色。').waitFor();
   assert.deepEqual(await actors(phone), ['一二', '布布']);
   assert.equal(await phone.locator('[data-character="' + pack.id + '"]').count(), 1);
+  await phone.click('#character-listen');
+  await phone.waitForSelector('#character-listen[aria-pressed="true"]');
+  await phone.evaluate(() => { location.hash = '#home'; });
+  await phone.waitForSelector('#home-page');
+  assert.equal(await phone.getAttribute('#character-listen', 'aria-pressed'), 'false');
   assert.deepEqual(errors, []);
 });

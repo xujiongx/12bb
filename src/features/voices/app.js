@@ -3,7 +3,7 @@ import './voices.css';
 import { icon } from '../../ui/icons.js';
 import { voicePortrait } from '../../ui/voice-avatars.js';
 import { canSave, saveVoice, removeVoice, libraryWarnings } from '../../audio/library.js';
-import { listVoices, getVoice, newVoiceId, effects } from '../../audio/registry.js';
+import { listVoices, getVoice, newVoiceId, effects, avatarLabels } from '../../audio/registry.js';
 import { decodeVoicePack, encodeVoicePack, validateVoice, convertRecording, maxPackBytes } from '../../audio/voice-pack.js';
 import { dispose, resolveVoice } from '../../audio/synthesizer.js';
 import { renderLine } from '../../audio/generate.js';
@@ -11,7 +11,6 @@ import { rate, wav } from '../../audio/wav.js';
 import { createPlayback } from '../../audio/playback.js';
 import { stylize } from '../../audio/effects.js';
 
-const avatarLabels = { star: '星星', leaf: '嫩芽', radio: '电台', robot: '机器人', bear: '黑耳熊', brown: '棕熊' };
 const signed = (n) => (n > 0 ? '+' : '') + n;
 const speedLabel = (n) => Number(n).toFixed(2) + '×';
 
@@ -84,7 +83,8 @@ export function mount(root) {
     const find = (sel) => item.querySelector(sel);
     find('h3').textContent = name;
     find('p').textContent = tags.join(' · ') || effects[effect];
-    find('small').textContent = source ? (id === source ? '原声' : '效果') : builtin ? '仓库' : '我的';
+    const label = id === 'yier' || id === 'bubu' ? '原声' : '设计';
+    find('small').textContent = source ? (id === source ? label : '效果') : builtin ? '仓库' : '我的';
     const origin = source && id !== source ? '取自' + getVoice(source).name : duration.toFixed(1) + ' 秒';
     find('.v-details').textContent = [origin, effects[effect], speedLabel(speed), signed(pitch) + ' 半音'].join('  ·  ');
     const actions = find('.v-actions');

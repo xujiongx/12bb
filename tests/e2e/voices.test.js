@@ -69,16 +69,37 @@ test('断网导入录音、保存、编辑、跨浏览器复制和恢复三人�
   await other.click('#voice-save');
   await other.waitForSelector('article[data-voice="' + id + '"]');
   await p.click('#voices-page [href="#studio"]');
+  await p.click('[data-studio-demo="cloud"]');
+  assert.deepEqual(await p.locator('#rows select').evaluateAll((nodes) => nodes.map((s) => s.value)),
+    ['yoyo', 'bobo', 'sprout']);
+  assert.deepEqual(await p.locator('#guest-stage [data-guest]').evaluateAll((els) => els.map((el) => el.dataset.guest)),
+    ['yoyo', 'bobo', 'sprout']);
+  const captain = p.locator('.ref[data-speaker="bobo"]');
+  await captain.click();
+  await p.waitForSelector('[data-guest="bobo"].speaking');
+  assert.equal(await captain.getAttribute('aria-pressed'), 'true');
+  await captain.click();
+  assert.equal(await p.locator('#room .speaking').count(), 0);
+  assert.ok(await p.isEnabled('#studio-bundle'));
+  assert.ok(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+  const mix = p.waitForEvent('download');
+  await p.click('#studio-save');
+  const exported = await mix;
+  assert.match(exported.suggestedFilename(), /云朵来信/);
+  assert.ok((await readFile(await exported.path())).length > 24000 * 12);
   await p.click('[data-studio-demo="forest"]');
   assert.deepEqual(await p.locator('#rows select').evaluateAll((nodes) => nodes.map((s) => s.value)),
     ['moss', 'bolt', 'nova']);
   assert.ok(await p.isEnabled('#studio-bundle'));
   await p.click('#studio-play');
   await p.getByText('林间向导', { exact: true }).and(p.locator('#studio-speaking')).waitFor();
+  assert.ok(await p.isVisible('[data-guest="moss"].speaking'));
   await p.click('#studio-play');
   await p.click('#import-script');
   await p.fill('#script-text', '一二：走吧。\n旅行向导：往前走。\n布布：跟上啦。');
   await p.click('#replace-script');
+  assert.equal(await p.locator('[data-guest]').count(), 0);
+  assert.ok(await p.isVisible('#bear-yier'));
   const rows = p.locator('#rows select');
   assert.equal(await rows.nth(1).inputValue(), id);
   await p.click('#studio-page [href="#voices"]');

@@ -3,6 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { chromium } from 'playwright-core';
 import { decodeWav, rate } from '../../src/audio/wav.js';
+import { checkVoice } from '../../scripts/check-voices.js';
 
 // Explicit opt-in: this test requires the real local model and can take several minutes.
 test('断网合成双人台词，切页取消后重试，重排停顿及重配快速短句后导出', async (t) => {
@@ -82,5 +83,20 @@ test('断网合成双人台词，切页取消后重试，重排停顿及重配�
   assert.ok(replacement.some((x) => Math.abs(x) > 0.01));
   assert.notDeepEqual(replacement, original);
   assert.deepEqual(mixed.slice(-length), original);
+
+  // A new line must go through the model using the selected guest, even
+  // after the earlier bear prompts and the faster setting were cached.
+  await page.click('#import-script');
+  await page.fill('#script-text', '泊泊：扶稳了，咱们出发吧！');
+  await page.click('#replace-script');
+  await page.locator('#speed').evaluate((el) => {
+    el.value = '1';
+    el.dispatchEvent(new Event('input'));
+  });
+  assert.ok(await page.isVisible('[data-guest="bobo"]'));
+  const guest = checkVoice(await render());
+  t.diagnostic(JSON.stringify(guest));
+  assert.equal(guest.status, 'pass');
+  assert.ok(guest.durationMs > 1000 && guest.peakDb <= -0.95);
   assert.deepEqual(errors, []);
 });

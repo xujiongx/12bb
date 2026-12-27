@@ -81,11 +81,23 @@
     --outline: #a2d6c7;
     --dark: #357f71;
   }
-  .ref[data-speaker='yier'] {
-    left: 28%;
+  .has-guests :is(#bear-yier, #bear-bubu, .room-notes),
+  .guest-mouth {
+    display: none;
   }
-  .ref[data-speaker='bubu'] {
-    left: 72%;
+  .has-guests .ref {
+    --base: #e6f6ef;
+    --dark: #357f71;
+    padding-inline: clamp(8px, 2vw, 18px);
+  }
+  .speaking .guest-mouth {
+    display: block;
+    animation: talk 0.18s infinite alternate ease-in-out;
+    transform-origin: 0 0;
+  }
+  .speaking .guest-head {
+    transform-origin: 36px 55px;
+    animation: bob 0.68s infinite alternate ease-in-out;
   }
   .ref i {
     color: var(--dark);
@@ -101,7 +113,7 @@
     gap: 12px;
     justify-content: space-evenly;
     flex: 1;
-    max-height: 260px;
+    max-height: 306px;
   }
   #player .heading {
     gap: 8px;
@@ -128,7 +140,7 @@
   }
   #studio-demos {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     padding: 4px;
     background: #f8efe4;
@@ -166,7 +178,7 @@
   #studio-empty:not([hidden]) ~ * {
     display: none;
   }
-  @media (max-width: 500px), (min-width: 941px) and (max-width: 1050px) {
+  @media (max-width: 400px), (min-width: 941px) and (max-width: 980px) {
     #studio-demos span {
       display: none;
     }

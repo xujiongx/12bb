@@ -70,13 +70,18 @@ export const buffet = recorded('buffet', preset(1), [
   [616023, 694490],
   [701780, 798315],
 ]);
-// Sample boundaries from the studio timeline. These takes already include their effects.
-const forest = recorded('forest', preset(2), [
-  [0, 98289],
-  [105489, 189134],
-  [196334, 253193],
-]);
-export const demos = [picnic, buffet, forest];
+// Each designed reference is a complete, mastered line. Reuse it verbatim
+// for the dialogue, keeping sample boundaries tied to the actual recording.
+function dialogue(id, index) {
+  const lines = preset(index);
+  return {
+    id, lines,
+    track(gap = 0.3) {
+      return compose(lines.map(({ who }, row) => ({ who, row, audio: clips[who] })), +gap);
+    },
+  };
+}
+export const demos = [picnic, buffet, dialogue('forest', 2), dialogue('cloud', 3)];
 
 export function matchDemo({ lines, speed, gap }) {
   if (+speed !== 1) return;

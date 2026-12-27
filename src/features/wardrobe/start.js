@@ -173,7 +173,7 @@ export function mount(root) {
     apply(i);
     revealSelection($('#moves'));
   }
-  createCharacterLibrary({ controls, state, replace });
+  const closeLibrary = createCharacterLibrary({ controls, state, replace });
   all('#categories button').forEach((b, k) => {
     const count = tabs[k].length - (k === setTab ? 0 : 1);
     const badge = document.createElement('span');
@@ -387,7 +387,7 @@ export function mount(root) {
     view.pause();
     camera.suspend();
     if (modal.open) modal.close();
-    if (library.open) library.close();
+    if (library.open) closeLibrary();
     controls.clearNotice();
   }
   function resume() {

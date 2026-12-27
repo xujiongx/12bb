@@ -21,7 +21,7 @@
 ```
 
 - `id` 是 1 至 64 位的小写字母、数字或连字符，首位为字母。
-- `template` 可取 `panda`、`bear`、`rabbit`、`cat`、`puppy`、`fawn`。毛色为六位十六进制 RGB，保留开头的井号。
+- `template` 可取 `panda`、`bear`、`rabbit`、`cat`、`puppy`、`fawn`、`fox`、`otter`、`dragon`。毛色为六位十六进制 RGB，保留开头的井号。
 - `choices` 中三对整数依次表示服装、头饰、配件。每对依次为单品编号与配色编号。单品编号 0 表示还原，配色仍需有效。动作与单品的编号以工具包中的 `catalog.json` 为准，数组序号从 0 开始。
 - `voiceId` 记录音色 ID，无关联时设为 `null`。角色包不含录音。自定义音色请从声音库另行导出到邻近的 `voices` 目录，核对授权后再分发。
 

@@ -2,7 +2,9 @@ import { Scene, HemisphereLight, DirectionalLight, WebGLRenderer, PerspectiveCam
 import {
   builtInCharacters, createCharacter, validateCharacter, sets, wearSet, actionNames, pairMoves, headroom,
 } from '../../src/characters/runtime.js';
-import { builtInVoices, generateVoice, decodeVoicePack, disposeVoice } from '../../src/audio/runtime.js';
+import {
+  builtInVoices, createAudition, generateVoice, decodeVoicePack, disposeVoice, decodeWav, mouthOpenness,
+} from '../../src/audio/runtime.js';
 
 const $ = (sel) => document.querySelector(sel);
 const canvas = $('canvas');
@@ -19,7 +21,7 @@ sun.position.set(2, 5, 4);
 scene.add(sun);
 const camera = new PerspectiveCamera(33, 1, 0.1, 50);
 const message = (s) => $('#message').textContent = s;
-let actor, partner, profile, start;
+let actor, partner, profile, start, generated;
 function frameScene() {
   const { clientWidth: w, clientHeight: h } = canvas;
   if (!w || !h) return;
@@ -47,8 +49,27 @@ actionNames.forEach((name, id) => $('#move').add(new Option(name, id)));
 $('#look').add(new Option('角色原搭配', ''));
 sets.forEach((s, i) => $('#look').add(new Option(s.name, i)));
 
-function clearClip() {
+const listen = $('#audition');
+const audition = createAudition((playing, transcript) => {
+  const wasPlaying = listen.getAttribute('aria-pressed') === 'true';
+  listen.textContent = playing ? '停止试听' : '听声音';
+  listen.setAttribute('aria-pressed', String(playing));
+  if (playing) message(transcript);
+  else if (wasPlaying) message('试听已结束。');
+}, (error) => message(error.message));
+listen.onclick = () => {
+  if (audition.active) return audition.stop();
+  const voice = voices.get($('#voice').value);
+  if (!voice) return message('请选择音色。');
   audio.pause();
+  audition.play(voice);
+};
+audio.onplay = () => { if (!audio.paused) audition.stop(); };
+window.addEventListener('pagehide', audition.stop);
+function clearClip() {
+  audition.stop();
+  audio.pause();
+  generated = null;
   if (audio.src) URL.revokeObjectURL(audio.src);
   audio.removeAttribute('src');
   $('#download').removeAttribute('href');
@@ -89,13 +110,16 @@ $('#move').onchange = () => {
 };
 $('#look').onchange = changeLook;
 $('#voice').onchange = $('#words').oninput = clearClip;
-$('#actor').value = 'cotton';
-$('#partner').value = 'mango';
+$('#actor').value = 'yoyo';
+$('#partner').value = 'bobo';
 switchActor();
 renderer.setAnimationLoop(() => {
   const seconds = (performance.now() - start) / 1000;
   const action = +$('#move').value;
-  actor.pose(seconds, action);
+  const mouth = generated && !audio.paused && !audio.ended && !audio.seeking
+    ? mouthOpenness(generated, audio.currentTime)
+    : audition.openness();
+  actor.pose(seconds, action, 0, mouth);
   partner?.pose(seconds, action);
   renderer.render(scene, camera);
 });
@@ -129,7 +153,7 @@ for (const kind of ['actor', 'voice']) {
   };
 }
 function lock(busy) {
-  for (const control of document.querySelectorAll('#actor,#voice,#load-actor,#load-voice,#words,#say')) {
+  for (const control of document.querySelectorAll('#actor,#voice,#load-actor,#load-voice,#words,#say,#audition')) {
     control.disabled = busy;
   }
 }
@@ -142,6 +166,7 @@ $('#say').onclick = async () => {
     const blob = await generateVoice({ voice, text: $('#words').value, onProgress: ({ fraction }) => {
       message(fraction < 1 ? '正在加载模型 ' + Math.round(fraction * 100) + '%' : '正在合成…');
     } });
+    generated = decodeWav(await blob.arrayBuffer());
     audio.src = URL.createObjectURL(blob);
     $('#download').href = audio.src;
     $('#download').download = profile.name + '-' + $('#voice').selectedOptions[0].textContent + '.wav';
@@ -151,4 +176,4 @@ $('#say').onclick = async () => {
   } catch (error) { message(error.name === 'AbortError' ? '已停止。' : error.message); }
   finally { lock(false); }
 };
-$('#stop').onclick = () => { disposeVoice(); audio.pause(); message('已停止播放，模型已释放。'); };
+$('#stop').onclick = () => { disposeVoice(); audition.stop(); audio.pause(); message('已停止播放，模型已释放。'); };

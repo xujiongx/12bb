@@ -1,5 +1,7 @@
 import '../../styles/wardrobe/characters.css';
-import { listVoices } from '../../audio/registry.js';
+import { getVoice, listVoices } from '../../audio/registry.js';
+import { createAudition } from '../../audio/audition.js';
+import { icon } from '../../ui/icons.js';
 import {
   builtInCharacters,
   characterTemplates,
@@ -84,6 +86,26 @@ export function createCharacterLibrary({ controls, state, replace }) {
     hint.textContent = text;
     hint.classList.toggle('warning', problem);
   }
+  const listen = $('#character-listen');
+  const audition = createAudition((playing) => {
+    mark(listen, playing);
+    listen.innerHTML = playing ? icon('pause', 12) + '停止' : icon('play', 12) + '试听';
+    listen.disabled = !getVoice(voice.value);
+  }, (error) => message(error.message, true));
+  voice.onchange = audition.stop;
+  function closeLibrary() {
+    audition.stop();
+    dialog.close();
+  }
+  dialog.oncancel = audition.stop;
+  dialog.onclose = () => {
+    // A queued close from an earlier visit must not stop a new audition.
+    if (!dialog.open && audition.active) audition.stop();
+  };
+  listen.onclick = () => {
+    if (audition.active) audition.stop();
+    else audition.play(voice.value);
+  };
   function drawList() {
     const list = $('#character-list');
     list.replaceChildren();
@@ -132,6 +154,7 @@ export function createCharacterLibrary({ controls, state, replace }) {
       voice.add(new Option('未安装的音色', draft.voiceId));
     }
     voice.value = draft.voiceId ?? '';
+    audition.stop();
     action.value = draft.action;
     name.readOnly = locked;
     template.disabled = color.disabled = voice.disabled = locked;
@@ -211,7 +234,7 @@ export function createCharacterLibrary({ controls, state, replace }) {
       inline: 'nearest',
     });
   };
-  $('#character-close').onclick = () => dialog.close();
+  $('#character-close').onclick = closeLibrary;
   search.oninput = drawList;
   template.onchange = () => {
     color.value = characterTemplates[template.value].color;
@@ -275,7 +298,8 @@ export function createCharacterLibrary({ controls, state, replace }) {
         if (error) return message(error, true);
       }
       replace(slot, profile);
-      dialog.close();
+      closeLibrary();
       notify(profile.name + '已在' + (slot ? '右侧' : '左侧') + '上场');
     });
+  return closeLibrary;
 }

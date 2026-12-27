@@ -13,6 +13,7 @@ function setup(t) {
   const nodes = {};
   const querySelector = (id) =>
     (nodes[id] ??= {
+      querySelector,
       children: [],
       classList: { toggle: noop },
       setAttribute: noop,

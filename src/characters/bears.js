@@ -83,8 +83,26 @@ function stroke(parent, path, radius) {
 function makeEyes(b, side) {
   const x = side * 0.381,
     y = 0.621;
-  const opened = patch(b.head, ink, x, y, 0.091, 0.093, 0.006, 0.015);
+  const opened = patch(
+    b.head,
+    ink,
+    x,
+    y,
+    b.bear ? 0.091 : 0.101,
+    b.bear ? 0.093 : 0.118,
+    0.006,
+    0.015,
+  );
   opened.name = '豆豆眼';
+  if (!b.bear) {
+    // Catchlights inherit the eye's blink, including its brief vertical squash.
+    const glint = (dx, dy, size, color) => {
+      const z = depth(x + dx, y + dy) - opened.position.z + 0.022;
+      ball(opened, color, dx, dy, z, size, size, 0.009, 12).castShadow = false;
+    };
+    glint(-0.025, 0.041, 0.031, '#fffef5');
+    glint(0.031, -0.05, 0.014, '#ffd8a3');
+  }
   const closed = group(b.head, 0, 0, 0, '笑眼');
   const asleep = group(b.head, 0, 0, 0, '睡眼');
   for (const lid of [closed, asleep]) {
@@ -189,8 +207,8 @@ function makeFace(b) {
       cheekX,
       cheekY,
       0.19,
-      0.188,
-      0.005,
+      b.bear ? 0.188 : 0.114,
+      b.bear ? 0.005 : 0.006,
       0.003,
     );
     blush.name = '圆腮红';

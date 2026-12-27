@@ -1,4 +1,6 @@
 import { portrait, wrap } from './icons.js';
+import { characterTemplates } from '../characters/profiles.js';
+import { characterPortrait } from '../features/wardrobe/portraits.js';
 
 const face = '<g fill="#573629" stroke="none"><ellipse cx="27" cy="34" rx="2.5" ry="3.7"/><ellipse cx="45" cy="34" rx="2.5" ry="3.7"/></g><path d="M32 40q4 5 8 0"/><path stroke="#f79686" stroke-width="4" d="M19 40h5m24 0h5"/>';
 const art = {
@@ -9,5 +11,8 @@ const art = {
 };
 export function voicePortrait(avatar) {
   if (avatar === 'bear' || avatar === 'brown') return portrait(avatar === 'brown');
+  if (Object.hasOwn(characterTemplates, avatar)) {
+    return characterPortrait({ template: avatar, color: characterTemplates[avatar].color });
+  }
   return wrap((Object.hasOwn(art, avatar) ? art[avatar] : art.star) + face, 'portrait');
 }

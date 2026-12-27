@@ -9,9 +9,13 @@ export const characterTemplates = {
   cat: { name: '虎斑猫', color: '#ffc280' },
   puppy: { name: '垂耳犬', color: '#fff1cb' },
   fawn: { name: '梅花鹿', color: '#d99770' },
+  fox: { name: '赤狐信使', color: '#ed824d' },
+  otter: { name: '海獭船长', color: '#ad7353' },
+  dragon: { name: '云朵小龙', color: '#75d6bd' },
 };
 
-function preset(id, name, template, set, voiceId) {
+function preset(id, name, template, outfit, voiceId) {
+  const choices = Array.isArray(outfit) ? outfit : wearSet(sets[outfit]);
   return Object.freeze({
     type: '12bb-character',
     version: 1,
@@ -20,7 +24,7 @@ function preset(id, name, template, set, voiceId) {
     template,
     color: characterTemplates[template].color,
     voiceId,
-    choices: Object.freeze(wearSet(sets[set]).map(Object.freeze)),
+    choices: Object.freeze(choices.map(Object.freeze)),
     action: 0,
   });
 }
@@ -31,6 +35,29 @@ export const builtInCharacters = Object.freeze([
   preset('mango', '芒果', 'cat', 2, 'bolt'),
   preset('toast', '吐司', 'puppy', 4, 'fm'),
   preset('maple', '枫枫', 'fawn', 1, 'moss'),
+  preset(
+    'yoyo',
+    '柚柚',
+    'fox',
+    [
+      [14, 9],
+      [14, 9],
+      [14, 0],
+    ],
+    'yoyo',
+  ),
+  preset('bobo', '泊泊', 'otter', 9, 'bobo'),
+  preset(
+    'sprout',
+    '青芽',
+    'dragon',
+    [
+      [7, 4],
+      [5, 2],
+      [11, 4],
+    ],
+    'sprout',
+  ),
 ]);
 
 const isIndex = (array, index) => Number.isInteger(index) && index >= 0 && index < array.length;

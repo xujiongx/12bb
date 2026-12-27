@@ -170,7 +170,11 @@
         <label>毛色<input type="color" id="character-color" /></label>
       </div>
       <div class="cast-line">
-        <label>关联音色<select id="character-voice"></select></label>
+        <div class="cast-voice">
+          <label for="character-voice">关联音色</label>
+          <button id="character-listen" type="button" aria-pressed="false">试听</button>
+          <select id="character-voice"></select>
+        </div>
         <label>出场动作<select id="character-action"></select></label>
       </div>
       <div class="cast-outfit">

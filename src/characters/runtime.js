@@ -24,12 +24,22 @@ export function createCharacter(input, { slot = 0, paired = false } = {}) {
   actor.shade = shadow();
   actor.feetShadow = [shadow(), shadow()];
   let disposed = false;
-  function update(seconds, action = profile.action, yaw = 0) {
+  function update(seconds, action = profile.action, yaw = 0, openness = 0) {
     if (disposed) throw Error('角色已释放。');
     if (!Number.isFinite(seconds) || seconds < 0 || !Number.isFinite(yaw))
       throw Error('请检查动画时间与角度。');
     if (!Number.isInteger(action) || !names[action]) throw Error('未知的动作编号。');
+    if (!Number.isFinite(openness) || openness < 0 || openness > 1) throw Error('口型幅度应在 0 至 1 之间。');
     pose(actor, action, seconds, seconds, 0, yaw, true, true);
+    // Keep the upper lip anchored to the face and restore the action at rest.
+    const talking = openness > 0.075;
+    if (talking) {
+      actor.smile.visible = actor.pout.visible = false;
+      actor.mouth.visible = true;
+    }
+    const height = talking ? 0.32 + 0.74 * openness : 1;
+    actor.mouth.scale.set(talking ? 0.84 + 0.2 * openness : 1, height, 1);
+    actor.mouth.position.set(0, 0.589 * (1 - height), talking ? 0.004 : 0);
     fitWardrobe(actor);
   }
   wardrobe(actor, profile.choices);

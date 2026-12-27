@@ -73,7 +73,10 @@
     padding: 19px;
     min-width: 0;
     &[data-avatar=brown], &[data-avatar=radio] { --accent: #ffe5c5; }
-    &[data-avatar=robot] { --accent: #d6ecfa; }
+    &[data-avatar=fox], &[data-avatar=cat] { --accent: #ffe7ce; }
+    &[data-avatar=dragon], &[data-avatar=fawn] { --accent: #dcf5e8; }
+    &[data-avatar=rabbit], &[data-avatar=puppy] { --accent: #f8e1eb; }
+    &[data-avatar=otter], &[data-avatar=robot] { --accent: #d6ecfa; }
     &[data-avatar=star] { --accent: #ece2ff; }
     &[data-avatar=leaf] { --accent: #e2f2d4; }
     &.playing { box-shadow: 0 4px #77b6a0; border-color: #479481; }

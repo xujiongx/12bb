@@ -11,20 +11,21 @@
     h1 {margin:0 0 8px} p,small {color:#815b4a;line-height:1.65;margin:8px 0}
     .row {display:flex;gap:10px;align-items:end;margin-top:15px} .row>* {min-width:0;flex:1}
     label {display:block;font-weight:650} select,input,button {display:block;width:100%;height:40px;padding:0 10px;border:1px solid #debea1;border-radius:12px;background:white;color:inherit;font:inherit;margin-top:5px}
-    button {background:#fff0dc;font-weight:650;cursor:pointer} button:hover {filter:brightness(.96)} #say {background:#27715f;color:white;border-color:#276653}
+    button {background:#fff0dc;font-weight:650;cursor:pointer} button:hover {filter:brightness(.96)} #audition {background:#def4ec;color:#22604f;border-color:#afd4c9} #say {background:#27715f;color:white;border-color:#276653}
     audio {width:100%;height:36px} #message {min-height:27px} [hidden] {display:none!important}
     .clip {display:flex;align-items:center;gap:12px;margin-bottom:10px} .clip a {color:#27715f;white-space:nowrap;font-weight:650}
     button:disabled {opacity:.6;cursor:progress} main>* {min-width:0}
+    @media(max-width:450px){#load-voice,#audition{padding-inline:2px;font-size:13px}}
     @media(max-width:700px) {main{margin:0 auto;grid-template-columns:minmax(0,1fr);gap:16px}canvas {height:40svh} h1 {font-size:23px}}
   </style>
 </head>
 <body><main>
   <canvas aria-label="角色动作预览"></canvas>
-  <div><h1>角色试映台</h1><p>独立接入示例 · 导入角色和声音包，试一试新的搭配。</p>
+  <div><h1>角色试映台</h1><p>选择角色，点「听声音」就能听到它的台词。</p>
     <div class="row"><label>角色<select id="actor"></select></label><button id="load-actor">导入角色包</button></div>
     <div class="row"><label>动作<select id="move"></select></label><label>服饰<select id="look"></select></label></div>
     <div class="row" id="partner-row" hidden><label>右侧搭档<select id="partner"></select></label></div>
-    <div class="row"><label>音色<select id="voice"></select></label><button id="load-voice">导入声音包</button></div>
+    <div class="row"><label>音色<select id="voice"></select></label><button id="audition" aria-pressed="false">听声音</button><button id="load-voice">导入声音包</button></div>
     <input id="file" type="file" hidden accept=".json"/>
     <div class="row"><label>台词<input id="words" value="今天我们去森林里探险吧！" maxlength="120"/></label></div>
     <div class="row"><button id="say">合成并试听</button><button id="stop">停止并释放模型</button></div>
