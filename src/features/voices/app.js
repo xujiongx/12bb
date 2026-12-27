@@ -8,6 +8,7 @@ import { decodeVoicePack, encodeVoicePack, validateVoice, convertRecording, maxP
 import { dispose, resolveVoice } from '../../audio/synthesizer.js';
 import { renderLine } from '../../audio/generate.js';
 import { rate, wav } from '../../audio/wav.js';
+import { createPlayback } from '../../audio/playback.js';
 import { stylize } from '../../audio/effects.js';
 
 const avatarLabels = { star: '星星', leaf: '嫩芽', radio: '电台', robot: '机器人', bear: '黑耳熊', brown: '棕熊' };
@@ -39,7 +40,7 @@ export function mount(root) {
   const dialog = $('dialog');
   const audio = $('audio');
   const hint = $('hint');
-  let category = 'all', current, generation = 0, timer, idle;
+  let category = 'all', listening, generation = 0, timer, idle;
   let draftId, previous, samples, pending = false;
 
   function notify(text) {
@@ -48,29 +49,29 @@ export function mount(root) {
     clearTimeout(timer);
     timer = setTimeout(() => $('status').hidden = true, 4500);
   }
+  const previews = new WeakMap();
+  const playback = createPlayback(clearButton, () => {
+    clearButton();
+    const message = '播放失败，请检查浏览器的声音设置。';
+    if (dialog.open) hint.textContent = message;
+    else notify(message);
+  });
+  function clearButton() {
+    if (!listening) return;
+    listening.innerHTML = icon('play', 16) + '试听';
+    listening.closest('article').classList.remove('playing');
+    listening = null;
+  }
   function stop() {
     generation++;
     audio.pause();
-    if (!current) return;
-    current.sound.pause();
-    URL.revokeObjectURL(current.sound.src);
-    if (current.button) {
-      current.button.innerHTML = icon('play', 16) + '试听';
-      current.button.closest('article').classList.remove('playing');
-    }
-    current = null;
+    playback.stop();
+    clearButton();
   }
-  async function play(clip, button) {
-    const sound = new Audio(URL.createObjectURL(wav(clip)));
-    current = { sound, button };
-    if (button) {
-      button.innerHTML = icon('pause', 16) + '停止';
-      button.closest('article').classList.add('playing');
-    }
-    sound.onended = () => { if (current?.sound === sound) stop(); };
-    try { await sound.play(); }
-    catch { if (current?.sound === sound) { stop(); throw Error('播放失败，请检查浏览器的声音设置。'); } }
-  }
+  audio.onplay = () => {
+    if (pending) audio.pause();
+    else if (!audio.paused) playback.stop();
+  };
   function card(profile) {
     const item = document.createElement('article');
     const { id, name, builtin, tags, avatar, source, effect, duration, speed, pitch } = profile;
@@ -89,14 +90,29 @@ export function mount(root) {
     const actions = find('.v-actions');
     const listen = find('.v-listen');
     listen.onclick = async () => {
-      const same = current?.button === listen;
+      const same = listening === listen;
       stop();
       if (same) return;
       const ticket = generation;
+      listening = listen;
+      listen.innerHTML = icon('pause', 16) + '停止';
+      item.classList.add('playing');
       try {
-        const { samples } = await resolveVoice(profile);
-        if (generation === ticket) await play(stylize(samples, profile), listen);
-      } catch (error) { notify(error.message); }
+        playback.unlock();
+        let clip = previews.get(profile);
+        if (!clip) {
+          const { samples } = await resolveVoice(profile);
+          if (generation !== ticket) return;
+          clip = playback.prepare(stylize(samples, profile));
+          // Personal recordings must still be checked for edits in other tabs.
+          if (source) previews.set(profile, clip);
+        }
+        playback.play(clip);
+      } catch (error) {
+        if (generation !== ticket) return;
+        clearButton();
+        notify(error.message);
+      }
     };
     function action(text, callback, title = text) {
       const btn = document.createElement('button');
@@ -252,6 +268,7 @@ export function mount(root) {
     clearTimeout(idle);
     try {
       const draft = readDraft();
+      playback.unlock();
       lock(true, true);
       hint.textContent = '正在准备试读…';
       const samples = await renderLine(draft, $('text').value, 1, ({ fraction, index, count }) => {
@@ -260,7 +277,7 @@ export function mount(root) {
       });
       if (generation !== ticket) return;
       hint.textContent = '已完成试读。调整参数后可再次试读。';
-      await play(samples);
+      playback.play(playback.prepare(samples));
     } catch (error) {
       if (generation === ticket) hint.textContent = error.name === 'AbortError' ? '已取消试读。' : error.message;
     } finally {

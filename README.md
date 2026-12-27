@@ -41,6 +41,7 @@ pnpm dev
 | `pnpm build:kit --with-assets --with-model` | 同时加入仓库中的自定义声音包、角色包和本机推理模型。两个选项也可单独使用 |
 | `pnpm test:assets` | 测试工具包、成品库与文字设计脚本，使用本机 Chrome 和 Python 3，无需下载模型 |
 | `pnpm test` | 运行 Node 单元测试，并用本机 Chrome 断网验证新构建。无需语音模型 |
+| `node scripts/check-voices.js 录音.wav` | [检查对白](docs/voice-quality.md#检查爆音断音和卡顿)的削波、突跳、内部静音和重复缓冲块，可加 `--json` |
 | `pnpm test:voice` | 重新构建，在 Chrome 断网状态下验证真实双人合成、切页取消、缓存和 WAV 导出。需要本地模型 |
 
 ### 本地语音模型

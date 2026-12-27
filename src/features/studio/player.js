@@ -1,11 +1,10 @@
 import { clips, rate, wav } from '../../audio/engine.js';
+import { createPlayback } from '../../audio/playback.js';
 import { voiceNames } from '../../audio/registry.js';
 import { studioBundle } from './bundle.js';
 import { compose, matchDemo } from './demos.js';
 import { names as boothActors } from './presets.js';
 import { $, all, icon, time, notify, voiceHue, download } from './ui.js';
-
-const fadeSeconds = 0.006;
 
 function waveColor(who) {
   if (!who) return '#d9ccbf';
@@ -22,19 +21,22 @@ export function createPlayer() {
     generated,
     demo,
     preview,
-    ctx,
-    source,
     dragging = false,
     resumeAfterSeek = false,
-    tailUntil = 0,
     raf,
     position = 0;
+  const playback = createPlayback(restoreTrack, () => {
+    stop();
+    notify('请点击播放按钮试听');
+  });
   const current = () => preview || track;
   const canvas = $('#wave'),
     seek = $('#seek'),
     play = $('#studio-play');
   let bars = [],
-    buffer;
+    buffer,
+    activeRegion,
+    reading;
   function measure() {
     if (!current()) return;
     const width = canvas.clientWidth,
@@ -78,30 +80,37 @@ export function createPlayer() {
       g.fillRect(w * fraction - 1, 0, 2, h);
     }
     seek.value = position;
-    $('#elapsed').textContent = time(position);
+    const elapsed = $('#elapsed');
+    const clock = time(position);
+    if (elapsed.textContent !== clock) elapsed.textContent = clock;
     const active =
-      source &&
+      playback.playing &&
       current().regions.find((r) => position * rate >= r.start && position * rate < r.end);
+    // Only touch the previous and new lines when the voice changes. Long
+    // scripts should not force a full row traversal on every animation frame.
+    if (active === activeRegion) return;
+    activeRegion = active;
     const speaker = $('#studio-speaking');
     const label = active ? voiceNames[active.who] : '';
     if (speaker.textContent !== label) speaker.textContent = label;
     for (const who of Object.keys(boothActors))
       $('#bear-' + who).classList.toggle('speaking', active?.who === who);
-    for (const [i, node] of [...rows.children].entries()) {
-      const reading = active?.row === i;
-      if (reading && !node.classList.contains('reading')) {
-        const { top, bottom } = node.getBoundingClientRect();
-        const box = rows.getBoundingClientRect();
-        if (top < box.top || bottom > box.bottom) rows.scrollTop += top - box.top - 4;
-      }
-      node.classList.toggle('reading', reading);
+    const line = rows.children[active?.row];
+    if (line === reading) return;
+    reading?.classList.remove('reading');
+    reading = line;
+    if (reading) {
+      reading.classList.add('reading');
+      const { top, bottom } = reading.getBoundingClientRect();
+      const box = rows.getBoundingClientRect();
+      if (top < box.top || bottom > box.bottom) rows.scrollTop += top - box.top - 4;
     }
   }
   function controls() {
-    play.innerHTML = icon(source ? 'pause' : 'play');
-    play.title = source ? '暂停' : '播放';
+    play.innerHTML = icon(playback.playing ? 'pause' : 'play');
+    play.title = playback.playing ? '暂停' : '播放';
     play.setAttribute('aria-label', play.title);
-    $('#room').classList.toggle('playing', !!source);
+    $('#room').classList.toggle('playing', playback.playing);
     for (const ref of all('.ref')) {
       const listening = preview?.ref === ref.dataset.speaker;
       ref.setAttribute('aria-pressed', String(listening));
@@ -109,33 +118,11 @@ export function createPlayer() {
     }
     all('.single').forEach((el, i) => (el.innerHTML = icon(preview?.row === i ? 'close' : 'play')));
   }
-  function playhead({ offset, startTime }) {
-    return Math.min(current().duration, offset + Math.max(0, ctx.currentTime - startTime));
-  }
   function stop() {
     resumeAfterSeek = false;
     cancelAnimationFrame(raf);
-    if (source) {
-      position = playhead(source);
-      const { node, gain, startTime, endTime, fade } = source;
-      source = null;
-      const now = ctx.currentTime;
-      if (now <= startTime) {
-        // A rapid seek can replace a queued source before its first sample.
-        node.stop(now);
-      } else if (now >= endTime - fade) {
-        // The scheduled end ramp is already running.
-        tailUntil = endTime;
-      } else {
-        // Compute the current attack level without relying on cancelAndHoldAtTime.
-        const level = Math.min(1, (now - startTime) / fade);
-        tailUntil = Math.min(endTime, now + fadeSeconds);
-        gain.cancelScheduledValues(now);
-        gain.setValueAtTime(level, now);
-        gain.linearRampToValueAtTime(0, tailUntil);
-        node.stop(tailUntil);
-      }
-    }
+    if (playback.playing) position = playback.position;
+    playback.stop();
     controls();
     paint();
   }
@@ -179,53 +166,20 @@ export function createPlayer() {
     preview = null;
     display();
   }
-  function unlock() {
-    ctx ??= new AudioContext();
-    if (ctx.state !== 'running') ctx.resume().catch(() => notify('请点击播放按钮试听'));
-  }
   function start() {
-    unlock();
     if (position >= current().duration - 0.01) position = 0;
-    if (!buffer) {
-      buffer = ctx.createBuffer(1, current().samples.length, rate);
-      buffer.copyToChannel(current().samples, 0);
-    }
-    const node = ctx.createBufferSource();
-    const envelope = ctx.createGain();
-    const gain = envelope.gain;
-    node.buffer = buffer;
-    node.connect(envelope);
-    envelope.connect(ctx.destination);
-    // Keep the new source silent until the previous playback has faded out.
-    const startTime = Math.max(ctx.currentTime, tailUntil);
-    const remaining = buffer.duration - position;
-    const endTime = startTime + remaining;
-    const fade = Math.min(fadeSeconds, remaining / 2);
-    gain.setValueAtTime(0, startTime);
-    gain.linearRampToValueAtTime(1, startTime + fade);
-    gain.setValueAtTime(1, endTime - fade);
-    gain.linearRampToValueAtTime(0, endTime);
-    const playback = { node, gain, startTime, endTime, fade, offset: position };
-    source = playback;
-    node.onended = () => {
-      node.onended = null;
-      node.disconnect();
-      envelope.disconnect();
-      if (source !== playback) return;
-      source = null;
-      restoreTrack();
-    };
-    node.start(startTime, position);
+    buffer ??= playback.prepare(current().samples);
+    playback.play(buffer, position);
     controls();
     function tick() {
-      if (source !== playback) return;
-      position = playhead(playback);
+      if (!playback.playing) return;
+      position = playback.position;
       paint();
       raf = requestAnimationFrame(tick);
     }
     tick();
   }
-  play.onclick = () => (source ? stop() : start());
+  play.onclick = () => (playback.playing ? stop() : start());
   // A drag can dispatch dozens of inputs. Restarting at each one would play
   // little disconnected fragments of speech, even with the 6 ms gain ramps.
   seek.onpointerdown = () => (dragging = true);
@@ -239,7 +193,7 @@ export function createPlayer() {
   seek.onchange = seek.onpointerup = seek.onpointercancel = seek.onblur = finishSeek;
   seek.oninput = () => {
     const value = +seek.value;
-    if (source) {
+    if (playback.playing) {
       stop();
       resumeAfterSeek = true;
     }
@@ -304,7 +258,7 @@ export function createPlayer() {
       else stop();
     },
     updateDraft,
-    unlock,
+    unlock: playback.unlock,
     restoreTrack,
     playResult,
     isPreviewing: (row) => preview?.row === row,
