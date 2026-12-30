@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一二布布 · 口头禅与语录</title>
+<style>
+:root{--ink:#402f2b;--sub:#775f55;--line:#e9dfd4;--teal:#146456;--mint:#e3f4ec;--paper:#fffcf7;--gold:#ffdc79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1150px;margin:auto;padding:34px clamp(16px,4vw,46px)}
+header,.layout,.actions,.filters,.choice,.record,.files,.stats,.meta{display:flex;align-items:center;gap:10px}
+header,.stats{justify-content:space-between}header{margin-bottom:25px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3.5vw,36px);letter-spacing:-.04em}h1 span{color:var(--teal)}
+h2{font-size:clamp(20px,2vw,25px);line-height:1.48;margin:8px 0 14px}
+small,.sub,.meta,.stats,footer{font-size:13px;color:var(--sub)}
+a{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+button,select,input,.btn{font:inherit;color:inherit;background:white;border-radius:12px;border:1px solid var(--line);padding:9px 14px;min-height:42px}
+button,.btn,select{cursor:pointer}.btn{text-decoration:none;text-align:center}button:hover,.btn:hover{border-color:#b8977e}
+:focus-visible{outline:3px solid #228171;outline-offset:3px}
+button[disabled]{opacity:.55;cursor:default}
+.files{gap:14px;font-size:14px;flex-wrap:wrap}.files a{white-space:nowrap}
+.layout{align-items:flex-start;gap:clamp(20px,3vw,40px)}
+aside,.library{min-width:0}aside{width:36%;position:sticky;top:14px;background:white;border:1px solid var(--line);border-radius:24px;padding:17px;box-shadow:0 8px 28px #63431308}
+.library{flex:1}
+.art{display:grid;place-items:center;background-color:#fff3d4;background-image:radial-gradient(#ecd9af 1px,transparent 1.4px);background-size:16px 16px;height:clamp(120px,24vh,220px);border-radius:15px;position:relative;overflow:hidden}
+.art img{width:100%;height:100%;position:absolute;object-fit:contain;padding:12px}
+.meta{margin-top:16px;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;padding:3px 9px;border-radius:8px;font-size:13px;color:#724731;background:#f9e9dd;white-space:nowrap}
+.badge.y{background:#e3f4ee;color:#155647}.badge.duo{background:#eee6fc;color:#604685}
+audio{width:100%;height:40px;display:block}
+.actions{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 12px}
+.primary,.choice [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.actions button{background:var(--gold);border-color:#f0c95f;font-weight:600}
+#info{font-size:13px;color:var(--sub);padding:11px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#info p{margin-bottom:4px}
+.filters{margin-bottom:12px;flex-wrap:wrap}
+.filters input{min-width:140px;flex:1 1 180px}
+.choice{gap:6px;flex-wrap:wrap}.choice button{padding:6px 13px;min-height:36px;font-size:14px;border-radius:20px}
+.stats{margin:14px 0 10px;flex-wrap:wrap}.stats button{font-size:14px;padding:7px 12px;min-height:36px}
+#list{background:white;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.record{width:100%;border:0;border-radius:0;padding:14px 13px;gap:10px;text-align:left;min-height:68px;line-height:1.4}
+.record+.record{border-top:1px solid var(--line)}
+.record:hover{background:#fff8e9}.record[aria-current=true]{background:var(--mint);box-shadow:inset 4px 0 var(--teal)}
+.play{color:var(--teal);width:31px;height:31px;border-radius:50%;background:#f4f4ea;display:grid;place-items:center;font-size:12px;flex:none}
+[aria-current=true] .play{background:var(--teal);color:white}
+.line{flex:1;font-weight:600}.line small{display:block;margin-top:4px;font-weight:400;font-size:12px}
+.dur{font-variant-numeric:tabular-nums;font-size:13px;color:var(--sub)}
+#empty{padding:28px 16px;text-align:center;color:var(--sub)}footer{margin:32px 0 0;border-top:1px solid var(--line);padding-top:16px}
+#notice{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--ink);border-radius:18px;color:white;max-width:92%;padding:9px 18px;z-index:4}
+#notice:empty{display:none}
+@media(max-width:740px){
+main{padding-top:16px}header{margin-bottom:15px;gap:8px}.files{font-size:13px;gap:9px}
+.layout{display:block}aside{width:100%;position:static;padding:14px;margin-bottom:16px;border-radius:18px}
+.art{float:right;width:78px;height:78px;margin:0 0 10px 8px}.art img{padding:3px}.meta{margin-top:1px;font-size:12px}
+audio{clear:both}.actions{margin:10px 0}.record{padding:12px 9px;gap:7px}.play{height:24px;width:24px}
+.filters{gap:6px}.filters input,.filters select{padding:9px;font-size:14px}.choice button{padding:6px 12px}
+#info{padding-top:9px;font-size:12px}h2{font-size:19px}.dur{font-size:12px}
+}
+@media(max-height:670px){aside{position:static}}
+@media(prefers-reduced-motion:reduce){.art{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>一二布布 <span>口头禅与语录</span></h1><p class="sub">12bb 素材库　·　24 kHz 单声道 WAV</p></div>
+  <nav class="files" aria-label="下载整套文件">
+    <a href="逐句连听.wav" download>连听 WAV</a><a href="逐句连听.srt" download>字幕 SRT</a>
+    <a href="录音棚台本.txt" download>录音棚台本</a><a href="素材清单.json" download>清单 JSON</a>
+  </nav>
+</header>
+<div class="layout">
+<aside id="player" aria-label="当前台词">
+  <div class="art"><img id="image" alt=""></div>
+  <div class="meta"><span class="badge" id="speaker"></span><span id="category"></span></div>
+  <h2 id="phrase"></h2>
+  <audio controls preload="metadata" aria-label="当前单句"></audio>
+  <div class="actions"><button id="copy">复制台词</button><a id="download" class="btn" download>单句 WAV ↓</a></div>
+  <div id="info">
+    <p>配图建议　<a id="art" target="_blank" rel="noopener"></a></p>
+    <p><span id="label"></span>　<a id="source" target="_blank" rel="noopener noreferrer"></a></p>
+    <p id="detail"></p>
+  </div>
+</aside>
+<section class="library" aria-label="台词列表">
+  <div class="filters">
+    <input type="search" id="query" placeholder="搜台词、语气、编号或配图" aria-label="搜索台词">
+    <select id="kind" aria-label="音频来源"><option value="">全部来源</option><option>公开剪辑</option><option>项目录音</option><option>合成试配</option></select>
+  </div>
+  <div class="choice" aria-label="角色">
+    <button data-role="" aria-pressed="true">全部</button><button data-role="一二" aria-pressed="false">一二</button>
+    <button data-role="布布" aria-pressed="false">布布</button><button data-role="双人" aria-pressed="false">双人</button>
+  </div>
+  <div class="stats"><span id="count" aria-live="polite"></span><button id="listen" class="primary">▶ 连听筛选结果</button></div>
+  <div id="list"></div><p hidden id="empty">没有匹配的台词。<button id="clear">清空筛选</button></p>
+</section>
+</div>
+<footer>公开剪辑来自社区素材，部分称呼按上下文听写。合成试配用 12bb 内置声线朗读公开标题和配文。请在发布、训练或商用前核对授权。<a href="README.md">来源与用法</a></footer>
+</main>
+<div id="notice" role="status"></div>
+<script type="application/json" id="catalog">{
+  "sampleRate": 24000,
+  "clips": [
+    {
+      "id": "P01",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "熊家害羞呀！",
+      "scene": "害羞",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P01-一二-熊家害羞呀.wav",
+      "samples": 40009,
+      "start": 0,
+      "end": 40009,
+      "art": "../一二布布/023-一二-害羞.gif",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        28705,
+        30282
+      ]
+    },
+    {
+      "id": "P02",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "一二宝别怕，布哥马上来接宝宝。",
+      "scene": "安慰",
+      "transcription": "对白听写",
+      "note": "已提取人声。布哥按角色称呼标注，自动回读也作顾哥。",
+      "wav": "公开剪辑/P02-布布-一二宝别怕布哥马上来接宝宝.wav",
+      "samples": 66241,
+      "start": 46609,
+      "end": 112850,
+      "art": "../一二布布第二辑/119-双人-布布背着一二跑.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        14545,
+        17215
+      ]
+    },
+    {
+      "id": "P03",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "熊家说的就是熊熊语啊！",
+      "scene": "辩解",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P03-一二-熊家说的就是熊熊语啊.wav",
+      "samples": 54000,
+      "start": 119450,
+      "end": 173450,
+      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        6250,
+        8410
+      ]
+    },
+    {
+      "id": "P04",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "好好说熊话啊，宝宝。",
+      "scene": "提醒",
+      "transcription": "对白听写",
+      "note": "已提取人声。末尾称呼按上下文记为宝宝。",
+      "wav": "公开剪辑/P04-布布-好好说熊话啊宝宝.wav",
+      "samples": 42480,
+      "start": 180050,
+      "end": 222530,
+      "art": "../一二布布第四辑/377-布布-拿笔讲解.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        4560,
+        6240
+      ]
+    },
+    {
+      "id": "P05",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哎呀，你不要说嘛，不要说。",
+      "scene": "撒娇",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P05-一二-哎呀你不要说嘛不要说.wav",
+      "samples": 55801,
+      "start": 229130,
+      "end": 284931,
+      "art": "../一二布布/036-一二-离家出走.webp",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        17165,
+        19400
+      ]
+    },
+    {
+      "id": "P06",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "宝宝，你在说什么呢？",
+      "scene": "疑问",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P06-布布-宝宝你在说什么呢.wav",
+      "samples": 39240,
+      "start": 291531,
+      "end": 330771,
+      "art": "../一二布布第三辑/291-布布-抱着胡萝卜发问.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        1155,
+        2700
+      ]
+    },
+    {
+      "id": "P07",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "布布，我的小布布。",
+      "scene": "呼唤",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P07-一二-布布我的小布布.wav",
+      "samples": 60000,
+      "start": 337371,
+      "end": 397371,
+      "art": "../一二布布/021-一二-抱着布布玩偶想你.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        0,
+        2410
+      ]
+    },
+    {
+      "id": "P08",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "一二宝，布哥来啦！",
+      "scene": "赶来",
+      "transcription": "对白听写",
+      "note": "已提取人声。一二宝、布哥按角色称呼标注。",
+      "wav": "公开剪辑/P08-布布-一二宝布哥来啦.wav",
+      "samples": 36601,
+      "start": 403971,
+      "end": 440572,
+      "art": "../一二布布第二辑/172-布布-兔子装冲呀.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        18640,
+        20075
+      ]
+    },
+    {
+      "id": "P09",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "臭布布难道听不懂吗？",
+      "scene": "反问",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P09-一二-臭布布难道听不懂吗.wav",
+      "samples": 47400,
+      "start": 447172,
+      "end": 494572,
+      "art": "../一二布布第四辑/350-一二-青蛙帽问号脸.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        8415,
+        10300
+      ]
+    },
+    {
+      "id": "P10",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "哪只熊听得懂啊？",
+      "scene": "吐槽",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P10-布布-哪只熊听得懂啊.wav",
+      "samples": 34080,
+      "start": 501172,
+      "end": 535252,
+      "art": "../一二布布/080-布布-眨眼发呆.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        11220,
+        12550
+      ]
+    },
+    {
+      "id": "P11",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "熊家走不了路啦。",
+      "scene": "委屈",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P11-一二-熊家走不了路啦.wav",
+      "samples": 41040,
+      "start": 541852,
+      "end": 582892,
+      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        20950,
+        22570
+      ]
+    },
+    {
+      "id": "P12",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "好可怜的宝宝。",
+      "scene": "心疼",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P12-布布-好可怜的宝宝.wav",
+      "samples": 29760,
+      "start": 589492,
+      "end": 619252,
+      "art": "../一二布布/009-双人-布布照顾一二.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        22580,
+        23730
+      ]
+    },
+    {
+      "id": "P13",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哼，臭布布，胆子肥嘟嘟的！",
+      "scene": "佯怒",
+      "transcription": "对白听写",
+      "note": "已提取人声。肥字按来源标题记，自动回读也作贼。",
+      "wav": "公开剪辑/P13-一二-哼臭布布胆子肥嘟嘟的.wav",
+      "samples": 61776,
+      "start": 625852,
+      "end": 687628,
+      "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
+      "source": "A076-R01-布布布布，胆子肥嘟嘟的香布布！🚽🚽🚽-12.400-14.884",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A076-R01-%E5%B8%83%E5%B8%83%E5%B8%83%E5%B8%83%EF%BC%8C%E8%83%86%E5%AD%90%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E9%A6%99%E5%B8%83%E5%B8%83%EF%BC%81%F0%9F%9A%BD%F0%9F%9A%BD%F0%9F%9A%BD-12.400-14.884.mp3",
+      "sourceMs": [
+        0,
+        2484
+      ]
+    },
+    {
+      "id": "P14",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "这才是熊熊语。",
+      "scene": "得意",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P14-布布-这才是熊熊语.wav",
+      "samples": 34920,
+      "start": 694228,
+      "end": 729148,
+      "art": "../一二布布/074-布布-快夸我可爱.gif",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        19500,
+        20865
+      ]
+    },
+    {
+      "id": "P15",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "那如果有呢？",
+      "scene": "追问",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P15-一二-那如果有呢.wav",
+      "samples": 29112,
+      "start": 735748,
+      "end": 764860,
+      "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
+      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
+      "sourceMs": [
+        26410,
+        27533
+      ]
+    },
+    {
+      "id": "P16",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "那我还要和你在一起。",
+      "scene": "相伴",
+      "transcription": "对白听写",
+      "note": "已提取人声，角色按对白语境标注。",
+      "wav": "公开剪辑/P16-布布-那我还要和你在一起.wav",
+      "samples": 50521,
+      "start": 771460,
+      "end": 821981,
+      "art": "../一二布布第二辑/107-双人-草地看流星.webp",
+      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
+      "sourceMs": [
+        28705,
+        30720
+      ]
+    },
+    {
+      "id": "P17",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "臭臭的。",
+      "scene": "嫌弃",
+      "transcription": "对白听写",
+      "note": "角色按对白语境推定。",
+      "wav": "公开剪辑/P17-一二-臭臭的.wav",
+      "samples": 23760,
+      "start": 828581,
+      "end": 852341,
+      "art": "../一二布布/033-一二-哼转过身.gif",
+      "source": "A041-R02-浑身臭臭的布布-6.040-6.940",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A041-R02-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83-6.040-6.940.mp3",
+      "sourceMs": [
+        0,
+        900
+      ]
+    },
+    {
+      "id": "P18",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "嗯。",
+      "scene": "回应",
+      "transcription": "拟声标记",
+      "note": "按声音近似标注，重复次数以音频为准。",
+      "wav": "公开剪辑/P18-布布-嗯.wav",
+      "samples": 24720,
+      "start": 858941,
+      "end": 883661,
+      "art": "../一二布布第四辑/392-布布-给你点赞.webp",
+      "source": "A013-R04-盘点布布的可爱小声音～-2.680-3.620",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A013-R04-%E7%9B%98%E7%82%B9%E5%B8%83%E5%B8%83%E7%9A%84%E5%8F%AF%E7%88%B1%E5%B0%8F%E5%A3%B0%E9%9F%B3%EF%BD%9E-2.680-3.620.mp3",
+      "sourceMs": [
+        0,
+        940
+      ]
+    },
+    {
+      "id": "P19",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哇塞！",
+      "scene": "惊喜",
+      "transcription": "对白听写",
+      "note": "说话人按来源标题标注。",
+      "wav": "公开剪辑/P19-一二-哇塞.wav",
+      "samples": 28560,
+      "start": 890261,
+      "end": 918821,
+      "art": "../一二布布/032-一二-突然震惊.gif",
+      "source": "A018-R03-盘点一二宝的几种声音-2.940-4.040",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A018-R03-%E7%9B%98%E7%82%B9%E4%B8%80%E4%BA%8C%E5%AE%9D%E7%9A%84%E5%87%A0%E7%A7%8D%E5%A3%B0%E9%9F%B3-2.940-4.040.mp3",
+      "sourceMs": [
+        0,
+        1100
+      ]
+    },
+    {
+      "id": "P20",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "嗯嗯嗯嗯。",
+      "scene": "应声",
+      "transcription": "拟声标记",
+      "note": "按声音近似标注，重复次数以音频为准。",
+      "wav": "公开剪辑/P20-布布-嗯嗯嗯嗯.wav",
+      "samples": 31920,
+      "start": 925421,
+      "end": 957341,
+      "art": "../一二布布第二辑/175-布布-捧着一二玩偶.webp",
+      "source": "A012-R05-盘点臭布布经典声音-6.560-7.800",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E9%9F%B3%E6%95%88/A012-R05-%E7%9B%98%E7%82%B9%E8%87%AD%E5%B8%83%E5%B8%83%E7%BB%8F%E5%85%B8%E5%A3%B0%E9%9F%B3-6.560-7.800.mp3",
+      "sourceMs": [
+        0,
+        1240
+      ]
+    },
+    {
+      "id": "P21",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哼！",
+      "scene": "闹别扭",
+      "transcription": "拟声标记",
+      "note": "按声音近似标注，重复次数以音频为准。",
+      "wav": "公开剪辑/P21-一二-哼.wav",
+      "samples": 26761,
+      "start": 963941,
+      "end": 990702,
+      "art": "../一二布布/033-一二-哼转过身.gif",
+      "source": "A010-R03-盘点一二可爱的声音～-3.820-6.310",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A010-R03-%E7%9B%98%E7%82%B9%E4%B8%80%E4%BA%8C%E5%8F%AF%E7%88%B1%E7%9A%84%E5%A3%B0%E9%9F%B3%EF%BD%9E-3.820-6.310.mp3",
+      "sourceMs": [
+        365,
+        1390
+      ]
+    },
+    {
+      "id": "P22",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "嘿嘿嘿。",
+      "scene": "偷笑",
+      "transcription": "拟声标记",
+      "note": "按声音近似标注，重复次数以音频为准。",
+      "wav": "公开剪辑/P22-一二-嘿嘿嘿.wav",
+      "samples": 51120,
+      "start": 997302,
+      "end": 1048422,
+      "art": "../一二布布第二辑/159-一二-开心到开花.webp",
+      "source": "A010-R11-盘点一二可爱的声音～-21.600-23.640",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A010-R11-%E7%9B%98%E7%82%B9%E4%B8%80%E4%BA%8C%E5%8F%AF%E7%88%B1%E7%9A%84%E5%A3%B0%E9%9F%B3%EF%BD%9E-21.600-23.640.mp3",
+      "sourceMs": [
+        0,
+        2040
+      ]
+    },
+    {
+      "id": "P23",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哈哈哈哈！",
+      "scene": "大笑",
+      "transcription": "拟声标记",
+      "note": "按声音近似标注，重复次数以音频为准。",
+      "wav": "公开剪辑/P23-一二-哈哈哈哈.wav",
+      "samples": 42000,
+      "start": 1055022,
+      "end": 1097022,
+      "art": "../一二布布/026-一二-穿花衣大笑.webp",
+      "source": "A001-R01-一二自己笑-0.000-4.300",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E9%9F%B3%E6%95%88/A001-R01-%E4%B8%80%E4%BA%8C%E8%87%AA%E5%B7%B1%E7%AC%91-0.000-4.300.mp3",
+      "sourceMs": [
+        0,
+        1660
+      ]
+    },
+    {
+      "id": "P24",
+      "kind": "公开剪辑",
+      "role": "双人",
+      "text": "哈哈哈哈！",
+      "scene": "一起笑",
+      "transcription": "拟声标记",
+      "note": "按声音近似标注，重复次数以音频为准。",
+      "wav": "公开剪辑/P24-双人-哈哈哈哈.wav",
+      "samples": 82560,
+      "start": 1103622,
+      "end": 1186182,
+      "art": "../一二布布第二辑/102-双人-挽手蹦跳.webp",
+      "source": "A001-R02-一二布布一起笑-4.400-7.750",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E9%9F%B3%E6%95%88/A001-R02-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E4%B8%80%E8%B5%B7%E7%AC%91-4.400-7.750.mp3",
+      "sourceMs": [
+        0,
+        3350
+      ]
+    },
+    {
+      "id": "R01",
+      "kind": "项目录音",
+      "role": "一二",
+      "text": "大家好，我叫一二。",
+      "scene": "打招呼",
+      "transcription": "项目逐字稿",
+      "note": "原录音节选，保留原语速和音高。",
+      "wav": "项目录音/R01-一二-大家好我叫一二.wav",
+      "samples": 47736,
+      "start": 1192782,
+      "end": 1240518,
+      "art": "../一二布布第四辑/353-一二-系着领结挥手.webp",
+      "source": "12bb · 自我介绍",
+      "url": "../一二布布声音/yier_self_introduction.wav",
+      "sourceMs": [
+        191,
+        2090
+      ]
+    },
+    {
+      "id": "R02",
+      "kind": "项目录音",
+      "role": "布布",
+      "text": "大家好，我叫布布。",
+      "scene": "打招呼",
+      "transcription": "项目逐字稿",
+      "note": "原录音节选，保留原语速和音高。",
+      "wav": "项目录音/R02-布布-大家好我叫布布.wav",
+      "samples": 42120,
+      "start": 1247118,
+      "end": 1289238,
+      "art": "../一二布布第四辑/376-布布-戴帽子挥手.webp",
+      "source": "12bb · 自我介绍",
+      "url": "../一二布布声音/bubu_self_introduction.wav",
+      "sourceMs": [
+        100,
+        1765
+      ]
+    },
+    {
+      "id": "Q01",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "不要说嘛，熊家害羞。",
+      "scene": "害羞",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q01-一二-不要说嘛熊家害羞.wav",
+      "samples": 48394,
+      "start": 1295838,
+      "end": 1344232,
+      "art": "../一二布布/023-一二-害羞.gif",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3"
+    },
+    {
+      "id": "Q02",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "牵好我的手哦，一二。",
+      "scene": "牵手",
+      "transcription": "微博配文",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q02-布布-牵好我的手哦一二.wav",
+      "samples": 46656,
+      "start": 1350832,
+      "end": 1397488,
+      "art": "../一二布布第四辑/305-双人-手拉手站一起.webp",
+      "source": "微博 · 小也子yier · 2024-11-17",
+      "url": "https://www.sina.cn/media/7761917199"
+    },
+    {
+      "id": "Q03",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "凑布布，我们只是吵架了，又不是不爱了。",
+      "scene": "和好",
+      "transcription": "合集标题",
+      "note": "保留标题中“凑布布”的谐音写法。",
+      "wav": "合成试配/Q03-一二-凑布布我们只是吵架了又不是不爱了.wav",
+      "samples": 91445,
+      "start": 1404088,
+      "end": 1495533,
+      "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
+      "source": "哔哩哔哩 · 布布一二小剧场 · 合集目录",
+      "url": "https://www.bilibili.com/video/BV1VF4m1T72t/"
+    },
+    {
+      "id": "Q04",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "一二宝也太可爱了吧！",
+      "scene": "夸夸",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q04-布布-一二宝也太可爱了吧.wav",
+      "samples": 44978,
+      "start": 1502133,
+      "end": 1547111,
+      "art": "../一二布布第四辑/391-布布-给一二点小心心.webp",
+      "source": "A064-一二宝也太可爱了吧，小心杆哇",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A064-%E4%B8%80%E4%BA%8C%E5%AE%9D%E4%B9%9F%E5%A4%AA%E5%8F%AF%E7%88%B1%E4%BA%86%E5%90%A7%EF%BC%8C%E5%B0%8F%E5%BF%83%E6%9D%86%E5%93%87.mp3"
+    },
+    {
+      "id": "Q05",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "你的胆子真是肥嘟嘟的！",
+      "scene": "佯怒",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q05-一二-你的胆子真是肥嘟嘟的.wav",
+      "samples": 52669,
+      "start": 1553711,
+      "end": 1606380,
+      "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
+      "source": "A058-一二版“你的胆子真是肥嘟嘟的”",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A058-%E4%B8%80%E4%BA%8C%E7%89%88%E2%80%9C%E4%BD%A0%E7%9A%84%E8%83%86%E5%AD%90%E7%9C%9F%E6%98%AF%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E2%80%9D.mp3"
+    },
+    {
+      "id": "Q06",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "哎呀，简直是羞洗熊了！",
+      "scene": "害羞",
+      "transcription": "素材标题",
+      "note": "保留标题中的谐音写法“羞洗熊”。",
+      "wav": "合成试配/Q06-布布-哎呀简直是羞洗熊了.wav",
+      "samples": 50640,
+      "start": 1612980,
+      "end": 1663620,
+      "art": "../一二布布第二辑/174-布布-坐下冒爱心.webp",
+      "source": "A137-布布：哎呀，简直是羞洗熊了",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A137-%E5%B8%83%E5%B8%83%EF%BC%9A%E5%93%8E%E5%91%80%EF%BC%8C%E7%AE%80%E7%9B%B4%E6%98%AF%E7%BE%9E%E6%B4%97%E7%86%8A%E4%BA%86.mp3"
+    },
+    {
+      "id": "Q07",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "布哥哥快来，一二宝腿腿受伤了！",
+      "scene": "求助",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q07-一二-布哥哥快来一二宝腿腿受伤了.wav",
+      "samples": 71400,
+      "start": 1670220,
+      "end": 1741620,
+      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3"
+    },
+    {
+      "id": "Q08",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "这个一二宝根本就是跟屁熊啦！",
+      "scene": "打趣",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q08-布布-这个一二宝根本就是跟屁熊啦.wav",
+      "samples": 61920,
+      "start": 1748220,
+      "end": 1810140,
+      "art": "../一二布布第三辑/209-双人-拉着一二往前走.webp",
+      "source": "A065-这个一二宝根本就是跟屁熊啦！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A065-%E8%BF%99%E4%B8%AA%E4%B8%80%E4%BA%8C%E5%AE%9D%E6%A0%B9%E6%9C%AC%E5%B0%B1%E6%98%AF%E8%B7%9F%E5%B1%81%E7%86%8A%E5%95%A6%EF%BC%81.mp3"
+    },
+    {
+      "id": "Q09",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "布布，你说我们上辈子也是这样在一起吗？",
+      "scene": "依恋",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q09-一二-布布你说我们上辈子也是这样在一起吗.wav",
+      "samples": 90848,
+      "start": 1816740,
+      "end": 1907588,
+      "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
+      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3"
+    },
+    {
+      "id": "Q10",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "还是一二宝聪明。",
+      "scene": "夸夸",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q10-布布-还是一二宝聪明.wav",
+      "samples": 37131,
+      "start": 1914188,
+      "end": 1951319,
+      "art": "../一二布布第四辑/333-双人-给你变个魔术.webp",
+      "source": "A073-还是一二宝聪明",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A073-%E8%BF%98%E6%98%AF%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%81%AA%E6%98%8E.mp3"
+    },
+    {
+      "id": "Q11",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "我爱熊熊币！",
+      "scene": "开心",
+      "transcription": "微博配文",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q11-一二-我爱熊熊币.wav",
+      "samples": 31178,
+      "start": 1957919,
+      "end": 1989097,
+      "art": "../一二布布/035-一二-收保护费.gif",
+      "source": "微博 · 小也子yier · 2024-12-18",
+      "url": "https://www.sina.cn/media/7761917199"
+    },
+    {
+      "id": "Q12",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "小懒猪，你醒啦！",
+      "scene": "早安",
+      "transcription": "微博配文",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q12-布布-小懒猪你醒啦.wav",
+      "samples": 35549,
+      "start": 1995697,
+      "end": 2031246,
+      "art": "../一二布布第四辑/371-布布-迎着太阳起床.webp",
+      "source": "微博 · 小也子yier · 2024-09-08",
+      "url": "https://www.sina.cn/media/7761917199"
+    },
+    {
+      "id": "Q13",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "布布，你给我小心点喔！",
+      "scene": "警告",
+      "transcription": "微博配文",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q13-一二-布布你给我小心点喔.wav",
+      "samples": 48637,
+      "start": 2037846,
+      "end": 2086483,
+      "art": "../一二布布第二辑/133-双人-玩具锤敲敲.webp",
+      "source": "微博 · 小也子yier · 2024-11-24",
+      "url": "https://www.sina.cn/media/7761917199"
+    },
+    {
+      "id": "Q14",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "一二宝，起床啦！",
+      "scene": "早安",
+      "transcription": "合集标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q14-布布-一二宝起床啦.wav",
+      "samples": 35069,
+      "start": 2093083,
+      "end": 2128152,
+      "art": "../一二布布第四辑/371-布布-迎着太阳起床.webp",
+      "source": "哔哩哔哩 · 布布一二小剧场 · 合集目录",
+      "url": "https://www.bilibili.com/video/BV1VF4m1T72t/"
+    },
+    {
+      "id": "Q15",
+      "kind": "合成试配",
+      "role": "一二",
+      "text": "嘘，不要打扰香布布睡觉哦！",
+      "scene": "晚安",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q15-一二-嘘不要打扰香布布睡觉哦.wav",
+      "samples": 66930,
+      "start": 2134752,
+      "end": 2201682,
+      "art": "../一二布布第五辑/438-双人-抱着哄睡.webp",
+      "source": "A077-嘘～不要打扰香布布睡觉哦",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A077-%E5%98%98%EF%BD%9E%E4%B8%8D%E8%A6%81%E6%89%93%E6%89%B0%E9%A6%99%E5%B8%83%E5%B8%83%E7%9D%A1%E8%A7%89%E5%93%A6.mp3"
+    },
+    {
+      "id": "Q16",
+      "kind": "合成试配",
+      "role": "布布",
+      "text": "还得是我的小棉袄！",
+      "scene": "宠溺",
+      "transcription": "素材标题",
+      "note": "取自公开标题或配文，角色为试配安排。",
+      "wav": "合成试配/Q16-布布-还得是我的小棉袄.wav",
+      "samples": 40633,
+      "start": 2208282,
+      "end": 2248915,
+      "art": "../一二布布第五辑/435-双人-背后抱住一二.webp",
+      "source": "A070-还得是我的小棉袄",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A070-%E8%BF%98%E5%BE%97%E6%98%AF%E6%88%91%E7%9A%84%E5%B0%8F%E6%A3%89%E8%A2%84.mp3"
+    }
+  ]
+}</script>
+<script>
+const $ = selector => document.querySelector(selector)
+const {clips,sampleRate} = JSON.parse($('#catalog').textContent)
+const audio = $('audio')
+let selected, visible, role = '', continuous = false, noticeTimer
+// Chrome may navigate to local files even when a download attribute is present.
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[download],footer a')) {
+    link.removeAttribute('download')
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = '新标签打开，可在浏览器中另存'
+  }
+  $('#download').textContent = '打开单句 ↗'
+  $('.files').setAttribute('aria-label','在新标签中打开素材文件')
+}
+function notice(text) {
+  $('#notice').textContent = text
+  clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => $('#notice').textContent = '', 2600)
+}
+const badge = name => 'badge ' + (name === '一二' ? 'y' : name === '双人' ? 'duo' : '')
+function update() {
+  for (const el of $('#list').children) {
+    const active = selected.id === el.dataset.id
+    el.setAttribute('aria-current', active)
+    el.querySelector('.play').textContent = active && !audio.paused ? 'Ⅱ' : '▶'
+  }
+  $('#listen').textContent = continuous ? '■ 停止连听' : '▶ 连听筛选结果'
+}
+function select(item, play = false) {
+  if (item !== selected) {
+    selected = item
+    audio.src = item.wav
+    $('#speaker').textContent = item.role
+    $('#speaker').className = badge(item.role)
+    $('#category').textContent = [item.id,item.kind,item.scene].join(' · ')
+    $('#phrase').textContent = item.text
+    $('#download').href = item.wav
+    $('#image').src = $('#art').href = item.art
+    $('#image').alt = $('#art').textContent = item.art.split('/').pop().replace(/\.[^.]+$/,'')
+    $('#source').href = item.url
+    $('#source').textContent = item.source
+    $('#label').textContent = item.transcription
+    const times = item.sourceMs ? '原文件 ' + item.sourceMs.map(t => (t/1000).toFixed(3)).join('–') + ' 秒。' : ''
+    $('#detail').textContent = times + item.note
+    $('#copy').textContent = item.role === '双人' ? '复制拟声' : '复制台词'
+  }
+  if (play) audio.play().catch(e => {
+    if (e.name === 'AbortError') return
+    continuous = false
+    update()
+    notice('无法播放，请检查单句文件是否在原目录。')
+  })
+  update()
+}
+function stop() {
+  continuous = false
+  audio.pause()
+  update()
+}
+function render() {
+  if (selected) stop()
+  const terms = $('#query').value.trim().toLowerCase().split(/\s+/)
+  const kind = $('#kind').value
+  visible = clips.filter(item => {
+    const search = [item.id,item.role,item.scene,item.text,item.transcription,item.art.split('/').pop()].join(' ').toLowerCase()
+    return (!role || item.role === role) && (!kind || item.kind === kind) && terms.every(t => search.includes(t))
+  })
+  $('#list').replaceChildren()
+  $('#count').textContent = visible.length + ' / ' + clips.length + ' 条'
+  $('#empty').hidden = !!visible.length
+  $('#list').hidden = !visible.length
+  $('#player').hidden = !visible.length
+  $('#listen').disabled = !visible.length
+  for (const item of visible) {
+    const el = document.createElement('button')
+    el.className = 'record'
+    el.dataset.id = item.id
+    el.innerHTML = '<span class="play" aria-hidden="true"></span><span class="badge"></span><span class="line"><span></span><small></small></span><span class="dur"></span>'
+    el.querySelector('.badge').className = badge(item.role)
+    el.querySelector('.badge').textContent = item.role
+    el.querySelector('.line span').textContent = item.text
+    el.querySelector('small').textContent = [item.id,item.kind,item.scene].join(' · ')
+    el.querySelector('.dur').textContent = (item.samples/sampleRate).toFixed(2) + 's'
+    el.onclick = () => {
+      if (selected === item && !audio.paused) return stop()
+      continuous = false
+      select(item,true)
+    }
+    $('#list').append(el)
+  }
+  if (visible.length) select(visible.includes(selected) ? selected : visible[0])
+}
+$('#query').oninput = $('#kind').onchange = render
+for (const button of document.querySelectorAll('[data-role]')) {
+  button.onclick = () => {
+    role = button.dataset.role
+    for (const el of document.querySelectorAll('[data-role]')) el.setAttribute('aria-pressed', el === button)
+    render()
+  }
+}
+$('#clear').onclick = () => {
+  $('#query').value = $('#kind').value = ''
+  $('[data-role=""]').click()
+}
+$('#listen').onclick = () => {
+  if (continuous) return stop()
+  continuous = true
+  if (visible[0] === selected) audio.currentTime = 0
+  select(visible[0],true)
+}
+audio.onplay = audio.onpause = update
+audio.onended = () => {
+  const next = visible[visible.indexOf(selected)+1]
+  if (continuous && next) select(next,true)
+  else stop()
+}
+$('#copy').onclick = async () => {
+  const line = selected.role === '双人' ? selected.text : selected.role + '：' + selected.text
+  try {
+    await navigator.clipboard.writeText(line)
+    notice('已复制　' + line)
+  } catch {
+    window.prompt('请手动复制台词',line)
+  }
+}
+render()
+</script>
+</body>
+</html>
