@@ -53,3 +53,16 @@ test('长台词优先按完整句子切分，连续无标点时均匀分段', ()
     assert.ok(chunks.every((s) => s.length <= 38 && (length < 12 || s.length >= 12)));
   }
 });
+
+test('没有标点的长句尽量不从两个角色的名字中间切开', () => {
+  for (const name of ['一二', '布布']) {
+    for (let size = 39; size <= 120; size++) {
+      const at = Math.ceil(size / Math.ceil(size / 38));
+      const line = '啊'.repeat(at - 1) + name + '呀'.repeat(size - at - 1);
+      const chunks = speechText(line);
+      assert.ok(chunks.some(s => s.includes(name)));
+      assert.equal(chunks.join(''), line);
+      assert.ok(chunks.every(s => s.length >= 12 && s.length <= 38));
+    }
+  }
+});

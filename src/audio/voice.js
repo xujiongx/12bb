@@ -7,6 +7,18 @@ const db = (power) => 10 * Math.log10(Math.max(1e-12, power));
 const gainFor = (decibels) => 10 ** (decibels / 20);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
+// Sibilants have many large differences in a row. Only flag a jump that stands
+// out against its neighbours, excluding the impulse and its immediate return.
+export function isolatedClick(x, i, threshold = 0.25) {
+  const ms = rate / 1000;
+  const delta = Math.abs(x[i] - x[i - 1]);
+  if (delta < threshold) return false;
+  for (let j = Math.max(1, i - ms); j <= Math.min(x.length - 1, i + ms); j++) {
+    if (Math.abs(i - j) > 2 && Math.abs(x[j] - x[j - 1]) * 4 >= delta) return false;
+  }
+  return true;
+}
+
 function fadeOut(samples, end, length) {
   const span = Math.max(1, length - 1);
   for (let i = 0; i < length; i++) {
@@ -204,12 +216,13 @@ export function finishVoice(input, who) {
 
 // Work on one synthesized segment only. Deliberate gaps between rows, demo
 // timings, and low-level consonants at either end of a pause are untouched.
-export function shortenPauses(samples, punctuated) {
+export function shortenPauses(samples, punctuated, openingBubu = false, speed = 1) {
   if (samples.length < rate * 0.38) return samples;
   const frames = powerFrames(samples);
   const threshold = (frames.reduce((sum, p) => sum + p, 0) / frames.length) * 0.0005;
-  const keep = punctuated ? 72 : 44; // 360 / 220 ms
-  const max = punctuated ? 100 : 76;
+  // A comma after 布布 must not grant a full clause break between its syllables.
+  // Only consider the first gap after a single short burst of speech.
+  const onset = frames.findIndex(p => p >= threshold);
   const blend = 2 * hop;
   let output, read = 0, written = 0;
   for (let i = 0; i < frames.length;) {
@@ -219,7 +232,13 @@ export function shortenPauses(samples, punctuated) {
     }
     const start = i;
     while (i < frames.length && frames[i] < threshold) i++;
-    if (!start || i === frames.length || i - start <= max) continue;
+    if (!start || i === frames.length) continue;
+    const duration = (start - onset) * 5 * speed;
+    const withinName = openingBubu && duration >= 90 && duration <= 300;
+    if (i - start >= 5) openingBubu = false;
+    const max = withinName ? 36 : punctuated ? 100 : 76;
+    const keep = withinName ? 16 : punctuated ? 72 : 44; // 80 / 360 / 220 ms
+    if (i - start <= max) continue;
     output ??= new Float32Array(samples.length);
     const left = (start + keep / 2) * hop;
     const right = (i - keep / 2) * hop;

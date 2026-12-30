@@ -169,3 +169,56 @@ test('只压缩多个超长句内空白，保留首尾和弱音，拼接无突�
   assert.equal(shortenPauses(input, false), input);
   assert.equal(shortenPauses(new Float32Array(), false).length, 0);
 });
+
+test('布布开头的长空白收至 80 毫秒，两个字之后的逗号及其他称呼不变', async () => {
+  const ms = rate / 1000;
+  const input = new Float32Array(1630 * ms);
+  input.set(sine(0.22), 40 * ms);
+  input.set(sine(0.25), 670 * ms);
+  input.set(sine(0.42), 1150 * ms);
+  const render = line => synthesize(line, 'custom', 1, clean(), '你好呀。', async () => input);
+  const result = await render('布布，你好！');
+  assert.equal(result.length, input.length - 330 * ms);
+  assert.deepEqual(result.slice(0, 300 * ms), input.slice(0, 300 * ms));
+  assert.deepEqual(result.slice(340 * ms), input.slice(670 * ms));
+  assert.deepEqual(await render('布，布，你好！'), input);
+  assert.deepEqual(await render('宝宝，你好！'), input);
+  const normal = new Float32Array(1200 * ms);
+  normal.set(sine(0.45), 40 * ms);
+  normal.set(sine(0.4), 715 * ms);
+  assert.equal(shortenPauses(normal, true, true), normal);
+  const separate = normal.slice();
+  separate.fill(0, 145 * ms, 190 * ms);
+  assert.equal(shortenPauses(separate, true, true, 0.6), separate);
+});
+
+test('孤立爆点和持续强嘶声会触发重选，短促辅音可正常通过', async () => {
+  const click = clean();
+  click[rate / 4] = 0.85;
+  const noise = hiss().map(v => 15 * v);
+  const withNoise = duration => {
+    const x = clean();
+    x.set(noise.subarray(0, duration * rate), rate / 4);
+    return x;
+  };
+  assert.equal(assessSpeech(click, 4, 1), Infinity);
+  assert.equal(assessSpeech(withNoise(0.05), 4, 1), 0);
+  for (const take of [click, withNoise(0.175)]) {
+    let attempts = 0;
+    const result = await synthesize('说声晚安', 'custom', 1, clean(), '你好呀。',
+      async () => ++attempts === 1 ? take : clean());
+    assert.equal(attempts, 2);
+    assert.deepEqual(result, clean().slice(0, 0.86 * rate));
+  }
+});
+
+test('弱电平的持续尖音提示重选，短音与低声尾韵仍保留', () => {
+  const withTone = (duration, hz) => {
+    const samples = clean();
+    samples.set(sine(duration, hz, 0.01), rate / 4);
+    return samples;
+  };
+  assert.ok(assessSpeech(withTone(0.2, 1680), 4, 1) >= 1);
+  assert.equal(assessSpeech(withTone(0.075, 1680), 4, 1), 0);
+  assert.equal(assessSpeech(withTone(0.2, 350), 4, 1), 0);
+});

@@ -1,5 +1,5 @@
 import { resample } from './pitch.js';
-import { preparePrompt, trimMargins, shortenPauses } from './voice.js';
+import { preparePrompt, trimMargins, shortenPauses, isolatedClick } from './voice.js';
 import { rate } from './wav.js';
 
 // The sentence boundaries apply only to the two shipped recordings. Check PCM
@@ -49,13 +49,34 @@ export function modelSpeed(text, prompt, speed, retry) {
   return (seconds + natural) / (seconds + spoken / speed + margin);
 }
 
+// Look for a narrow, high tone in a quiet gap, such as the 1.7 kHz ring
+// in Q03. A slow vowel also correlates at short lags, but stays positive
+// at half the period. Only use this signal to prefer a cleaner take.
+function quietTone(samples, start, end, energy) {
+  for (let period = 6; period <= 20; period++) {
+    let cycle = 0, half = 0;
+    for (let j = start + period; j < end; j++) {
+      cycle += samples[j] * samples[j - period];
+      half += samples[j] * samples[j - Math.round(period / 2)];
+    }
+    if (cycle > energy * 0.5 && half < -energy * 0.25) return true;
+  }
+  return false;
+}
+
 // Check for pitch periodicity over 25 ms frames. Ignore quiet frames, and don't
 // judge isolated fricatives as noise. A failed short decode can be all hiss.
 export function assessSpeech(samples, letters, speed, lowRegister = false) {
   const frame = rate / 40;
   const power = samples.reduce((sum, s) => sum + s * s, 0) / samples.length;
   if (!(power > 1e-8)) return Infinity;
-  let active = 0, voiced = 0, rough = 0, longest = 0;
+  // Judge a raw take relative to its own level, before gain and limiting.
+  const threshold = Math.max(0.08, 2 * Math.sqrt(power));
+  for (let i = 1; i < samples.length; i++) {
+    if (isolatedClick(samples, i, threshold)) return Infinity;
+  }
+  let active = 0, voiced = 0, rough = 0, hiss = 0, ringing = 0;
+  let retry = false;
   for (let i = 0; i + frame <= samples.length; i += frame) {
     let energy = 0, delta = 0;
     for (let j = i; j < i + frame; j++) {
@@ -63,9 +84,13 @@ export function assessSpeech(samples, letters, speed, lowRegister = false) {
       if (j > i) delta += (samples[j] - samples[j - 1]) ** 2;
     }
     if (energy < power * frame * 0.05) {
-      rough = 0;
+      const tone = energy > power * frame * 0.001 && quietTone(samples, i, i + frame, energy);
+      ringing = tone ? ringing + 1 : 0;
+      if (ringing >= 6) retry = true;
+      rough = hiss = 0;
       continue;
     }
+    ringing = 0;
     active++;
     let periodic = false;
     if (delta > 0.0002 * energy && delta < 0.6 * energy) {
@@ -83,14 +108,17 @@ export function assessSpeech(samples, letters, speed, lowRegister = false) {
     }
     if (periodic) voiced++;
     rough = periodic ? 0 : rough + 1;
-    longest = Math.max(longest, rough);
+    // A sustained loud wash of high frequencies merits another take. Do not
+    // remove consonants or discard a whole sentence on this evidence alone.
+    hiss = delta > energy && energy > power * frame * 0.5 ? hiss + 1 : 0;
+    if (rough >= 10 || hiss >= 6) retry = true;
   }
   if (voiced < Math.max(3, letters * 1.5 / speed) || voiced < active * 0.28) return Infinity;
   const tail = samples.subarray(-rate / 100);
   const tailPower = tail.reduce((sum, s) => sum + s * s, 0) / tail.length;
   // A strong final 10 ms before the output fade can indicate an unfinished vowel.
   if (tailPower > power * 3) return Infinity;
-  return tailPower / power + (longest >= 10 ? 1 : 0) + (voiced < active * 0.52 ? 1 : 0);
+  return tailPower / power + (retry ? 1 : 0) + (voiced < active * 0.52 ? 1 : 0);
 }
 
 export async function synthesize(text, who, speed, input, transcript, generate) {
@@ -128,5 +156,5 @@ export async function synthesize(text, who, speed, input, transcript, generate) 
     if (score < 0.16) break;
   }
   if (!best) throw Error('台词「' + text.slice(0, 16) + '」未能生成清晰人声，请重试或改写这一句。');
-  return shortenPauses(best, /[，。！？]/.test(line.slice(0, -1)));
+  return shortenPauses(best, /[，。！？]/.test(line.slice(0, -1)), line.startsWith('布布'), speed);
 }

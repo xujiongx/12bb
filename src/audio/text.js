@@ -96,8 +96,10 @@ export function speechText(raw) {
         limit.lastIndexOf('？'),
       );
       const boundary = pause === -1 ? limit.lastIndexOf('，') : pause;
-      const cut =
+      let cut =
         boundary === -1 ? Math.ceil(text.length / Math.ceil(text.length / 38)) : 12 + boundary;
+      // 无标点长句的均分位置可能落在名字中间，避免两次推理拆开称呼。
+      if (['布布', '一二'].includes(text.slice(cut - 1, cut + 1))) cut--;
       chunks.push(text.slice(0, cut));
       text = text.slice(cut);
     }

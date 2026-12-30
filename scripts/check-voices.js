@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { isolatedClick } from '../src/audio/voice.js';
 import { decodeWav, rate } from '../src/audio/wav.js';
 
 const ms = rate / 1000;
@@ -13,17 +14,6 @@ function rms(x, start, end) {
   let energy = 0;
   for (let i = start; i < end; i++) energy += x[i] ** 2;
   return Math.sqrt(energy / (end - start));
-}
-
-// Sibilants have many large differences in a row. Only flag a jump that stands
-// out against its neighbours, excluding the impulse and its immediate return.
-function isolated(x, i) {
-  const delta = Math.abs(x[i] - x[i - 1]);
-  if (delta < 0.25) return false;
-  for (let j = Math.max(1, i - ms); j <= Math.min(x.length - 1, i + ms); j++) {
-    if (Math.abs(i - j) > 2 && Math.abs(x[j] - x[j - 1]) * 4 >= delta) return false;
-  }
-  return true;
 }
 
 // Search for a duplicated 5–200 ms buffer at any alignment. The last position
@@ -62,7 +52,7 @@ export function checkVoice(x) {
       if (full < 0) full = i;
       if (clipped < 0 && x[i] === x[i - 1] && x[i] === x[i - 2]) clipped = i - 2;
     }
-    if (i && jump < 0 && isolated(x, i)) jump = i;
+    if (i && jump < 0 && isolatedClick(x, i)) jump = i;
     if (x[i] === 0) zero++;
     else {
       // Faded line breaks lack loud samples on both sides of the zero run.
