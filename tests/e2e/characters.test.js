@@ -31,6 +31,13 @@ test('离线角色库可换人、编辑、保存、迁移、删除并在独立�
     });
     await page.goto(home);
     await page.waitForFunction(() => !!window.workspace);
+    const library = await page.locator('#open-characters').boundingBox();
+    const shuffle = await page.locator('#shuffle').boundingBox();
+    const heading = await page.locator('#panel .panel-heading').boundingBox();
+    assert.equal(library.y, shuffle.y);
+    assert.equal(library.height, shuffle.height);
+    assert.equal(Math.round(shuffle.x - library.x - library.width), 8);
+    assert.ok(Math.abs(shuffle.x + shuffle.width - heading.x - heading.width) < 1);
     return page;
   }
   const p = await open(1300);

@@ -26,7 +26,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  #panel .panel-heading {
+    align-items: stretch;
+    gap: 8px;
+  }
   #open-characters {
+    margin-inline-start: auto;
     padding: 8px 10px;
     background: #ffede1;
     color: #a03b22;
@@ -276,9 +281,6 @@
     font-size: 12px;
   }
   @media (max-width: 900px) {
-    #panel .panel-heading {
-      gap: 8px;
-    }
     #panel #shuffle span:last-child {
       display: none;
     }
