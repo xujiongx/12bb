@@ -2,1206 +2,6 @@
   "sampleRate": 24000,
   "clips": [
     {
-      "id": "P01",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "熊家害羞呀！",
-      "scene": "害羞",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P01-一二-熊家害羞呀.wav",
-      "samples": 40009,
-      "start": 0,
-      "end": 40009,
-      "art": "../一二布布/023-一二-害羞.gif",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        28705,
-        30282
-      ]
-    },
-    {
-      "id": "P02",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "一二宝别怕，布哥马上来接宝宝。",
-      "scene": "安慰",
-      "transcription": "对白听写",
-      "note": "已提取人声。布哥按角色称呼标注，自动回读也作顾哥。",
-      "wav": "公开剪辑/P02-布布-一二宝别怕布哥马上来接宝宝.wav",
-      "samples": 66241,
-      "start": 46609,
-      "end": 112850,
-      "art": "../一二布布第二辑/119-双人-布布背着一二跑.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        14545,
-        17215
-      ]
-    },
-    {
-      "id": "P03",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "熊家说的就是熊熊语啊！",
-      "scene": "辩解",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P03-一二-熊家说的就是熊熊语啊.wav",
-      "samples": 54000,
-      "start": 119450,
-      "end": 173450,
-      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        6250,
-        8410
-      ]
-    },
-    {
-      "id": "P04",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "好好说熊话啊，宝宝。",
-      "scene": "提醒",
-      "transcription": "对白听写",
-      "note": "已提取人声。末尾称呼按上下文记为宝宝。",
-      "wav": "公开剪辑/P04-布布-好好说熊话啊宝宝.wav",
-      "samples": 42480,
-      "start": 180050,
-      "end": 222530,
-      "art": "../一二布布第四辑/377-布布-拿笔讲解.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        4560,
-        6240
-      ]
-    },
-    {
-      "id": "P05",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哎呀，你不要说嘛，不要说。",
-      "scene": "撒娇",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P05-一二-哎呀你不要说嘛不要说.wav",
-      "samples": 55801,
-      "start": 229130,
-      "end": 284931,
-      "art": "../一二布布/036-一二-离家出走.webp",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        17165,
-        19400
-      ]
-    },
-    {
-      "id": "P06",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "宝宝，你在说什么呢？",
-      "scene": "疑问",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P06-布布-宝宝你在说什么呢.wav",
-      "samples": 39240,
-      "start": 291531,
-      "end": 330771,
-      "art": "../一二布布第三辑/291-布布-抱着胡萝卜发问.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        1155,
-        2700
-      ]
-    },
-    {
-      "id": "P07",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "布布，我的小布布。",
-      "scene": "呼唤",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P07-一二-布布我的小布布.wav",
-      "samples": 60000,
-      "start": 337371,
-      "end": 397371,
-      "art": "../一二布布/021-一二-抱着布布玩偶想你.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        0,
-        2410
-      ]
-    },
-    {
-      "id": "P08",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "一二宝，布哥来啦！",
-      "scene": "赶来",
-      "transcription": "对白听写",
-      "note": "已提取人声。一二宝、布哥按角色称呼标注。",
-      "wav": "公开剪辑/P08-布布-一二宝布哥来啦.wav",
-      "samples": 36601,
-      "start": 403971,
-      "end": 440572,
-      "art": "../一二布布第二辑/172-布布-兔子装冲呀.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        18640,
-        20075
-      ]
-    },
-    {
-      "id": "P09",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "臭布布难道听不懂吗？",
-      "scene": "反问",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P09-一二-臭布布难道听不懂吗.wav",
-      "samples": 47400,
-      "start": 447172,
-      "end": 494572,
-      "art": "../一二布布第四辑/350-一二-青蛙帽问号脸.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        8415,
-        10300
-      ]
-    },
-    {
-      "id": "P10",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "哪只熊听得懂啊？",
-      "scene": "吐槽",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P10-布布-哪只熊听得懂啊.wav",
-      "samples": 34080,
-      "start": 501172,
-      "end": 535252,
-      "art": "../一二布布/080-布布-眨眼发呆.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        11220,
-        12550
-      ]
-    },
-    {
-      "id": "P11",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "熊家走不了路啦。",
-      "scene": "委屈",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P11-一二-熊家走不了路啦.wav",
-      "samples": 41040,
-      "start": 541852,
-      "end": 582892,
-      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        20950,
-        22570
-      ]
-    },
-    {
-      "id": "P12",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "好可怜的宝宝。",
-      "scene": "心疼",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P12-布布-好可怜的宝宝.wav",
-      "samples": 29760,
-      "start": 589492,
-      "end": 619252,
-      "art": "../一二布布/009-双人-布布照顾一二.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        22580,
-        23730
-      ]
-    },
-    {
-      "id": "P13",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哼，臭布布，胆子肥嘟嘟的！",
-      "scene": "佯怒",
-      "transcription": "对白听写",
-      "note": "已提取人声。肥字按来源标题记，自动回读也作贼。",
-      "wav": "公开剪辑/P13-一二-哼臭布布胆子肥嘟嘟的.wav",
-      "samples": 61776,
-      "start": 625852,
-      "end": 687628,
-      "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
-      "source": "A076-R01-布布布布，胆子肥嘟嘟的香布布！🚽🚽🚽-12.400-14.884",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A076-R01-%E5%B8%83%E5%B8%83%E5%B8%83%E5%B8%83%EF%BC%8C%E8%83%86%E5%AD%90%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E9%A6%99%E5%B8%83%E5%B8%83%EF%BC%81%F0%9F%9A%BD%F0%9F%9A%BD%F0%9F%9A%BD-12.400-14.884.mp3",
-      "sourceMs": [
-        0,
-        2484
-      ]
-    },
-    {
-      "id": "P14",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "这才是熊熊语。",
-      "scene": "得意",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P14-布布-这才是熊熊语.wav",
-      "samples": 34920,
-      "start": 694228,
-      "end": 729148,
-      "art": "../一二布布/074-布布-快夸我可爱.gif",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        19500,
-        20865
-      ]
-    },
-    {
-      "id": "P15",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "那如果有呢？",
-      "scene": "追问",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P15-一二-那如果有呢.wav",
-      "samples": 29112,
-      "start": 735748,
-      "end": 764860,
-      "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
-      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
-      "sourceMs": [
-        26410,
-        27533
-      ]
-    },
-    {
-      "id": "P16",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "那我还要和你在一起。",
-      "scene": "相伴",
-      "transcription": "对白听写",
-      "note": "已提取人声，角色按对白语境标注。",
-      "wav": "公开剪辑/P16-布布-那我还要和你在一起.wav",
-      "samples": 50521,
-      "start": 771460,
-      "end": 821981,
-      "art": "../一二布布第二辑/107-双人-草地看流星.webp",
-      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
-      "sourceMs": [
-        28705,
-        30720
-      ]
-    },
-    {
-      "id": "P17",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "臭臭的。",
-      "scene": "嫌弃",
-      "transcription": "对白听写",
-      "note": "角色按对白语境推定。",
-      "wav": "公开剪辑/P17-一二-臭臭的.wav",
-      "samples": 23760,
-      "start": 828581,
-      "end": 852341,
-      "art": "../一二布布/033-一二-哼转过身.gif",
-      "source": "A041-R02-浑身臭臭的布布-6.040-6.940",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A041-R02-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83-6.040-6.940.mp3",
-      "sourceMs": [
-        0,
-        900
-      ]
-    },
-    {
-      "id": "P18",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "嗯。",
-      "scene": "回应",
-      "transcription": "拟声标记",
-      "note": "按声音近似标注，重复次数以音频为准。",
-      "wav": "公开剪辑/P18-布布-嗯.wav",
-      "samples": 24720,
-      "start": 858941,
-      "end": 883661,
-      "art": "../一二布布第四辑/392-布布-给你点赞.webp",
-      "source": "A013-R04-盘点布布的可爱小声音～-2.680-3.620",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A013-R04-%E7%9B%98%E7%82%B9%E5%B8%83%E5%B8%83%E7%9A%84%E5%8F%AF%E7%88%B1%E5%B0%8F%E5%A3%B0%E9%9F%B3%EF%BD%9E-2.680-3.620.mp3",
-      "sourceMs": [
-        0,
-        940
-      ]
-    },
-    {
-      "id": "P19",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哇塞！",
-      "scene": "惊喜",
-      "transcription": "对白听写",
-      "note": "说话人按来源标题标注。",
-      "wav": "公开剪辑/P19-一二-哇塞.wav",
-      "samples": 28560,
-      "start": 890261,
-      "end": 918821,
-      "art": "../一二布布/032-一二-突然震惊.gif",
-      "source": "A018-R03-盘点一二宝的几种声音-2.940-4.040",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A018-R03-%E7%9B%98%E7%82%B9%E4%B8%80%E4%BA%8C%E5%AE%9D%E7%9A%84%E5%87%A0%E7%A7%8D%E5%A3%B0%E9%9F%B3-2.940-4.040.mp3",
-      "sourceMs": [
-        0,
-        1100
-      ]
-    },
-    {
-      "id": "P20",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "嗯嗯嗯嗯。",
-      "scene": "应声",
-      "transcription": "拟声标记",
-      "note": "按声音近似标注，重复次数以音频为准。",
-      "wav": "公开剪辑/P20-布布-嗯嗯嗯嗯.wav",
-      "samples": 31920,
-      "start": 925421,
-      "end": 957341,
-      "art": "../一二布布第二辑/175-布布-捧着一二玩偶.webp",
-      "source": "A012-R05-盘点臭布布经典声音-6.560-7.800",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E9%9F%B3%E6%95%88/A012-R05-%E7%9B%98%E7%82%B9%E8%87%AD%E5%B8%83%E5%B8%83%E7%BB%8F%E5%85%B8%E5%A3%B0%E9%9F%B3-6.560-7.800.mp3",
-      "sourceMs": [
-        0,
-        1240
-      ]
-    },
-    {
-      "id": "P21",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哼！",
-      "scene": "闹别扭",
-      "transcription": "拟声标记",
-      "note": "按声音近似标注，重复次数以音频为准。",
-      "wav": "公开剪辑/P21-一二-哼.wav",
-      "samples": 26761,
-      "start": 963941,
-      "end": 990702,
-      "art": "../一二布布/033-一二-哼转过身.gif",
-      "source": "A010-R03-盘点一二可爱的声音～-3.820-6.310",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A010-R03-%E7%9B%98%E7%82%B9%E4%B8%80%E4%BA%8C%E5%8F%AF%E7%88%B1%E7%9A%84%E5%A3%B0%E9%9F%B3%EF%BD%9E-3.820-6.310.mp3",
-      "sourceMs": [
-        365,
-        1390
-      ]
-    },
-    {
-      "id": "P22",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "嘿嘿嘿。",
-      "scene": "偷笑",
-      "transcription": "拟声标记",
-      "note": "按声音近似标注，重复次数以音频为准。",
-      "wav": "公开剪辑/P22-一二-嘿嘿嘿.wav",
-      "samples": 51120,
-      "start": 997302,
-      "end": 1048422,
-      "art": "../一二布布第二辑/159-一二-开心到开花.webp",
-      "source": "A010-R11-盘点一二可爱的声音～-21.600-23.640",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E4%BA%BA%E7%89%A9%E8%AF%AD%E8%A8%80/A010-R11-%E7%9B%98%E7%82%B9%E4%B8%80%E4%BA%8C%E5%8F%AF%E7%88%B1%E7%9A%84%E5%A3%B0%E9%9F%B3%EF%BD%9E-21.600-23.640.mp3",
-      "sourceMs": [
-        0,
-        2040
-      ]
-    },
-    {
-      "id": "P23",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哈哈哈哈！",
-      "scene": "大笑",
-      "transcription": "拟声标记",
-      "note": "按声音近似标注，重复次数以音频为准。",
-      "wav": "公开剪辑/P23-一二-哈哈哈哈.wav",
-      "samples": 42000,
-      "start": 1055022,
-      "end": 1097022,
-      "art": "../一二布布/026-一二-穿花衣大笑.webp",
-      "source": "A001-R01-一二自己笑-0.000-4.300",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E9%9F%B3%E6%95%88/A001-R01-%E4%B8%80%E4%BA%8C%E8%87%AA%E5%B7%B1%E7%AC%91-0.000-4.300.mp3",
-      "sourceMs": [
-        0,
-        1660
-      ]
-    },
-    {
-      "id": "P24",
-      "kind": "公开剪辑",
-      "role": "双人",
-      "text": "哈哈哈哈！",
-      "scene": "一起笑",
-      "transcription": "拟声标记",
-      "note": "按声音近似标注，重复次数以音频为准。",
-      "wav": "公开剪辑/P24-双人-哈哈哈哈.wav",
-      "samples": 82560,
-      "start": 1103622,
-      "end": 1186182,
-      "art": "../一二布布第二辑/102-双人-挽手蹦跳.webp",
-      "source": "A001-R02-一二布布一起笑-4.400-7.750",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E7%B2%BE%E5%89%AA/%E5%B7%B2%E7%A1%AE%E8%AE%A4%E5%8C%BA%E9%97%B4/%E9%9F%B3%E6%95%88/A001-R02-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E4%B8%80%E8%B5%B7%E7%AC%91-4.400-7.750.mp3",
-      "sourceMs": [
-        0,
-        3350
-      ]
-    },
-    {
-      "id": "P25",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "布布，布布！",
-      "scene": "急着喊人",
-      "transcription": "对白听写",
-      "note": "已提取人声。同音按前后接话记作布布。",
-      "wav": "公开剪辑/P25-一二-布布布布.wav",
-      "samples": 22320,
-      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        20105,
-        20945
-      ],
-      "start": 1192782,
-      "end": 1215102
-    },
-    {
-      "id": "P26",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "不愧是布布，熊家也来！",
-      "scene": "夸夸",
-      "transcription": "对白听写",
-      "note": "已提取人声。布布按角色名听写。",
-      "wav": "公开剪辑/P26-一二-不愧是布布熊家也来.wav",
-      "samples": 52441,
-      "art": "../一二布布第五辑/483-布布-眼里冒星星.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        20865,
-        22960
-      ],
-      "start": 1221702,
-      "end": 1274143
-    },
-    {
-      "id": "P27",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "你说我们上辈子也是这样在一起吗？",
-      "scene": "依恋",
-      "transcription": "对白听写",
-      "note": "已提取人声。“这样”也可能听作“站”。",
-      "wav": "公开剪辑/P27-一二-你说我们上辈子也是这样在一起吗.wav",
-      "samples": 84912,
-      "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
-      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
-      "sourceMs": [
-        217,
-        3665
-      ],
-      "start": 1280743,
-      "end": 1365655
-    },
-    {
-      "id": "P28",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "哪有什么上辈子？",
-      "scene": "接话",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P28-布布-哪有什么上辈子.wav",
-      "samples": 45817,
-      "art": "../一二布布第四辑/332-双人-面对面说话.webp",
-      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
-      "sourceMs": [
-        3731,
-        5550
-      ],
-      "start": 1372255,
-      "end": 1418072
-    },
-    {
-      "id": "P29",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "熊熊语不是这样说的。",
-      "scene": "纠正",
-      "transcription": "对白听写",
-      "note": "已提取人声。语字按上下文听写。",
-      "wav": "公开剪辑/P29-布布-熊熊语不是这样说的.wav",
-      "samples": 43680,
-      "art": "../一二布布第四辑/377-布布-拿笔讲解.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        15195,
-        16925
-      ],
-      "start": 1424672,
-      "end": 1468352
-    },
-    {
-      "id": "P30",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "那该怎么说？",
-      "scene": "追问",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P30-一二-那该怎么说.wav",
-      "samples": 28080,
-      "art": "../一二布布第四辑/350-一二-青蛙帽问号脸.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        16935,
-        18015
-      ],
-      "start": 1474952,
-      "end": 1503032
-    },
-    {
-      "id": "P31",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "你问屏幕前的小朋友们听得懂吗？",
-      "scene": "问观众",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P31-布布-你问屏幕前的小朋友们听得懂吗.wav",
-      "samples": 65520,
-      "art": "../一二布布第三辑/291-布布-抱着胡萝卜发问.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        12550,
-        15190
-      ],
-      "start": 1509632,
-      "end": 1575152
-    },
-    {
-      "id": "P32",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "啊哒嘎嘎嘎！",
-      "scene": "熊熊语",
-      "transcription": "拟声标记",
-      "note": "已提取人声。拟声，按节奏近似标注。",
-      "wav": "公开剪辑/P32-一二-啊哒嘎嘎嘎.wav",
-      "samples": 29760,
-      "art": "../一二布布第五辑/467-一二-调皮吐舌头.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        0,
-        1150
-      ],
-      "start": 1581752,
-      "end": 1611512
-    },
-    {
-      "id": "P33",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哒哒哒哒哒！",
-      "scene": "熊熊语",
-      "transcription": "拟声标记",
-      "note": "已提取人声。拟声，角色根据上下文推定。",
-      "wav": "公开剪辑/P33-一二-哒哒哒哒哒.wav",
-      "samples": 23760,
-      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
-      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
-      "sourceMs": [
-        10315,
-        11215
-      ],
-      "start": 1618112,
-      "end": 1641872
-    },
-    {
-      "id": "P34",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "你为什么不回我的消息？",
-      "scene": "等回复",
-      "transcription": "对白听写",
-      "note": "已提取人声。“为什么”也可能听作“有什么”。",
-      "wav": "公开剪辑/P34-一二-你为什么不回我的消息.wav",
-      "samples": 52681,
-      "art": "../一二布布第二辑/157-一二-等不到回复.webp",
-      "source": "A058-一二版“你的胆子真是肥嘟嘟的”",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A058-%E4%B8%80%E4%BA%8C%E7%89%88%E2%80%9C%E4%BD%A0%E7%9A%84%E8%83%86%E5%AD%90%E7%9C%9F%E6%98%AF%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E2%80%9D.mp3",
-      "sourceMs": [
-        2805,
-        4910
-      ],
-      "start": 1648472,
-      "end": 1701153
-    },
-    {
-      "id": "P35",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "哪来的头套呀？",
-      "scene": "好奇",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P35-布布-哪来的头套呀.wav",
-      "samples": 30889,
-      "art": "../一二布布第三辑/291-布布-抱着胡萝卜发问.webp",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        3322,
-        4519
-      ],
-      "start": 1707753,
-      "end": 1738642
-    },
-    {
-      "id": "P36",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "我装东西的。",
-      "scene": "解释",
-      "transcription": "对白听写",
-      "note": "已提取人声。“装”也可能听作“做”。",
-      "wav": "公开剪辑/P36-一二-我装东西的.wav",
-      "samples": 36600,
-      "art": "../一二布布第二辑/143-一二-小熊连帽装.webp",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        6330,
-        7765
-      ],
-      "start": 1745242,
-      "end": 1781842
-    },
-    {
-      "id": "P37",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "你以为你把脸遮住了，我就不知道你叫什么了嘛？",
-      "scene": "逗趣",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P37-布布-你以为你把脸遮住了我就不知道你叫什么了嘛.wav",
-      "samples": 84792,
-      "art": "../一二布布第二辑/135-双人-一二揪布布脸蛋.webp",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        12575,
-        16018
-      ],
-      "start": 1788442,
-      "end": 1873234
-    },
-    {
-      "id": "P38",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哦，不好吗？",
-      "scene": "反问",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P38-一二-哦不好吗.wav",
-      "samples": 29160,
-      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        25720,
-        26845
-      ],
-      "start": 1879834,
-      "end": 1908994
-    },
-    {
-      "id": "P39",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "说出去都知道了。",
-      "scene": "害羞",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P39-一二-说出去都知道了.wav",
-      "samples": 46080,
-      "art": "../一二布布第四辑/360-一二-躲在树后探头.webp",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
-      "sourceMs": [
-        26855,
-        28685
-      ],
-      "start": 1915594,
-      "end": 1961674
-    },
-    {
-      "id": "P40",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "哎哟！",
-      "scene": "吃痛",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P40-一二-哎哟.wav",
-      "samples": 16320,
-      "art": "../一二布布第二辑/158-一二-眼泪喷泉.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        2510,
-        3100
-      ],
-      "start": 1968274,
-      "end": 1984594
-    },
-    {
-      "id": "P41",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "这个角度最明显。",
-      "scene": "拍照",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P41-一二-这个角度最明显.wav",
-      "samples": 38401,
-      "art": "../一二布布第三辑/210-双人-拿手机给布布拍照.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        6705,
-        8215
-      ],
-      "start": 1991194,
-      "end": 2029595
-    },
-    {
-      "id": "P42",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "快发给布布看。",
-      "scene": "发消息",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P42-一二-快发给布布看.wav",
-      "samples": 34201,
-      "art": "../一二布布/049-一二-趴着玩手机.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        8220,
-        9555
-      ],
-      "start": 2036195,
-      "end": 2070396
-    },
-    {
-      "id": "P43",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "吃完就不痛了。",
-      "scene": "安慰",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P43-布布-吃完就不痛了.wav",
-      "samples": 31920,
-      "art": "../一二布布第五辑/499-布布-端蛋糕送一二.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
-      "sourceMs": [
-        25815,
-        27055
-      ],
-      "start": 2076996,
-      "end": 2108916
-    },
-    {
-      "id": "P44",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "我问问你，现在几点了？",
-      "scene": "催睡",
-      "transcription": "对白听写",
-      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
-      "wav": "公开剪辑/P44-布布-我问问你现在几点了.wav",
-      "samples": 43200,
-      "art": "../一二布布第二辑/188-布布-沙发刷手机.webp",
-      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
-      "sourceMs": [
-        0,
-        1710
-      ],
-      "start": 2115516,
-      "end": 2158716
-    },
-    {
-      "id": "P45",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "凌晨三点啊！",
-      "scene": "惊讶",
-      "transcription": "对白听写",
-      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
-      "wav": "公开剪辑/P45-布布-凌晨三点啊.wav",
-      "samples": 34560,
-      "art": "../一二布布第四辑/390-布布-吓出两个感叹号.webp",
-      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
-      "sourceMs": [
-        2155,
-        3505
-      ],
-      "start": 2165316,
-      "end": 2199876
-    },
-    {
-      "id": "P46",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "把手机给我关了！",
-      "scene": "催睡",
-      "transcription": "对白听写",
-      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
-      "wav": "公开剪辑/P46-布布-把手机给我关了.wav",
-      "samples": 30480,
-      "art": "../一二布布/085-布布-趴着玩手机.webp",
-      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
-      "sourceMs": [
-        7705,
-        8885
-      ],
-      "start": 2206476,
-      "end": 2236956
-    },
-    {
-      "id": "P47",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "把被子给我盖好！",
-      "scene": "催睡",
-      "transcription": "对白听写",
-      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。被子按睡前语境听写。",
-      "wav": "公开剪辑/P47-布布-把被子给我盖好.wav",
-      "samples": 31800,
-      "art": "../一二布布第五辑/420-双人-钻进被窝道晚安.webp",
-      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
-      "sourceMs": [
-        9215,
-        10450
-      ],
-      "start": 2243556,
-      "end": 2275356
-    },
-    {
-      "id": "P48",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "现在，马上！",
-      "scene": "催促",
-      "transcription": "对白听写",
-      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
-      "wav": "公开剪辑/P48-布布-现在马上.wav",
-      "samples": 35977,
-      "art": "../一二布布第四辑/377-布布-拿笔讲解.webp",
-      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
-      "sourceMs": [
-        12280,
-        13689
-      ],
-      "start": 2281956,
-      "end": 2317933
-    },
-    {
-      "id": "P49",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "这是布布的嘴巴。",
-      "scene": "调皮",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P49-一二-这是布布的嘴巴.wav",
-      "samples": 37344,
-      "art": "../一二布布第五辑/432-双人-布布亲脸颊.webp",
-      "source": "A041-浑身臭臭的布布",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
-      "sourceMs": [
-        519,
-        1985
-      ],
-      "start": 2324533,
-      "end": 2361877
-    },
-    {
-      "id": "P50",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "这是布布的小胳膊窝。",
-      "scene": "逗趣",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P50-一二-这是布布的小胳膊窝.wav",
-      "samples": 44640,
-      "art": "../一二布布第四辑/337-双人-一二俯身抱布布.webp",
-      "source": "A041-浑身臭臭的布布",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
-      "sourceMs": [
-        4190,
-        5960
-      ],
-      "start": 2368477,
-      "end": 2413117
-    },
-    {
-      "id": "P51",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "这是布布的小脚丫，臭臭的。",
-      "scene": "逗趣",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P51-一二-这是布布的小脚丫臭臭的.wav",
-      "samples": 68065,
-      "art": "../一二布布第二辑/171-布布-红围巾踢腿.webp",
-      "source": "A041-浑身臭臭的布布",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
-      "sourceMs": [
-        7950,
-        10696
-      ],
-      "start": 2419717,
-      "end": 2487782
-    },
-    {
-      "id": "P52",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "这是布布的小屁股，臭臭的。",
-      "scene": "逗趣",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P52-一二-这是布布的小屁股臭臭的.wav",
-      "samples": 62736,
-      "art": "../一二布布第五辑/467-一二-调皮吐舌头.webp",
-      "source": "A041-浑身臭臭的布布",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
-      "sourceMs": [
-        11756,
-        14280
-      ],
-      "start": 2494382,
-      "end": 2557118
-    },
-    {
-      "id": "P53",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "准备！",
-      "scene": "开场",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P53-一二-准备.wav",
-      "samples": 28273,
-      "art": "../一二布布第五辑/454-一二-举水枪叫阵.webp",
-      "source": "A069-一二催你穿秋裤！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
-      "sourceMs": [
-        285,
-        1373
-      ],
-      "start": 2563718,
-      "end": 2591991
-    },
-    {
-      "id": "P54",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "不然要变成一只冰冰猪。",
-      "scene": "提醒",
-      "transcription": "对白听写",
-      "note": "已提取人声。末字也可能听作“珠”。",
-      "wav": "公开剪辑/P54-一二-不然要变成一只冰冰猪.wav",
-      "samples": 71352,
-      "art": "../一二布布第四辑/348-一二-小猪装走路.webp",
-      "source": "A069-一二催你穿秋裤！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
-      "sourceMs": [
-        6707,
-        9590
-      ],
-      "start": 2598591,
-      "end": 2669943
-    },
-    {
-      "id": "P55",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "你要是不听话，不穿秋裤，",
-      "scene": "提醒",
-      "transcription": "对白听写",
-      "note": "已提取人声。未完句，下一句接 P56。",
-      "wav": "公开剪辑/P55-一二-你要是不听话不穿秋裤.wav",
-      "samples": 76320,
-      "art": "../一二布布第二辑/145-一二-红围巾踢腿.webp",
-      "source": "A069-一二催你穿秋裤！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
-      "sourceMs": [
-        9820,
-        12910
-      ],
-      "start": 2676543,
-      "end": 2752863
-    },
-    {
-      "id": "P56",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "我就要打你的小屁股！",
-      "scene": "佯怒",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P56-一二-我就要打你的小屁股.wav",
-      "samples": 57960,
-      "art": "../一二布布第五辑/427-双人-互相斗嘴扣分.webp",
-      "source": "A069-一二催你穿秋裤！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
-      "sourceMs": [
-        13015,
-        15340
-      ],
-      "start": 2759463,
-      "end": 2817423
-    },
-    {
-      "id": "P57",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "打完屁股还得穿秋裤。",
-      "scene": "叮嘱",
-      "transcription": "对白听写",
-      "note": "已提取人声。“打完”和“秋裤”按上下文听写。",
-      "wav": "公开剪辑/P57-一二-打完屁股还得穿秋裤.wav",
-      "samples": 54649,
-      "art": "../一二布布第二辑/143-一二-小熊连帽装.webp",
-      "source": "A069-一二催你穿秋裤！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
-      "sourceMs": [
-        16143,
-        18330
-      ],
-      "start": 2824023,
-      "end": 2878672
-    },
-    {
-      "id": "P58",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "谢谢！",
-      "scene": "道谢",
-      "transcription": "对白听写",
-      "note": "已提取人声。角色按对白语境标注。",
-      "wav": "公开剪辑/P58-一二-谢谢.wav",
-      "samples": 20640,
-      "art": "../一二布布/031-一二-捏脸鞠躬.gif",
-      "source": "A069-一二催你穿秋裤！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
-      "sourceMs": [
-        18661,
-        19431
-      ],
-      "start": 2885272,
-      "end": 2905912
-    },
-    {
-      "id": "P59",
-      "kind": "公开剪辑",
-      "role": "一二",
-      "text": "布布！",
-      "scene": "轻声喊人",
-      "transcription": "对白听写",
-      "note": "已提取人声。短促呼唤，慢放近似“布布”，按前后文听写。",
-      "wav": "公开剪辑/P59-一二-布布.wav",
-      "samples": 15001,
-      "art": "../一二布布第五辑/438-双人-抱着哄睡.webp",
-      "source": "A077-嘘～不要打扰香布布睡觉哦",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A077-%E5%98%98%EF%BD%9E%E4%B8%8D%E8%A6%81%E6%89%93%E6%89%B0%E9%A6%99%E5%B8%83%E5%B8%83%E7%9D%A1%E8%A7%89%E5%93%A6.mp3",
-      "sourceMs": [
-        200,
-        735
-      ],
-      "start": 2912512,
-      "end": 2927513
-    },
-    {
-      "id": "P60",
-      "kind": "公开剪辑",
-      "role": "布布",
-      "text": "对对对！",
-      "scene": "赞同",
-      "transcription": "对白听写",
-      "note": "已提取人声。慢放近似“对对对”，也可能是拟声。原片有其他说话人，角色待核。",
-      "wav": "公开剪辑/P60-布布-对对对.wav",
-      "samples": 17184,
-      "art": "../一二布布第二辑/175-布布-捧着一二玩偶.webp",
-      "source": "A130-布布看病，想娶两个媳妇",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A130-%E5%B8%83%E5%B8%83%E7%9C%8B%E7%97%85%EF%BC%8C%E6%83%B3%E5%A8%B6%E4%B8%A4%E4%B8%AA%E5%AA%B3%E5%A6%87.mp3",
-      "sourceMs": [
-        20679,
-        21305
-      ],
-      "start": 2934113,
-      "end": 2951297
-    },
-    {
       "id": "P61",
       "kind": "公开剪辑",
       "role": "一二",
@@ -1222,8 +22,6 @@
         95,
         1770
       ],
-      "start": 2957897,
-      "end": 3000257,
       "douyinStart": 0,
       "douyinEnd": 42360
     },
@@ -1248,8 +46,6 @@
         1770,
         3050
       ],
-      "start": 3006857,
-      "end": 3039737,
       "douyinStart": 48960,
       "douyinEnd": 81840
     },
@@ -1274,8 +70,6 @@
         3050,
         5490
       ],
-      "start": 3046337,
-      "end": 3107057,
       "douyinStart": 88440,
       "douyinEnd": 149160
     },
@@ -1300,8 +94,6 @@
         5490,
         8680
       ],
-      "start": 3113657,
-      "end": 3192377,
       "douyinStart": 155760,
       "douyinEnd": 234480
     },
@@ -1326,8 +118,6 @@
         7670,
         9690
       ],
-      "start": 3198977,
-      "end": 3249617,
       "douyinStart": 241080,
       "douyinEnd": 291720
     },
@@ -1352,8 +142,6 @@
         9895,
         11965
       ],
-      "start": 3256217,
-      "end": 3308057,
       "douyinStart": 298320,
       "douyinEnd": 350160
     },
@@ -1378,8 +166,6 @@
         11965,
         12830
       ],
-      "start": 3314657,
-      "end": 3337578,
       "douyinStart": 356760,
       "douyinEnd": 379681
     },
@@ -1404,8 +190,6 @@
         13035,
         15005
       ],
-      "start": 3344178,
-      "end": 3393618,
       "douyinStart": 386281,
       "douyinEnd": 435721
     },
@@ -1430,8 +214,6 @@
         970,
         3440
       ],
-      "start": 3400218,
-      "end": 3461658,
       "douyinStart": 442321,
       "douyinEnd": 503761
     },
@@ -1456,8 +238,6 @@
         3520,
         4240
       ],
-      "start": 3468258,
-      "end": 3487698,
       "douyinStart": 510361,
       "douyinEnd": 529801
     },
@@ -1482,8 +262,6 @@
         9060,
         10725
       ],
-      "start": 3494298,
-      "end": 3536418,
       "douyinStart": 536401,
       "douyinEnd": 578521
     },
@@ -1508,8 +286,6 @@
         11005,
         12295
       ],
-      "start": 3543018,
-      "end": 3576139,
       "douyinStart": 585121,
       "douyinEnd": 618242
     },
@@ -1534,8 +310,6 @@
         12755,
         14490
       ],
-      "start": 3582739,
-      "end": 3626539,
       "douyinStart": 624842,
       "douyinEnd": 668642
     },
@@ -1560,8 +334,6 @@
         90,
         3495
       ],
-      "start": 3633139,
-      "end": 3717020,
       "douyinStart": 675242,
       "douyinEnd": 759123
     },
@@ -1586,8 +358,6 @@
         4040,
         5415
       ],
-      "start": 3723620,
-      "end": 3758781,
       "douyinStart": 765723,
       "douyinEnd": 800884
     },
@@ -1612,8 +382,6 @@
         5550,
         6550
       ],
-      "start": 3765381,
-      "end": 3791541,
       "douyinStart": 807484,
       "douyinEnd": 833644
     },
@@ -1638,8 +406,6 @@
         6625,
         8065
       ],
-      "start": 3798141,
-      "end": 3834861,
       "douyinStart": 840244,
       "douyinEnd": 876964
     },
@@ -1664,8 +430,6 @@
         8515,
         10270
       ],
-      "start": 3841461,
-      "end": 3885741,
       "douyinStart": 883564,
       "douyinEnd": 927844
     },
@@ -1690,8 +454,6 @@
         10715,
         12180
       ],
-      "start": 3892341,
-      "end": 3929661,
       "douyinStart": 934444,
       "douyinEnd": 971764
     },
@@ -1716,8 +478,6 @@
         195,
         1580
       ],
-      "start": 3936261,
-      "end": 3971661,
       "douyinStart": 978364,
       "douyinEnd": 1013764
     },
@@ -1742,8 +502,6 @@
         2080,
         2765
       ],
-      "start": 3978261,
-      "end": 3996861,
       "douyinStart": 1020364,
       "douyinEnd": 1038964
     },
@@ -1768,8 +526,6 @@
         3265,
         5310
       ],
-      "start": 4003461,
-      "end": 4054702,
       "douyinStart": 1045564,
       "douyinEnd": 1096805
     },
@@ -1794,8 +550,6 @@
         6185,
         6895
       ],
-      "start": 4061302,
-      "end": 4080503,
       "douyinStart": 1103405,
       "douyinEnd": 1122606
     },
@@ -1820,8 +574,6 @@
         7055,
         9095
       ],
-      "start": 4087103,
-      "end": 4138223,
       "douyinStart": 1129206,
       "douyinEnd": 1180326
     },
@@ -1846,8 +598,6 @@
         745,
         2340
       ],
-      "start": 4144823,
-      "end": 4185264,
       "douyinStart": 1186926,
       "douyinEnd": 1227367
     },
@@ -1872,8 +622,6 @@
         2340,
         5300
       ],
-      "start": 4191864,
-      "end": 4265064,
       "douyinStart": 1233967,
       "douyinEnd": 1307167
     },
@@ -1898,8 +646,6 @@
         5360,
         6970
       ],
-      "start": 4271664,
-      "end": 4312464,
       "douyinStart": 1313767,
       "douyinEnd": 1354567
     },
@@ -1924,8 +670,6 @@
         6970,
         8030
       ],
-      "start": 4319064,
-      "end": 4346664,
       "douyinStart": 1361167,
       "douyinEnd": 1388767
     },
@@ -1950,8 +694,6 @@
         8030,
         10010
       ],
-      "start": 4353264,
-      "end": 4402944,
       "douyinStart": 1395367,
       "douyinEnd": 1445047
     },
@@ -1976,8 +718,6 @@
         220,
         1630
       ],
-      "start": 4409544,
-      "end": 4445544,
       "douyinStart": 1451647,
       "douyinEnd": 1487647
     },
@@ -2002,8 +742,6 @@
         1760,
         3580
       ],
-      "start": 4452144,
-      "end": 4497984,
       "douyinStart": 1494247,
       "douyinEnd": 1540087
     },
@@ -2028,8 +766,6 @@
         3580,
         4640
       ],
-      "start": 4504584,
-      "end": 4532184,
       "douyinStart": 1546687,
       "douyinEnd": 1574287
     },
@@ -2054,8 +790,6 @@
         5030,
         6660
       ],
-      "start": 4538784,
-      "end": 4580064,
       "douyinStart": 1580887,
       "douyinEnd": 1622167
     },
@@ -2080,8 +814,6 @@
         6685,
         8300
       ],
-      "start": 4586664,
-      "end": 4627585,
       "douyinStart": 1628767,
       "douyinEnd": 1669688
     },
@@ -2106,8 +838,6 @@
         8320,
         9420
       ],
-      "start": 4634185,
-      "end": 4662745,
       "douyinStart": 1676288,
       "douyinEnd": 1704848
     },
@@ -2132,8 +862,6 @@
         525,
         1225
       ],
-      "start": 4669345,
-      "end": 4688305,
       "douyinStart": 1711448,
       "douyinEnd": 1730408
     },
@@ -2158,8 +886,6 @@
         1230,
         2305
       ],
-      "start": 4694905,
-      "end": 4722865,
       "douyinStart": 1737008,
       "douyinEnd": 1764968
     },
@@ -2184,8 +910,6 @@
         2445,
         3170
       ],
-      "start": 4729465,
-      "end": 4749026,
       "douyinStart": 1771568,
       "douyinEnd": 1791129
     },
@@ -2210,8 +934,6 @@
         3475,
         5675
       ],
-      "start": 4755626,
-      "end": 4810586,
       "douyinStart": 1797729,
       "douyinEnd": 1852689
     },
@@ -2236,8 +958,6 @@
         6000,
         8080
       ],
-      "start": 4817186,
-      "end": 4869266,
       "douyinStart": 1859289,
       "douyinEnd": 1911369
     },
@@ -2262,8 +982,6 @@
         8405,
         10160
       ],
-      "start": 4875866,
-      "end": 4920147,
       "douyinStart": 1917969,
       "douyinEnd": 1962250
     },
@@ -2288,8 +1006,6 @@
         11410,
         14155
       ],
-      "start": 4926747,
-      "end": 4994788,
       "douyinStart": 1968850,
       "douyinEnd": 2036891
     },
@@ -2314,8 +1030,6 @@
         14345,
         16055
       ],
-      "start": 5001388,
-      "end": 5044589,
       "douyinStart": 2043491,
       "douyinEnd": 2086692
     },
@@ -2340,8 +1054,6 @@
         16540,
         18450
       ],
-      "start": 5051189,
-      "end": 5099189,
       "douyinStart": 2093292,
       "douyinEnd": 2141292
     },
@@ -2366,8 +1078,6 @@
         18730,
         21820
       ],
-      "start": 5105789,
-      "end": 5182109,
       "douyinStart": 2147892,
       "douyinEnd": 2224212
     },
@@ -2392,8 +1102,6 @@
         22135,
         24880
       ],
-      "start": 5188709,
-      "end": 5256749,
       "douyinStart": 2230812,
       "douyinEnd": 2298852
     },
@@ -2418,8 +1126,6 @@
         25215,
         26390
       ],
-      "start": 5263349,
-      "end": 5293709,
       "douyinStart": 2305452,
       "douyinEnd": 2335812
     },
@@ -2444,8 +1150,6 @@
         26785,
         30445
       ],
-      "start": 5300309,
-      "end": 5390309,
       "douyinStart": 2342412,
       "douyinEnd": 2432412
     },
@@ -2470,8 +1174,6 @@
         65,
         2480
       ],
-      "start": 5396909,
-      "end": 5457030,
       "douyinStart": 2439012,
       "douyinEnd": 2499133
     },
@@ -2496,8 +1198,6 @@
         2480,
         4230
       ],
-      "start": 5463630,
-      "end": 5507790,
       "douyinStart": 2505733,
       "douyinEnd": 2549893
     },
@@ -2522,8 +1222,6 @@
         4270,
         5720
       ],
-      "start": 5514390,
-      "end": 5551350,
       "douyinStart": 2556493,
       "douyinEnd": 2593453
     },
@@ -2548,8 +1246,6 @@
         5770,
         7425
       ],
-      "start": 5557950,
-      "end": 5599830,
       "douyinStart": 2600053,
       "douyinEnd": 2641933
     },
@@ -2574,8 +1270,6 @@
         7480,
         10005
       ],
-      "start": 5606430,
-      "end": 5669190,
       "douyinStart": 2648533,
       "douyinEnd": 2711293
     },
@@ -2600,8 +1294,6 @@
         185,
         4110
       ],
-      "start": 5675790,
-      "end": 5772151,
       "douyinStart": 2717893,
       "douyinEnd": 2814254
     },
@@ -2626,8 +1318,6 @@
         4110,
         5110
       ],
-      "start": 5778751,
-      "end": 5804911,
       "douyinStart": 2820854,
       "douyinEnd": 2847014
     },
@@ -2652,8 +1342,6 @@
         5110,
         6330
       ],
-      "start": 5811511,
-      "end": 5842951,
       "douyinStart": 2853614,
       "douyinEnd": 2885054
     },
@@ -2678,8 +1366,6 @@
         6390,
         8000
       ],
-      "start": 5849551,
-      "end": 5890351,
       "douyinStart": 2891654,
       "douyinEnd": 2932454
     },
@@ -2704,8 +1390,6 @@
         14610,
         16800
       ],
-      "start": 5896951,
-      "end": 5951671,
       "douyinStart": 2939054,
       "douyinEnd": 2993774
     },
@@ -2730,8 +1414,6 @@
         245,
         5050
       ],
-      "start": 5958271,
-      "end": 6075752,
       "douyinStart": 3000374,
       "douyinEnd": 3117855
     },
@@ -2756,8 +1438,6 @@
         5255,
         6400
       ],
-      "start": 6082352,
-      "end": 6111992,
       "douyinStart": 3124455,
       "douyinEnd": 3154095
     },
@@ -2782,8 +1462,6 @@
         6515,
         9410
       ],
-      "start": 6118592,
-      "end": 6190232,
       "douyinStart": 3160695,
       "douyinEnd": 3232335
     },
@@ -2808,8 +1486,6 @@
         0,
         2370
       ],
-      "start": 6196832,
-      "end": 6255872,
       "douyinStart": 3238935,
       "douyinEnd": 3297975
     },
@@ -2834,8 +1510,6 @@
         2410,
         4492
       ],
-      "start": 6262472,
-      "end": 6314600,
       "douyinStart": 3304575,
       "douyinEnd": 3356703
     },
@@ -2860,8 +1534,6 @@
         4492,
         6560
       ],
-      "start": 6321200,
-      "end": 6372993,
       "douyinStart": 3363303,
       "douyinEnd": 3415096
     },
@@ -2886,8 +1558,6 @@
         6560,
         7560
       ],
-      "start": 6379593,
-      "end": 6405753,
       "douyinStart": 3421696,
       "douyinEnd": 3447856
     },
@@ -2912,8 +1582,6 @@
         7595,
         9860
       ],
-      "start": 6412353,
-      "end": 6468873,
       "douyinStart": 3454456,
       "douyinEnd": 3510976
     },
@@ -2938,8 +1606,6 @@
         9860,
         11220
       ],
-      "start": 6475473,
-      "end": 6510273,
       "douyinStart": 3517576,
       "douyinEnd": 3552376
     },
@@ -2964,8 +1630,6 @@
         11260,
         13060
       ],
-      "start": 6516873,
-      "end": 6562233,
       "douyinStart": 3558976,
       "douyinEnd": 3604336
     },
@@ -2990,8 +1654,6 @@
         13060,
         14005
       ],
-      "start": 6568833,
-      "end": 6593673,
       "douyinStart": 3610936,
       "douyinEnd": 3635776
     },
@@ -3016,8 +1678,6 @@
         14005,
         15948
       ],
-      "start": 6600273,
-      "end": 6649066,
       "douyinStart": 3642376,
       "douyinEnd": 3691169
     },
@@ -3042,8 +1702,6 @@
         15948,
         16584
       ],
-      "start": 6655666,
-      "end": 6673090,
       "douyinStart": 3697769,
       "douyinEnd": 3715193
     },
@@ -3068,8 +1726,6 @@
         16584,
         18490
       ],
-      "start": 6679690,
-      "end": 6727595,
       "douyinStart": 3721793,
       "douyinEnd": 3769698
     },
@@ -3094,8 +1750,6 @@
         18490,
         19410
       ],
-      "start": 6734195,
-      "end": 6758435,
       "douyinStart": 3776298,
       "douyinEnd": 3800538
     },
@@ -3120,8 +1774,6 @@
         28240,
         29900
       ],
-      "start": 6765035,
-      "end": 6807035,
       "douyinStart": 3807138,
       "douyinEnd": 3849138
     },
@@ -3146,8 +1798,6 @@
         32120,
         33500
       ],
-      "start": 6813635,
-      "end": 6848915,
       "douyinStart": 3855738,
       "douyinEnd": 3891018
     },
@@ -3172,8 +1822,6 @@
         33500,
         35640
       ],
-      "start": 6855515,
-      "end": 6909035,
       "douyinStart": 3897618,
       "douyinEnd": 3951138
     },
@@ -3198,8 +1846,6 @@
         35850,
         38490
       ],
-      "start": 6915635,
-      "end": 6981155,
       "douyinStart": 3957738,
       "douyinEnd": 4023258
     },
@@ -3224,8 +1870,6 @@
         5030,
         7000
       ],
-      "start": 6987755,
-      "end": 7037195,
       "douyinStart": 4029858,
       "douyinEnd": 4079298
     },
@@ -3250,8 +1894,6 @@
         7605,
         9700
       ],
-      "start": 7043795,
-      "end": 7096236,
       "douyinStart": 4085898,
       "douyinEnd": 4138339
     },
@@ -3276,8 +1918,6 @@
         13740,
         15610
       ],
-      "start": 7102836,
-      "end": 7149876,
       "douyinStart": 4144939,
       "douyinEnd": 4191979
     },
@@ -3302,8 +1942,6 @@
         15610,
         17030
       ],
-      "start": 7156476,
-      "end": 7192716,
       "douyinStart": 4198579,
       "douyinEnd": 4234819
     },
@@ -3328,8 +1966,6 @@
         24280,
         27410
       ],
-      "start": 7199316,
-      "end": 7276596,
       "douyinStart": 4241419,
       "douyinEnd": 4318699
     },
@@ -3354,8 +1990,6 @@
         27410,
         29520
       ],
-      "start": 7283196,
-      "end": 7335996,
       "douyinStart": 4325299,
       "douyinEnd": 4378099
     },
@@ -3380,8 +2014,6 @@
         29520,
         30412
       ],
-      "start": 7342596,
-      "end": 7366164,
       "douyinStart": 4384699,
       "douyinEnd": 4408267
     },
@@ -3406,8 +2038,6 @@
         30412,
         31170
       ],
-      "start": 7372764,
-      "end": 7393117,
       "douyinStart": 4414867,
       "douyinEnd": 4435220
     },
@@ -3432,8 +2062,6 @@
         31170,
         33070
       ],
-      "start": 7399717,
-      "end": 7447477,
       "douyinStart": 4441820,
       "douyinEnd": 4489580
     },
@@ -3458,8 +2086,6 @@
         33070,
         35750
       ],
-      "start": 7454077,
-      "end": 7520557,
       "douyinStart": 4496180,
       "douyinEnd": 4562660
     },
@@ -3484,8 +2110,6 @@
         35750,
         37430
       ],
-      "start": 7527157,
-      "end": 7569637,
       "douyinStart": 4569260,
       "douyinEnd": 4611740
     },
@@ -3510,8 +2134,6 @@
         37430,
         40045
       ],
-      "start": 7576237,
-      "end": 7641157,
       "douyinStart": 4618340,
       "douyinEnd": 4683260
     },
@@ -3536,8 +2158,6 @@
         40145,
         41500
       ],
-      "start": 7647757,
-      "end": 7682438,
       "douyinStart": 4689860,
       "douyinEnd": 4724541
     },
@@ -3562,8 +2182,6 @@
         41500,
         44700
       ],
-      "start": 7689038,
-      "end": 7767998,
       "douyinStart": 4731141,
       "douyinEnd": 4810101
     },
@@ -3588,8 +2206,6 @@
         45315,
         47910
       ],
-      "start": 7774598,
-      "end": 7839038,
       "douyinStart": 4816701,
       "douyinEnd": 4881141
     },
@@ -3614,8 +2230,6 @@
         47910,
         50270
       ],
-      "start": 7845638,
-      "end": 7904438,
       "douyinStart": 4887741,
       "douyinEnd": 4946541
     },
@@ -3640,8 +2254,6 @@
         50270,
         52290
       ],
-      "start": 7911038,
-      "end": 7961678,
       "douyinStart": 4953141,
       "douyinEnd": 5003781
     },
@@ -3666,8 +2278,6 @@
         325,
         3770
       ],
-      "start": 7968278,
-      "end": 8053119,
       "douyinStart": 5010381,
       "douyinEnd": 5095222
     },
@@ -3692,8 +2302,6 @@
         4025,
         6025
       ],
-      "start": 8059719,
-      "end": 8109879,
       "douyinStart": 5101822,
       "douyinEnd": 5151982
     },
@@ -3718,8 +2326,6 @@
         65,
         3390
       ],
-      "start": 8116479,
-      "end": 8198440,
       "douyinStart": 5158582,
       "douyinEnd": 5240543
     },
@@ -3744,8 +2350,6 @@
         4600,
         5555
       ],
-      "start": 8205040,
-      "end": 8230121,
       "douyinStart": 5247143,
       "douyinEnd": 5272224
     },
@@ -3770,8 +2374,6 @@
         5750,
         7735
       ],
-      "start": 8236721,
-      "end": 8286522,
       "douyinStart": 5278824,
       "douyinEnd": 5328625
     },
@@ -3796,8 +2398,6 @@
         7950,
         10050
       ],
-      "start": 8293122,
-      "end": 8345682,
       "douyinStart": 5335225,
       "douyinEnd": 5387785
     },
@@ -3822,8 +2422,6 @@
         4000,
         4720
       ],
-      "start": 8352282,
-      "end": 8371722,
       "douyinStart": 5394385,
       "douyinEnd": 5413825
     },
@@ -3848,8 +2446,6 @@
         7090,
         7840
       ],
-      "start": 8378322,
-      "end": 8398482,
       "douyinStart": 5420425,
       "douyinEnd": 5440585
     },
@@ -3874,8 +2470,6 @@
         8980,
         10530
       ],
-      "start": 8405082,
-      "end": 8444442,
       "douyinStart": 5447185,
       "douyinEnd": 5486545
     },
@@ -3900,8 +2494,6 @@
         12120,
         13230
       ],
-      "start": 8451042,
-      "end": 8479842,
       "douyinStart": 5493145,
       "douyinEnd": 5521945
     },
@@ -3926,8 +2518,6 @@
         15900,
         18190
       ],
-      "start": 8486442,
-      "end": 8543562,
       "douyinStart": 5528545,
       "douyinEnd": 5585665
     },
@@ -3952,8 +2542,6 @@
         18190,
         19950
       ],
-      "start": 8550162,
-      "end": 8594562,
       "douyinStart": 5592265,
       "douyinEnd": 5636665
     },
@@ -3978,8 +2566,6 @@
         21780,
         26000
       ],
-      "start": 8601162,
-      "end": 8704602,
       "douyinStart": 5643265,
       "douyinEnd": 5746705
     },
@@ -4004,8 +2590,6 @@
         26000,
         27620
       ],
-      "start": 8711202,
-      "end": 8752242,
       "douyinStart": 5753305,
       "douyinEnd": 5794345
     },
@@ -4030,8 +2614,6 @@
         39230,
         40610
       ],
-      "start": 8758842,
-      "end": 8794122,
       "douyinStart": 5800945,
       "douyinEnd": 5836225
     },
@@ -4056,8 +2638,6 @@
         40610,
         42560
       ],
-      "start": 8800722,
-      "end": 8849682,
       "douyinStart": 5842825,
       "douyinEnd": 5891785
     },
@@ -4082,8 +2662,6 @@
         370,
         3280
       ],
-      "start": 8856282,
-      "end": 8928282,
       "douyinStart": 5898385,
       "douyinEnd": 5970385
     },
@@ -4108,8 +2686,6 @@
         3360,
         6520
       ],
-      "start": 8934882,
-      "end": 9012882,
       "douyinStart": 5976985,
       "douyinEnd": 6054985
     },
@@ -4134,8 +2710,6 @@
         640,
         2080
       ],
-      "start": 9019482,
-      "end": 9056202,
       "douyinStart": 6061585,
       "douyinEnd": 6098305
     },
@@ -4160,8 +2734,6 @@
         2140,
         7140
       ],
-      "start": 9062802,
-      "end": 9184962,
       "douyinStart": 6104905,
       "douyinEnd": 6227065
     },
@@ -4186,8 +2758,6 @@
         7315,
         10865
       ],
-      "start": 9191562,
-      "end": 9278922,
       "douyinStart": 6233665,
       "douyinEnd": 6321025
     },
@@ -4212,8 +2782,6 @@
         10900,
         12980
       ],
-      "start": 9285522,
-      "end": 9337602,
       "douyinStart": 6327625,
       "douyinEnd": 6379705
     },
@@ -4238,8 +2806,6 @@
         13020,
         14615
       ],
-      "start": 9344202,
-      "end": 9384643,
       "douyinStart": 6386305,
       "douyinEnd": 6426746
     },
@@ -4264,8 +2830,6 @@
         14640,
         18410
       ],
-      "start": 9391243,
-      "end": 9483883,
       "douyinStart": 6433346,
       "douyinEnd": 6525986
     },
@@ -4290,8 +2854,6 @@
         18620,
         21355
       ],
-      "start": 9490483,
-      "end": 9558284,
       "douyinStart": 6532586,
       "douyinEnd": 6600387
     },
@@ -4316,270 +2878,8 @@
         21415,
         25280
       ],
-      "start": 9564884,
-      "end": 9659804,
       "douyinStart": 6606987,
       "douyinEnd": 6701907
-    },
-    {
-      "id": "R01",
-      "kind": "项目录音",
-      "role": "一二",
-      "text": "大家好，我叫一二。",
-      "scene": "打招呼",
-      "transcription": "项目逐字稿",
-      "note": "原录音节选，保留原语速和音高。",
-      "wav": "项目录音/R01-一二-大家好我叫一二.wav",
-      "samples": 47736,
-      "art": "../一二布布第四辑/353-一二-系着领结挥手.webp",
-      "source": "12bb · 自我介绍",
-      "url": "../一二布布声音/yier_self_introduction.wav",
-      "sourceMs": [
-        191,
-        2090
-      ]
-    },
-    {
-      "id": "R02",
-      "kind": "项目录音",
-      "role": "布布",
-      "text": "大家好，我叫布布。",
-      "scene": "打招呼",
-      "transcription": "项目逐字稿",
-      "note": "原录音节选，保留原语速和音高。",
-      "wav": "项目录音/R02-布布-大家好我叫布布.wav",
-      "samples": 42120,
-      "art": "../一二布布第四辑/376-布布-戴帽子挥手.webp",
-      "source": "12bb · 自我介绍",
-      "url": "../一二布布声音/bubu_self_introduction.wav",
-      "sourceMs": [
-        100,
-        1765
-      ]
-    },
-    {
-      "id": "Q01",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "不要说嘛，熊家害羞。",
-      "scene": "害羞",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q01-一二-不要说嘛熊家害羞.wav",
-      "samples": 48394,
-      "art": "../一二布布/023-一二-害羞.gif",
-      "source": "A129-不要说嘛，熊家害羞",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3"
-    },
-    {
-      "id": "Q02",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "牵好我的手哦，一二。",
-      "scene": "牵手",
-      "transcription": "微博配文",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q02-布布-牵好我的手哦一二.wav",
-      "samples": 46656,
-      "art": "../一二布布第四辑/305-双人-手拉手站一起.webp",
-      "source": "微博 · 小也子yier · 2024-11-17",
-      "url": "https://www.sina.cn/media/7761917199"
-    },
-    {
-      "id": "Q03",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "凑布布，我们只是吵架了，又不是不爱了。",
-      "scene": "和好",
-      "transcription": "合集标题",
-      "note": "保留标题中“凑布布”的谐音写法。已降低两处停顿的尖音。",
-      "wav": "合成试配/Q03-一二-凑布布我们只是吵架了又不是不爱了.wav",
-      "samples": 91445,
-      "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
-      "source": "哔哩哔哩 · 布布一二小剧场 · 合集目录",
-      "url": "https://www.bilibili.com/video/BV1VF4m1T72t/"
-    },
-    {
-      "id": "Q04",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "一二宝也太可爱了吧！",
-      "scene": "夸夸",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q04-布布-一二宝也太可爱了吧.wav",
-      "samples": 44978,
-      "art": "../一二布布第四辑/391-布布-给一二点小心心.webp",
-      "source": "A064-一二宝也太可爱了吧，小心杆哇",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A064-%E4%B8%80%E4%BA%8C%E5%AE%9D%E4%B9%9F%E5%A4%AA%E5%8F%AF%E7%88%B1%E4%BA%86%E5%90%A7%EF%BC%8C%E5%B0%8F%E5%BF%83%E6%9D%86%E5%93%87.mp3"
-    },
-    {
-      "id": "Q05",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "你的胆子真是肥嘟嘟的！",
-      "scene": "佯怒",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q05-一二-你的胆子真是肥嘟嘟的.wav",
-      "samples": 52669,
-      "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
-      "source": "A058-一二版“你的胆子真是肥嘟嘟的”",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A058-%E4%B8%80%E4%BA%8C%E7%89%88%E2%80%9C%E4%BD%A0%E7%9A%84%E8%83%86%E5%AD%90%E7%9C%9F%E6%98%AF%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E2%80%9D.mp3"
-    },
-    {
-      "id": "Q06",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "哎呀，简直是羞洗熊了！",
-      "scene": "害羞",
-      "transcription": "素材标题",
-      "note": "保留标题中的谐音写法“羞洗熊”。",
-      "wav": "合成试配/Q06-布布-哎呀简直是羞洗熊了.wav",
-      "samples": 50640,
-      "art": "../一二布布第二辑/174-布布-坐下冒爱心.webp",
-      "source": "A137-布布：哎呀，简直是羞洗熊了",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A137-%E5%B8%83%E5%B8%83%EF%BC%9A%E5%93%8E%E5%91%80%EF%BC%8C%E7%AE%80%E7%9B%B4%E6%98%AF%E7%BE%9E%E6%B4%97%E7%86%8A%E4%BA%86.mp3"
-    },
-    {
-      "id": "Q07",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "布哥哥快来，一二宝腿腿受伤了！",
-      "scene": "求助",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q07-一二-布哥哥快来一二宝腿腿受伤了.wav",
-      "samples": 71400,
-      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
-      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3"
-    },
-    {
-      "id": "Q08",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "这个一二宝根本就是跟屁熊啦！",
-      "scene": "打趣",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q08-布布-这个一二宝根本就是跟屁熊啦.wav",
-      "samples": 61920,
-      "art": "../一二布布第三辑/209-双人-拉着一二往前走.webp",
-      "source": "A065-这个一二宝根本就是跟屁熊啦！",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A065-%E8%BF%99%E4%B8%AA%E4%B8%80%E4%BA%8C%E5%AE%9D%E6%A0%B9%E6%9C%AC%E5%B0%B1%E6%98%AF%E8%B7%9F%E5%B1%81%E7%86%8A%E5%95%A6%EF%BC%81.mp3"
-    },
-    {
-      "id": "Q09",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "布布，你说我们上辈子也是这样在一起吗？",
-      "scene": "依恋",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。已将开头两字之间的空白缩至 80 毫秒。相近的公开对白见 P27。",
-      "wav": "合成试配/Q09-一二-布布你说我们上辈子也是这样在一起吗.wav",
-      "samples": 82928,
-      "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
-      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3"
-    },
-    {
-      "id": "Q10",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "还是一二宝聪明。",
-      "scene": "夸夸",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q10-布布-还是一二宝聪明.wav",
-      "samples": 37131,
-      "art": "../一二布布第四辑/333-双人-给你变个魔术.webp",
-      "source": "A073-还是一二宝聪明",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A073-%E8%BF%98%E6%98%AF%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%81%AA%E6%98%8E.mp3"
-    },
-    {
-      "id": "Q11",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "我爱熊熊币！",
-      "scene": "开心",
-      "transcription": "微博配文",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q11-一二-我爱熊熊币.wav",
-      "samples": 31178,
-      "art": "../一二布布/035-一二-收保护费.gif",
-      "source": "微博 · 小也子yier · 2024-12-18",
-      "url": "https://www.sina.cn/media/7761917199"
-    },
-    {
-      "id": "Q12",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "小懒猪，你醒啦！",
-      "scene": "早安",
-      "transcription": "微博配文",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q12-布布-小懒猪你醒啦.wav",
-      "samples": 35549,
-      "art": "../一二布布第四辑/371-布布-迎着太阳起床.webp",
-      "source": "微博 · 小也子yier · 2024-09-08",
-      "url": "https://www.sina.cn/media/7761917199"
-    },
-    {
-      "id": "Q13",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "布布，你给我小心点喔！",
-      "scene": "警告",
-      "transcription": "微博配文",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q13-一二-布布你给我小心点喔.wav",
-      "samples": 48637,
-      "art": "../一二布布第二辑/133-双人-玩具锤敲敲.webp",
-      "source": "微博 · 小也子yier · 2024-11-24",
-      "url": "https://www.sina.cn/media/7761917199"
-    },
-    {
-      "id": "Q14",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "一二宝，起床啦！",
-      "scene": "早安",
-      "transcription": "合集标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q14-布布-一二宝起床啦.wav",
-      "samples": 35069,
-      "art": "../一二布布第四辑/371-布布-迎着太阳起床.webp",
-      "source": "哔哩哔哩 · 布布一二小剧场 · 合集目录",
-      "url": "https://www.bilibili.com/video/BV1VF4m1T72t/"
-    },
-    {
-      "id": "Q15",
-      "kind": "合成试配",
-      "role": "一二",
-      "text": "嘘，不要打扰香布布睡觉哦！",
-      "scene": "晚安",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q15-一二-嘘不要打扰香布布睡觉哦.wav",
-      "samples": 66930,
-      "art": "../一二布布第五辑/438-双人-抱着哄睡.webp",
-      "source": "A077-嘘～不要打扰香布布睡觉哦",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A077-%E5%98%98%EF%BD%9E%E4%B8%8D%E8%A6%81%E6%89%93%E6%89%B0%E9%A6%99%E5%B8%83%E5%B8%83%E7%9D%A1%E8%A7%89%E5%93%A6.mp3"
-    },
-    {
-      "id": "Q16",
-      "kind": "合成试配",
-      "role": "布布",
-      "text": "还得是我的小棉袄！",
-      "scene": "宠溺",
-      "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
-      "wav": "合成试配/Q16-布布-还得是我的小棉袄.wav",
-      "samples": 40633,
-      "art": "../一二布布第五辑/435-双人-背后抱住一二.webp",
-      "source": "A070-还得是我的小棉袄",
-      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A070-%E8%BF%98%E5%BE%97%E6%98%AF%E6%88%91%E7%9A%84%E5%B0%8F%E6%A3%89%E8%A2%84.mp3"
     }
   ],
   "mixKind": "公开剪辑",
@@ -4732,6 +3032,609 @@
     "7674487504733504419": "7674487364332374818",
     "7684629131997346707": "7684629101550045994",
     "7721800418557142858": "7721800246514240306",
-    "7720721142286489252": "7720721037368855346"
+    "7720721142286489252": "7720721037368855346",
+    "7564078414984170811": "7564078435507309358",
+    "7536614733760761145": "7536614707239701298",
+    "7544685636441476410": "7544685678987102995",
+    "7573231129765294331": "7573231056006941475",
+    "7528803679585176891": "7528803610361744143"
+  },
+  "supplement": [
+    {
+      "id": "N01",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "不怕，不怕。",
+      "scene": "安慰",
+      "transcription": "对白听写",
+      "note": "字幕与人声回读相符。",
+      "wav": "小布一二/N01-布布-不怕不怕.wav",
+      "samples": 26160,
+      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        61240,
+        62330
+      ],
+      "pitchHz": 279
+    },
+    {
+      "id": "N02",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "花言熊语！",
+      "scene": "反驳",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N02-一二-花言熊语.wav",
+      "samples": 34800,
+      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
+      "source": "抖音 · 小布一二 · 跑步减肥",
+      "url": "https://www.douyin.com/video/7536614733760761145",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "跑步减肥",
+      "sourceDurationMs": 94947,
+      "sourceMs": [
+        40000,
+        41450
+      ],
+      "pitchHz": 500
+    },
+    {
+      "id": "N03",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "一点也不胖呀。",
+      "scene": "安慰",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N03-布布-一点也不胖呀.wav",
+      "samples": 47280,
+      "art": "../一二布布第二辑/174-布布-坐下冒爱心.webp",
+      "source": "抖音 · 小布一二 · 跑步减肥",
+      "url": "https://www.douyin.com/video/7536614733760761145",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "跑步减肥",
+      "sourceDurationMs": 94947,
+      "sourceMs": [
+        36900,
+        38870
+      ],
+      "pitchHz": 353
+    },
+    {
+      "id": "N04",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "轻轻松松，举高高！",
+      "scene": "逗乐",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N04-布布-轻轻松松举高高.wav",
+      "samples": 56400,
+      "art": "../一二布布第二辑/127-双人-布布举高高.webp",
+      "source": "抖音 · 小布一二 · 跑步减肥",
+      "url": "https://www.douyin.com/video/7536614733760761145",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "跑步减肥",
+      "sourceDurationMs": 94947,
+      "sourceMs": [
+        47740,
+        50090
+      ],
+      "pitchHz": 358
+    },
+    {
+      "id": "N05",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "快放下，熊家要去跑步。",
+      "scene": "催促",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N05-一二-快放下熊家要去跑步.wav",
+      "samples": 66240,
+      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
+      "source": "抖音 · 小布一二 · 跑步减肥",
+      "url": "https://www.douyin.com/video/7536614733760761145",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "跑步减肥",
+      "sourceDurationMs": 94947,
+      "sourceMs": [
+        50270,
+        53030
+      ],
+      "pitchHz": 471
+    },
+    {
+      "id": "N06",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "宝宝，你等一下再跑。",
+      "scene": "提醒",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N06-布布-宝宝你等一下再跑.wav",
+      "samples": 72720,
+      "art": "../一二布布第三辑/275-布布-跑步机锻炼.webp",
+      "source": "抖音 · 小布一二 · 跑步减肥",
+      "url": "https://www.douyin.com/video/7536614733760761145",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "跑步减肥",
+      "sourceDurationMs": 94947,
+      "sourceMs": [
+        65080,
+        68110
+      ],
+      "pitchHz": 353
+    },
+    {
+      "id": "N07",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "布布，还要多久能做完？",
+      "scene": "询问",
+      "transcription": "画面字幕",
+      "note": "与N08的发声高度相似。文字来自画面，不能当作录音逐字稿。",
+      "wav": "小布一二/N07-一二-布布还要多久能做完.wav",
+      "samples": 82800,
+      "art": "../一二布布第二辑/155-一二-门边探头.webp",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        19930,
+        23380
+      ],
+      "pitchHz": 462
+    },
+    {
+      "id": "N08",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "太辛苦了，记得把西瓜吃掉。",
+      "scene": "关心",
+      "transcription": "画面字幕",
+      "note": "与N07的发声高度相似。文字来自画面，不能当作录音逐字稿。",
+      "wav": "小布一二/N08-一二-太辛苦了记得把西瓜吃掉.wav",
+      "samples": 79200,
+      "art": "../一二布布第五辑/435-双人-背后抱住一二.webp",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        26970,
+        30270
+      ],
+      "pitchHz": 462
+    },
+    {
+      "id": "N09",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "好哒！",
+      "scene": "答应",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N09-布布-好哒.wav",
+      "samples": 22080,
+      "art": "../一二布布第二辑/174-布布-坐下冒爱心.webp",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        30530,
+        31450
+      ],
+      "pitchHz": 343
+    },
+    {
+      "id": "N10",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "吃饭啦！",
+      "scene": "招呼",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N10-布布-吃饭啦.wav",
+      "samples": 30720,
+      "art": "../一二布布第五辑/419-双人-早餐要吃饱.webp",
+      "source": "抖音 · 小布一二 · 记得吃早餐",
+      "url": "https://www.douyin.com/video/7573231129765294331",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "记得吃早餐",
+      "sourceDurationMs": 174011,
+      "sourceMs": [
+        74600,
+        75880
+      ],
+      "pitchHz": 358
+    },
+    {
+      "id": "N11",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "一二",
+      "text": "嗯……",
+      "scene": "赖床长哼",
+      "transcription": "拟声标记",
+      "note": "按动作和声音标记，适合剪辑。",
+      "wav": "小布一二/N11-一二-赖床长哼.wav",
+      "samples": 29760,
+      "art": "../一二布布第五辑/470-一二-盖粉被子睡觉.webp",
+      "source": "抖音 · 小布一二 · 记得吃早餐",
+      "url": "https://www.douyin.com/video/7573231129765294331",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "记得吃早餐",
+      "sourceDurationMs": 174011,
+      "sourceMs": [
+        11200,
+        12440
+      ]
+    },
+    {
+      "id": "N12",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "一二",
+      "text": "嗯？",
+      "scene": "闹钟响起",
+      "transcription": "拟声标记",
+      "note": "按动作和声音标记，适合剪辑。",
+      "wav": "小布一二/N12-一二-闹钟响起.wav",
+      "samples": 28800,
+      "art": "../一二布布/041-一二-盖被子睡觉.gif",
+      "source": "抖音 · 小布一二 · 记得吃早餐",
+      "url": "https://www.douyin.com/video/7573231129765294331",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "记得吃早餐",
+      "sourceDurationMs": 174011,
+      "sourceMs": [
+        12990,
+        14190
+      ]
+    },
+    {
+      "id": "N13",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "一二",
+      "text": "啊！",
+      "scene": "张嘴短呼",
+      "transcription": "拟声标记",
+      "note": "按动作和声音标记，适合剪辑。",
+      "wav": "小布一二/N13-一二-张嘴短呼.wav",
+      "samples": 14400,
+      "art": "../一二布布第五辑/442-一二-拿牙刷刷牙.webp",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        56680,
+        57280
+      ]
+    },
+    {
+      "id": "N14",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "一二",
+      "text": "哎呀！",
+      "scene": "看牙惊呼",
+      "transcription": "拟声标记",
+      "note": "按动作和声音标记，适合剪辑。",
+      "wav": "小布一二/N14-一二-看牙惊呼.wav",
+      "samples": 37200,
+      "art": "../一二布布第五辑/462-一二-抱纸巾盒哭.webp",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        95110,
+        96660
+      ]
+    },
+    {
+      "id": "N15",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "一二",
+      "text": "哎。",
+      "scene": "轻叹",
+      "transcription": "拟声标记",
+      "note": "按动作和声音标记，适合剪辑。",
+      "wav": "小布一二/N15-一二-轻叹.wav",
+      "samples": 10320,
+      "art": "../一二布布/041-一二-盖被子睡觉.gif",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        33720,
+        34150
+      ]
+    },
+    {
+      "id": "N16",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "布布",
+      "text": "嘿嘿。",
+      "scene": "笑着接话",
+      "transcription": "拟声标记",
+      "note": "按字幕与角色动作标记短应声，仅供剪辑和听感对照。",
+      "wav": "小布一二/N16-布布-笑着接话.wav",
+      "samples": 20640,
+      "art": "../一二布布第五辑/481-布布-咧嘴大笑.webp",
+      "source": "抖音 · 小布一二 · 行车安全",
+      "url": "https://www.douyin.com/video/7528803679585176891",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "行车安全",
+      "sourceDurationMs": 102981,
+      "sourceMs": [
+        96040,
+        96900
+      ]
+    },
+    {
+      "id": "N17",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "布布你真棒！",
+      "scene": "夸奖",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N17-一二-布布你真棒.wav",
+      "samples": 42720,
+      "art": "../一二布布第二辑/159-一二-开心到开花.webp",
+      "source": "抖音 · 小布一二 · 行车安全",
+      "url": "https://www.douyin.com/video/7528803679585176891",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "行车安全",
+      "sourceDurationMs": 102981,
+      "sourceMs": [
+        94180,
+        95960
+      ],
+      "pitchHz": 453
+    },
+    {
+      "id": "N18",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "布布～",
+      "scene": "呼唤",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N18-一二-布布.wav",
+      "samples": 24720,
+      "art": "../一二布布第二辑/155-一二-门边探头.webp",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        13980,
+        15010
+      ],
+      "pitchHz": 378
+    },
+    {
+      "id": "N19",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "我们还是回家吧。",
+      "scene": "央求",
+      "transcription": "画面字幕",
+      "note": "N19、N20、N22 的拟声高度相似，画面台词不同。请勿直接用作录音逐字稿。",
+      "wav": "小布一二/N19-一二-我们还是回家吧.wav",
+      "samples": 66240,
+      "art": "../一二布布/041-一二-盖被子睡觉.gif",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        26670,
+        29430
+      ],
+      "pitchHz": 471
+    },
+    {
+      "id": "N20",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "那你要一直握着我的手。",
+      "scene": "撒娇",
+      "transcription": "画面字幕",
+      "note": "N19、N20、N22 的拟声高度相似，画面台词不同。请勿直接用作录音逐字稿。",
+      "wav": "小布一二/N20-一二-那你要一直握着我的手.wav",
+      "samples": 66960,
+      "art": "../一二布布/023-一二-害羞.gif",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        34300,
+        37090
+      ],
+      "pitchHz": 471
+    },
+    {
+      "id": "N21",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "布布",
+      "text": "看我的小狗！",
+      "scene": "展示",
+      "transcription": "画面字幕",
+      "note": "台词取自画面字幕，角色发声有拟声成分，字幕不能直接当作逐字稿。",
+      "wav": "小布一二/N21-布布-看我的小狗.wav",
+      "samples": 46320,
+      "art": "../一二布布第四辑/385-布布-笑着散步.webp",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        90050,
+        91980
+      ],
+      "pitchHz": 353
+    },
+    {
+      "id": "N22",
+      "kind": "公开剪辑",
+      "usage": "常用语",
+      "role": "一二",
+      "text": "看我的可爱小兔子。",
+      "scene": "展示",
+      "transcription": "画面字幕",
+      "note": "N19、N20、N22 的拟声高度相似，画面台词不同。请勿直接用作录音逐字稿。",
+      "wav": "小布一二/N22-一二-看我的可爱小兔子.wav",
+      "samples": 66480,
+      "art": "../一二布布第二辑/142-一二-兔子装期待.webp",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        94030,
+        96800
+      ],
+      "pitchHz": 462
+    },
+    {
+      "id": "N23",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "布布",
+      "text": "来啦！",
+      "scene": "短应答",
+      "transcription": "拟声标记",
+      "note": "按字幕与角色动作标记短应声，仅供剪辑和听感对照。",
+      "wav": "小布一二/N23-布布-短应答.wav",
+      "samples": 19920,
+      "art": "../一二布布第四辑/376-布布-戴帽子挥手.webp",
+      "source": "抖音 · 小布一二 · 停电的夜晚",
+      "url": "https://www.douyin.com/video/7544685636441476410",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "停电的夜晚",
+      "sourceDurationMs": 113082,
+      "sourceMs": [
+        85920,
+        86750
+      ]
+    },
+    {
+      "id": "N24",
+      "kind": "公开剪辑",
+      "usage": "音效",
+      "role": "布布",
+      "text": "好。",
+      "scene": "轻声答应",
+      "transcription": "拟声标记",
+      "note": "按字幕与角色动作标记短应声，仅供剪辑和听感对照。",
+      "wav": "小布一二/N24-布布-轻声答应.wav",
+      "samples": 15360,
+      "art": "../一二布布第二辑/174-布布-坐下冒爱心.webp",
+      "source": "抖音 · 小布一二 · 看蛀牙",
+      "url": "https://www.douyin.com/video/7564078414984170811",
+      "platform": "抖音",
+      "author": "小布一二",
+      "account": "22159860699",
+      "story": "看蛀牙",
+      "sourceDurationMs": 133307,
+      "sourceMs": [
+        38390,
+        39030
+      ]
+    }
+  ],
+  "pitchBaseHz": {
+    "一二": 364,
+    "布布": 286
   }
 }

@@ -10,7 +10,7 @@ import { decodeVoicePack } from '../../src/audio/voice-pack.js';
 
 const asset = fileURLToPath(new URL('../../assets/一二布布声音/bubu_self_introduction.wav', import.meta.url));
 
-test('断网导入录音、保存、编辑、跨浏览器复制和恢复三人台本', async (t) => {
+test('断网管理声音、复用常用语、跨浏览器复制和恢复三人台本', async (t) => {
   const outDir = await mkdtemp(join(tmpdir(), '12bb-library-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   await build({ logLevel: 'warn', build: { outDir, emptyOutDir: false, copyPublicDir: false } });
@@ -30,6 +30,79 @@ test('断网导入录音、保存、编辑、跨浏览器复制和恢复三人�
     assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
     return page;
   }
+  await t.test('小布一二原片、内置试配与个人音色分开，台本按收藏顺序跳过音效', async () => {
+    const page = await open(360);
+    await page.click('#clips-panel summary');
+    await page.waitForSelector('#clips-detail');
+    assert.equal(await page.locator('#clips-list option').count(), 24);
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    assert.ok(await page.isHidden('#clips-reference'));
+    await page.fill('#clips-query', '一二 停电');
+    await page.selectOption('#clips-list', 'N07');
+    assert.match(await page.textContent('#clips-note'), /画面字幕/);
+    const player = page.locator('#clips-player');
+    await player.evaluate(el => el.play());
+    await page.click('#clips-save');
+    await page.click('#clips-reference');
+    await page.waitForSelector('#voice-dialog[open]');
+    assert.ok(await player.evaluate(el => el.paused));
+    assert.equal(await page.inputValue('#voice-transcript'), '');
+    assert.equal(await page.inputValue('#voice-pitch'), '0');
+    assert.match(await page.textContent('#voice-source'), /小布一二 · N07/);
+    assert.equal(await page.inputValue('#voice-text'), '布布，还要多久能做完？');
+    assert.ok(await page.isHidden('#voice-original'));
+    const clip = await page.getAttribute('#clips-download', 'download');
+    const expected = await readFile(new URL('../../assets/一二布布语录/小布一二/' + clip, import.meta.url));
+    const data = await player.getAttribute('src');
+    assert.deepEqual(Buffer.from(data.split(',')[1], 'base64'), expected);
+    assert.equal(await page.locator('#voice-audio').evaluate(async el =>
+      new Uint8Array(await (await fetch(el.src)).arrayBuffer()).length), expected.length);
+    await page.click('#voice-backup');
+    assert.match(await page.textContent('#voice-hint'), /逐字稿/);
+    await page.click('#voice-close');
+    await page.click('#clips-draft');
+    assert.match(await page.textContent('#voice-source'), /内置试配/);
+    assert.match(await page.inputValue('#voice-transcript'), /我叫一二/);
+    assert.equal(await page.inputValue('#voice-pitch'), '4');
+    assert.equal(await page.getAttribute('#voice-original', 'src'), data);
+    await page.locator('#voice-original').evaluate(el => el.play());
+    await page.locator('#voice-audio').evaluate(el => el.play());
+    assert.ok(await page.locator('#voice-original').evaluate(el => el.paused));
+    await page.click('#voice-save');
+    const mine = page.locator('article[data-voice^="v-"]');
+    await mine.waitFor();
+    assert.equal(await mine.count(), 1);
+    await page.fill('#clips-query', '');
+    await page.selectOption('#clips-role', '布布');
+    await page.selectOption('#clips-kind', '音效');
+    assert.ok(await page.isHidden('#clips-reference'));
+    await page.click('#clips-save');
+    await page.selectOption('#clips-kind', '常用语');
+    await page.selectOption('#clips-list', 'N06');
+    await page.click('#clips-save');
+    await page.click('#clips-draft');
+    assert.match(await page.inputValue('#voice-transcript'), /我叫布布/);
+    assert.equal(await page.inputValue('#voice-avatar'), 'brown');
+    await page.click('#voice-close');
+    await page.reload();
+    await mine.waitFor();
+    assert.equal(await mine.count(), 1);
+    await page.locator('#clips-panel').evaluate(el => el.open = true);
+    await page.waitForSelector('#clips-detail');
+    await page.selectOption('#clips-kind', 'saved');
+    assert.equal(await page.locator('#clips-list option').count(), 3);
+    await player.evaluate(el => el.play());
+    await page.click('#voices-page [href="#studio"]');
+    await page.click('#import-script');
+    assert.ok(await player.evaluate(el => el.paused));
+    await page.fill('#script-text', '一二·N07：新台词。');
+    await page.click('#script-favorites');
+    assert.equal(await page.inputValue('#script-text'), '一二·N07：新台词。\n一二：布布，还要多久能做完？\n布布：宝宝，你等一下再跑。');
+    await page.click('#replace-script');
+    assert.deepEqual(await page.locator('#rows select').evaluateAll(els => els.map(el => el.value)),
+      [await mine.getAttribute('data-voice'), 'yier', 'bubu']);
+    await page.close();
+  });
   const p = await open(390);
   await p.click('#voice-new');
   await p.fill('#voice-name', '一二');

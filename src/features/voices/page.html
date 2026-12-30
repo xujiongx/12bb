@@ -12,6 +12,31 @@
       <button class="v-primary" id="voice-new" data-symbol="plus">新建声音</button>
     </div>
   </div>
+  <details id="clips-panel">
+    <summary>小布一二 · 常用语与音效 <small>抖音号 22159860699</small></summary>
+    <div class="clip-row">
+      <select id="clips-role" aria-label="片段角色"><option value="">全部角色</option><option>一二</option><option>布布</option></select>
+      <select id="clips-kind" aria-label="片段用途"><option value="">全部片段</option><option>常用语</option><option>音效</option><option value="saved">★ 收藏</option></select>
+      <input id="clips-query" type="search" aria-label="搜索常用语与音效" placeholder="搜台词、情节或编号" />
+      <select id="clips-list" aria-label="选择原片片段"></select>
+    </div>
+    <p id="clips-empty" hidden>没有匹配片段。试试清空搜索或选择全部片段。</p>
+    <div id="clips-detail" hidden>
+      <div class="clip-row">
+        <audio id="clips-player" controls preload="none" aria-label="试听原片人声"></audio>
+        <button id="clips-save" type="button"></button>
+        <button id="clips-copy" type="button">复制</button>
+        <a id="clips-download" download>保存 WAV</a>
+      </div>
+      <p><a target="_blank" rel="noopener noreferrer" id="clips-origin"></a> <span id="clips-note"></span></p>
+      <div class="clip-row">
+        <button id="clips-draft" type="button"></button>
+        <button id="clips-reference" type="button" hidden>核对原声后新建</button>
+      </div>
+      <p id="clips-pitch"></p>
+      <p>试配使用内置录音。选用 2 至 15 秒原片时，请先核对使用权、单人发声和逐字稿。收藏的常用语可在录音棚「粘贴导入」中添加。</p>
+    </div>
+  </details>
   <p id="voice-warning" hidden></p>
   <div class="v-bar">
     <div id="voice-tabs" role="group" aria-label="声音来源"><button data-kind="all">全部</button><button data-kind="mine">我的声音</button><button data-kind="builtin">内置与仓库</button></div>
@@ -34,6 +59,10 @@
         <button type="button" id="voice-upload" data-symbol="plus">选取录音</button>
         <input hidden type="file" id="voice-file" accept="audio/*,.wav,.m4a,.mp3,.flac"/>
         <audio hidden id="voice-audio" controls preload="metadata"></audio>
+      </div>
+      <div class="v-wide v-source" id="voice-comparison" hidden>
+        <div><strong>小布一二 · 原片对照</strong><p id="voice-clip-info"></p></div>
+        <audio controls preload="none" id="voice-original" aria-label="对照原片声音"></audio>
       </div>
       <label class="v-wide">录音逐字稿<textarea id="voice-transcript" rows="2" maxlength="160" placeholder="写下录音里说的每一个字，包含停顿和标点。" required></textarea></label>
       <label>语速 <output id="voice-speed-value"></output><input id="voice-speed" type="range" min="0.75" max="1.25" step="0.05" value="1"/></label>

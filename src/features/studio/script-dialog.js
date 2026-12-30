@@ -1,3 +1,4 @@
+import { savedLines } from '../voices/phrases.js';
 import { voiceNames } from '../../audio/registry.js';
 import { formatScript, parseScript } from './script.js';
 import { $, notify } from './ui.js';
@@ -38,6 +39,16 @@ export function setupScriptDialog({ read, onImport }) {
     $('#script-title').textContent = manualCopy ? '复制台本' : '粘贴导入';
     instructions.textContent = manualCopy ? '请复制下方已选中的台本。' : hint;
     status.hidden = $('.script-actions').hidden = text.readOnly = manualCopy;
+    const saved = $('#script-favorites');
+    const lines = savedLines();
+    saved.hidden = manualCopy || !lines.length;
+    saved.textContent = '加入小布一二收藏的 ' + lines.length + ' 句台词';
+    saved.onclick = () => {
+      text.value = [text.value.trimEnd(), ...lines].filter(Boolean).join('\n');
+      validate();
+      text.focus();
+      text.setSelectionRange(text.value.length, text.value.length);
+    };
     text.value = value;
     text.removeAttribute('aria-invalid');
     if (!manualCopy) validate();

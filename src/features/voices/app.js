@@ -1,3 +1,5 @@
+import { suggestedPitch } from './phrases.js';
+import { mountClips } from './clips.js';
 import template from './page.html?raw';
 import './voices.css';
 import { icon } from '../../ui/icons.js';
@@ -38,6 +40,7 @@ export function mount(root) {
   }
   const dialog = $('dialog');
   const audio = $('audio');
+  const original = $('original');
   const hint = $('hint');
   let category = 'all', listening, generation = 0, timer, idle;
   let draftId, previous, samples, pending = false;
@@ -61,16 +64,21 @@ export function mount(root) {
     listening.closest('article').classList.remove('playing');
     listening = null;
   }
-  function stop() {
+  const clips = mountClips(root, { stop, notify, edit: editClip });
+  function stop(except) {
+    if (clips !== except) clips.pause();
+    if (original !== except) original.pause();
     generation++;
-    audio.pause();
+    if (audio !== except) audio.pause();
     playback.stop();
     clearButton();
   }
-  audio.onplay = () => {
-    if (pending) audio.pause();
-    else if (!audio.paused) playback.stop();
-  };
+  for (const player of [audio, original]) {
+    player.onplay = () => {
+      if (pending) player.pause();
+      else if (!player.paused) stop(player);
+    };
+  }
   function card(profile) {
     const item = document.createElement('article');
     const { id, name, builtin, tags, avatar, source, effect, duration, speed, pitch } = profile;
@@ -187,6 +195,9 @@ export function mount(root) {
     const data = draft?.profile;
     draftId = data?.id ?? newVoiceId();
     $('form').reset();
+    $('comparison').hidden = true;
+    original.removeAttribute('src');
+    original.load();
     $('title').textContent = existing ? '编辑声音' : '新建声音';
     for (const key of ['name', 'avatar', 'speed', 'pitch', 'effect', 'transcript']) {
       if (data) $(key).value = data[key];
@@ -208,6 +219,31 @@ export function mount(root) {
       speed: +$('speed').value, pitch: +$('pitch').value, effect: $('effect').value, avatar: $('avatar').value,
     });
     return { profile, samples };
+  }
+  async function editClip(item, url, recording) {
+    stop();
+    const ticket = generation;
+    const builtin = getVoice(item.role === '一二' ? 'yier' : 'bubu');
+    try {
+      const draft = recording
+        ? { samples: recording, profile: { ...builtin, transcript: '' } }
+        : await resolveVoice(builtin);
+      if (ticket !== generation) return;
+      const source = recording ? '小布一二' : '内置试配';
+      const pitch = recording ? 0 : suggestedPitch(item);
+      draft.profile = { ...draft.profile, id: newVoiceId(), name: item.role + '·' + item.id, pitch,
+        tags: [source, item.id, item.scene] };
+      openEditor(draft, null, recording
+        ? '请核对授权，听写单人录音后再试读。若只有拟声，请换用清晰的授权录音。'
+        : '本次试配使用内置' + item.role + '的参考录音。可改写试读台词，或替换为授权录音。');
+      $('source').textContent = source + ' · ' + item.id + ' · ' + $('source').textContent;
+      if (!recording) {
+        $('comparison').hidden = false;
+        $('clip-info').textContent = item.id + ' · ' + item.story + ' · 仅作对照，试读使用上方录音。';
+        original.src = url;
+      }
+      if (item.usage === '常用语') $('text').value = item.text;
+    } catch (error) { if (ticket === generation) notify(error.message); }
   }
   $('new').onclick = () => openEditor();
   $('import').onclick = () => $('pack').click();

@@ -56,6 +56,23 @@
   .v-intro p { margin: 6px 0; font-size: 15px; color: var(--muted); }
   .v-tools button { height: 44px; font-size: 15px; }
   #voice-import svg { transform: rotate(180deg); }
+  #clips-panel {
+    margin-top: 18px; border: 1px solid var(--line); background: #fffefa;
+    border-radius: 18px; padding: 14px 16px;
+    summary { color: #246352; font-weight: 750; cursor: pointer; }
+    small { font-weight: 500; color: var(--muted); display: inline-block; }
+    p { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+    .clip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    #clips-query { min-width: 0; flex: 1 1 190px; max-width: 100%; }
+    audio, #clips-list { min-width: 0; flex: 1 1 280px; max-width: 100%; }
+    audio { height: 38px; }
+    :is(a,button) { padding: 0 12px; }
+    [hidden] { display: none; }
+    #clips-origin { color: #246352; height: auto; padding: 0; border: none; text-decoration: underline; }
+    #clips-save[aria-pressed=true] { background: #ffedbc; }
+    #clips-draft { background: #246352; color: white; }
+    #clips-reference { background: #e1f4e8; color: #246352; }
+  }
   .v-bar { margin: 25px 0 18px; }
   #voice-tabs { display: flex; gap: 5px; }
   #voice-tabs button { background: transparent; border-color: transparent; border-radius: 30px; height: 37px; }
@@ -106,6 +123,7 @@
     label, strong { font-size: 14px; font-weight: 700; min-width: 0; }
     output { float: right; color: #99482e; }
     .v-source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border: 1px dashed #d9b89b; border-radius: 16px; background: #fff1db9c; }
+    .v-source[hidden] { display: none; }
     .v-source div { flex: 1; min-width: 125px; overflow-wrap: anywhere; }
     .v-source p { font-size: 12px; line-height: 1.6; color: var(--muted); }
     audio { flex: 100%; width: 100%; height: 33px; }
