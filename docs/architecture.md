@@ -46,7 +46,9 @@
 
 `*.character.json` 使用 `type: 12bb-character`、`version: 1`，保存 ID、名称、模板、毛色、关联音色 ID、穿搭 `choices` 和动作编号 `action`。`choices` 按服装、头饰、配饰的顺序保存三组 `[单品编号, 颜色编号]`。角色包只引用音色，迁移自定义声音时需要另带声音包。新增角色可沿用已有模板。新增体型需要在[角色构造](../src/characters/bears.js)和[动物造型](../src/characters/animals.js)中适配共享骨架和服饰挂点，当前没有外部骨架重定向功能。
 
-[搭配目录](../src/features/wardrobe/catalog.js) 提供 16 套主题搭配、每类 21 件单品及 12 种配色，另有编号 0 用来还原各部位。[动作目录](../src/characters/actions.js) 含 36 个动作，其中 5 个需要双人配合。角色包通过编号引用这些列表，扩充时应在末尾追加并保留原有次序。
+[搭配目录](../src/features/wardrobe/catalog.js) 提供 21 套主题搭配、每类 26 件单品及 12 种配色，另有编号 0 用来还原各部位。[动作目录](../src/characters/actions.js) 含 36 个动作，其中 5 个需要双人配合。角色包通过编号引用这些列表，扩充时应在末尾追加并保留原有次序。
+
+[中国风套装](asset-library.md#中国风套装)使用 22–26 号单品。[衣服](../src/features/wardrobe/clothes.js)沿用现有的衣身和袖口挂点，[头饰和腰饰](../src/features/wardrobe/brocade.js)分别跟随头部和躯干。腰饰根据坐姿和手臂位置调整高度与大小，双手可自由做动作。[套装缩略图](../src/features/wardrobe/art.js)分别读取衣服和头饰的颜色。
 
 [启动模块](../src/features/wardrobe/start.js) 持有舞台状态，切换角色时由 [Stage.replaceCharacter](../src/render/stage.js) 接管阴影并释放旧角色资源。[换装模块](../src/features/wardrobe/wardrobe.js) 在穿搭变更时替换网格。每帧先更新骨骼姿态，再调整衣摆、肩带和配件，最后交给 `Stage` 渲染。`window.workspace` 保留手动控制接口。
 

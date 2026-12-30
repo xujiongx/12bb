@@ -13,7 +13,7 @@ export function fitWardrobe(b) {
   const seat = b.motion?.seated || 0;
   const ruffles = b.outfit === 11 || b.outfit === 17;
   const skirt = b.outfit === 1 || ruffles;
-  const tunicHem = [6, 9, 10, 12, 13, 14, 15, 20].includes(b.outfit);
+  const tunicHem = [6, 9, 10, 12, 13, 14, 15, 20, 22, 23, 24, 25, 26].includes(b.outfit);
   // Without a hem, the seated paws can tuck in level with the toes.
   const tucked = b.outfit ? 0 : seat;
   const offset = ruffles ? 0.046 : tunicHem ? 0.066 : 0;

@@ -107,12 +107,13 @@ export function mount(root) {
       const id = whole ? sets[j].items[0] : j;
       const hue = palette[j === item ? color : colors[whole ? 0 : k][id]];
       const actor = characters[i];
-      const key = [i, actor.template, actor.color, k, hue].join('-');
+      const hatHue = whole ? palette[j === item ? choices[1][1] : colors[1][sets[j].items[1]]] : hue;
+      const key = [i, actor.template, actor.color, k, hue, hatHue].join('-');
       if (btn.dataset.art === key) return;
       btn.dataset.art = key;
       const label = tabs[k][j];
       const preview = whole
-        ? setArt(actor.template === 'bear', id, hue, characterFace(actor))
+        ? setArt(actor.template === 'bear', id, hue, characterFace(actor), hatHue)
         : j === 0 && k === 0
           ? characterPortrait(actor)
           : lookArt(k, j, hue);

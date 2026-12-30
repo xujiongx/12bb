@@ -17,6 +17,7 @@ import {
   heart,
   flower,
 } from '../../characters/geometry.js';
+import { carp } from './brocade.js';
 import { bow, ivory, lemon, choco, shade } from './details.js';
 
 function button(p, x, y, z, r = 0.052) {
@@ -778,6 +779,105 @@ function rocker(b, m, trim, white) {
   for (let i = -3; i <= 3; i++)
     ball(p, silver, i * 0.14, 0.428, jZ(i * 0.14, 0.428) + 0.044, 0.034);
 }
+function brocade(b, fabric, trim, white) {
+  const p = tailored(b, fabric, gold, true);
+  const plum = b.outfit === 22, cloud = b.outfit === 23;
+  const edge = plum ? white : trim;
+  for (const { sleeve } of b.arms) {
+    ring(sleeve, edge, -0.367, 0.193, 0.199, 0.043);
+    ring(sleeve, gold, -0.314, 0.199, 0.202, 0.011);
+  }
+  belt(p, edge, tunicZ, 0.306, 0.083);
+  belt(p, gold, tunicZ, 0.357, 0.021);
+  if (cloud) {
+    for (const s of [-1, 1]) {
+      const line = (t) => s * mix(-0.115, 0.397, t);
+      const lift = s < 0 ? 0.043 : 0.018;
+      panel(p, white, tunicZ, 0.657, 1.118, (t) => [line(t) - 0.07, line(t) + 0.07], lift);
+      piping(p, gold, tunicZ, Array.from({ length: 9 }, (_, i) => [
+        line(i / 8) - s * 0.079, 0.657 + 0.461 * i / 8,
+      ]), 0.016, lift + 0.007);
+    }
+  } else {
+    // Raised diagonal fastening, with the cords following the curved chest.
+    const seam = [[-0.39, 1.06], [-0.176, 0.929], [0.11, 0.816], [0.332, 0.79], [0.427, 0.637]];
+    piping(p, edge, tunicZ, seam, 0.052, 0.017);
+    piping(p, gold, tunicZ, seam, 0.014, 0.07);
+    for (const [x, y] of [[-0.125, 0.905], [0.195, 0.803]]) {
+      for (const s of [-1, 1])
+        piping(p, gold, tunicZ, [[x, y], [x + 0.031, y + s * 0.071],
+          [x, y + s * 0.085], [x - 0.03, y + s * 0.063], [x, y]], 0.013, 0.08);
+      ball(p, gold, x, y, tunicZ(x, y) + 0.085, 0.032);
+    }
+  }
+  belt(p, trim, tunicZ, 0.661, 0.105, 0.053);
+  ring(p, gold, 0.666, 0.754, 0.662, 0.015);
+  ball(p, gold, 0, 0.665, 0.671, 0.103, 0.069, 0.027);
+  ball(p, cloud ? '#65dfbd' : scarlet, 0, 0.666, 0.697, 0.063, 0.045, 0.017);
+  for (const angle of [0, PI]) {
+    const hem = group(p);
+    hem.rotation.y = angle;
+    if (plum) {
+      piping(hem, gold, tunicZ, [[-0.487, 0.399], [-0.239, 0.479], [0.103, 0.433], [0.424, 0.545]]);
+      for (const [x, y, r] of [[-0.402, 0.46, 0.058], [-0.123, 0.501, 0.093],
+        [0.066, 0.424, 0.055], [0.31, 0.483, 0.095], [0.488, 0.554, 0.054]]) {
+        flower(hem, x, y, tunicZ(x, y) + 0.028, r, ivory, gold, 5).rotation.y = x * 1.33;
+      }
+    } else if (cloud) {
+      for (const x of [-0.457, -0.061, 0.335]) {
+        const path = [[-0.157, 0.425], [0.072, 0.425], [0.126, 0.472], [0.095, 0.509],
+          [0.041, 0.505], [-0.022, 0.573], [-0.094, 0.534], [-0.079, 0.481], [-0.023, 0.494]];
+        piping(hem, gold, tunicZ, path.map(([dx, y]) => [x + dx, y]), 0.017);
+      }
+    } else {
+      for (const x of [-0.433, -0.053, 0.332])
+        carp(hem, x, 0.482, tunicZ(x, 0.482) + 0.026, scarlet, 0.245).rotation.y = x * 1.36;
+    }
+  }
+}
+
+function fleeceCoat(b, fabric, trim, white) {
+  const p = tailored(b, fabric, gold, true);
+  const skirt = b.outfit === 26;
+  for (const { sleeve } of b.arms) {
+    ring(sleeve, white, -0.371, 0.195, 0.2, 0.055);
+    ring(sleeve, gold, -0.305, 0.202, 0.207, 0.014);
+  }
+  const hem = skirt ? 0.301 : 0.321;
+  belt(p, trim, tunicZ, hem, 0.127);
+  ring(p, white, hem, 0.757, 0.658, 0.045);
+  ring(p, gold, hem + 0.061, 0.749, 0.655, 0.014);
+  for (const s of [-1, 1]) {
+    piping(p, white, tunicZ, [[s * 0.483, 1.104], [s * 0.311, 0.973],
+      [s * 0.137, 0.906], [0, 0.881]], 0.069, 0.021);
+  }
+  if (skirt) {
+    belt(p, trim, tunicZ, 0.682, 0.138);
+    ring(p, gold, 0.679, 0.738, 0.649, 0.018);
+    flower(p, 0, 0.727, 0.666, 0.112, ivory, gold, 5);
+    for (let j = 0; j < 12; j++) {
+      const panel = group(p);
+      panel.rotation.y = (j * TAU) / 12;
+      for (const side of [-1, 1])
+        piping(panel, gold, tunicZ, [[side * 0.17, 0.383], [side * 0.142, 0.604]], 0.008);
+      flower(panel, 0, 0.487, 0.648, j % 2 ? 0.055 : 0.086, '#ffcaca', ivory, 5);
+    }
+  } else {
+    piping(p, gold, tunicZ, [[0, 0.401], [0, 0.609], [0, 0.887]], 0.016);
+    for (const y of [0.526, 0.737]) {
+      for (const s of [-1, 1])
+        piping(p, gold, tunicZ, [[0, y], [s * 0.128, y + 0.04], [s * 0.192, y],
+          [s * 0.128, y - 0.04], [0, y]], 0.015, 0.032);
+      ball(p, scarlet, 0, y, tunicZ(0, y) + 0.047, 0.038);
+    }
+    for (const s of [-1, 1]) {
+      const scroll = [[0.294, 0.631], [0.482, 0.631], [0.52, 0.681], [0.463, 0.713],
+        [0.406, 0.777], [0.331, 0.748], [0.339, 0.697], [0.391, 0.705]];
+      piping(p, ivory, tunicZ, scroll.map(([x, y]) => [s * x, y]), 0.014);
+    }
+  }
+}
+
 const costumes = [
   yukata,
   pajamas,
@@ -795,6 +895,11 @@ const costumes = [
   sweater,
   festive,
   rocker,
+  brocade, // 梅花袄裙
+  brocade, // 云纹锦袍
+  brocade, // 锦鲤褂
+  fleeceCoat, // 祥云羊绒袄
+  fleeceCoat, // 红梅羊绒袄裙
 ];
 export function dress(b, index, color, accessory) {
   const p = b.clothes,

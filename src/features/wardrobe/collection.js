@@ -1,5 +1,6 @@
 // The extra collections share a hat origin and a right/left paw grip, allowing
 // each piece to be worn independently of the garment it was designed for.
+import { brocadeHat, brocadePendant } from './brocade.js';
 import { TAU, PI, clamp, mix } from '../../shared/math.js';
 import {
   group,
@@ -24,6 +25,7 @@ const scarlet = '#ed454c',
 const sides = [-1, 1];
 
 export function collectionHat(b, id, color) {
+  if (id >= 22 && id <= 26) return brocadeHat(b, id, color);
   const hat = group(b.hat, 0, 1.535, 0.089);
   hat.rotation.x = 0.116;
   const fabric = felt(color, true);
@@ -449,6 +451,7 @@ function neckpiece(p, id, color) {
   }
 }
 export function collectionAccessory(p, id, color, side) {
+  if (id >= 22 && id <= 26) return brocadePendant(p, id, color, side);
   if (handheld.has(id)) {
     const grip = group(p);
     handheldItem(grip, id, color);

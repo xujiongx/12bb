@@ -410,7 +410,7 @@ function themedArt(k, i, c) {
       );
   }
 }
-export function setArt(brown, id, hue, customFace) {
+export function setArt(brown, id, hue, customFace, hatHue = hue) {
   const hatTransforms = [
     'translate(4 3) scale(.41)',
     'translate(13 -5) scale(.64)',
@@ -427,7 +427,7 @@ export function setArt(brown, id, hue, customFace) {
   return wrap(
     body +
       head +
-      transform(hatTransforms[id - 6] ?? 'translate(16 -4) scale(.55)', themedArt(1, id, hue)),
+      transform(hatTransforms[id - 6] ?? 'translate(16 -4) scale(.55)', themedArt(1, id, hatHue)),
   );
 }
 function newMoveArt(i) {
@@ -636,6 +636,79 @@ function collectionArt(tab, id, color) {
     p('M24 8Q36 17 48 8L59 14 69 39 56 45 52 36 56 54Q36 60 16 54L20 36 16 45 3 39 13 14Z', hue);
   const buttonRow = (x, ys) => ys.map((y) => dot(x, y, 2.1, gold, ink)).join('');
   const cap = (hue) => p('M13 41Q14 10 36 10T59 41Z', hue);
+  if (id === 22) {
+    if (tab === 0)
+      return coat(color) + line('M23 11Q31 25 50 26M19 51Q36 55 53 51M8 35l9 4m38 0 9-4', milk, 4)
+        + line('M20 32H52', gold, 4) + flower(29, 42, 4) + flower(43, 45, 3);
+    if (tab === 1)
+      return line('M9 41 60 11M52 16V41M60 11V34', '#c38435', 3)
+        + dot(52, 42, 4, color, ink) + dot(60, 35, 3, gold, ink) + flower(19, 20, 7)
+        + [0, 72, 144, 216, 288].map((a) => transform('rotate(' + a + ' 33 29)',
+          dot(33, 18, 8, color, ink))).join('') + dot(33, 29, 6, gold);
+    return line('M29 21Q36 1 43 21M36 43V56', ink, 3)
+      + p('M24 19H48Q68 49 36 49T24 19Z', color) + line('M24 21H48M33 55H39', gold, 5)
+      + flower(36, 35, 6);
+  }
+  if (id === 23) {
+    if (tab === 0)
+      return coat(color) + line('M23 11 45 31M49 11 28 31', milk, 5) + line('M20 32H52', gold, 5)
+        + line('M21 48h11q6-1 2-5l-3-1q-4-7-7 0l2 2M36 48h11q6-1 2-5l-3-1q-4-7-7 0l2 2', gold, 2);
+    if (tab === 1)
+      return cap(color) + line('M9 25H63M14 39H58', gold, 5)
+        + dot(9, 25, 4, '#51c3aa', ink) + dot(63, 25, 4, '#51c3aa', ink)
+        + p('M36 40Q18 34 19 17L30 23 36 6 42 23 53 17Q54 34 36 40Z', gold)
+        + dot(36, 28, 6, '#51c3aa', ink);
+    return line('M36 5V16M31 41l-2 13m12-13 2 13', color, 4)
+      + line('M36 17Q55 4 49 21Q68 36 47 36Q47 53 36 42Q25 53 25 36Q4 36 23 21Q17 4 36 17Z', color, 5)
+      + p('M36 14 51 29 36 44 21 29Z', color, ink, 1.4) + dot(36, 29, 6, gold);
+  }
+  if (id === 24) {
+    const fish = (hue) => p('M4 0Q19-17 32 0Q19 17 4 0L-4 6V-6Z', hue, ink, 1.6)
+      + dot(24, -1, 1.8, ink) + line('M13-5Q18 0 13 5', milk, 2.1);
+    if (tab === 0)
+      return coat(color) + line('M24 11 47 26M19 29H53M17 51H55', gold, 4)
+        + transform('translate(24 40) scale(.86)', fish(red));
+    if (tab === 1)
+      return p('M36 47Q14 49 8 21Q23 20 29 30Q24 15 36 6Q48 15 43 30Q49 20 64 21Q58 49 36 47Z', color)
+        + line('M13 27Q26 30 36 45Q46 30 59 27M36 15V44', gold, 2)
+        + line('M18 46H54', '#388f89', 6) + dot(36, 31, 7, milk, ink);
+    return line('M23 20 36 6 49 20M36 43V56', gold, 4) + dot(36, 8, 4, color, ink)
+      + transform('translate(19 19) rotate(65)', fish(color))
+      + transform('translate(41 45) rotate(-65)', fish('#50bfa1'));
+  }
+  if (id === 25 || id === 26) {
+    const skirt = id === 26;
+    if (tab === 0) {
+      const robe = coat(color)
+        + line('M8 35l9 4m38 0 9-4M18 50Q36 54 54 50M21 13Q36 30 51 13', milk, 5);
+      return skirt
+        ? robe + line('M20 32H52M24 48l2-12m22 12-2-12', gold, 2.8) + flower(36, 31, 5)
+          + flower(30, 43, 3) + flower(43, 43, 3)
+        : robe + line('M36 21V46M29 29h14M29 40h14', gold, 3) + buttonRow(36, [29, 40]);
+    }
+    if (tab === 1) {
+      const spiral = 'M24 22C15 7 1 20 7 31C11 39 22 34 17 26Q15 23 13 27';
+      const curl = line(spiral, ink, 8) + line(spiral, '#ffbd58', 5);
+      const pair = curl + transform('translate(72 0) scale(-1 1)', curl);
+      if (skirt)
+        return line('M9 40Q29 4 54 23L63 40', color, 6) + pair
+          + line('M12 39V52M60 39V52', gold, 4) + flower(12, 37, 4.5)
+          + flower(60, 37, 4.5) + flower(36, 17, 5);
+      return cap(milk) + line('M14 41H58', color, 6) + pair + dot(36, 28, 12, '#ffddad')
+        + dot(31, 29, 1.9, ink) + dot(41, 29, 1.9, ink)
+        + line('M34 33Q36 36 38 33', ink, 1.5)
+        + [29, 36, 43].map((x) => dot(x, 18, 5, milk, '#e5c796')).join('')
+        + dot(36, 9, 4, color, ink);
+    }
+    const cord = line('M19 7 36 22 53 7', gold, 3);
+    if (skirt)
+      return cord + line('M33 39V54M39 39V54', red, 4)
+        + [0, 72, 144, 216, 288].map((a) => transform('rotate(' + a + ' 36 27)',
+          dot(36, 17, 8, color, '#bd8245'))).join('') + dot(36, 27, 6, gold, ink);
+    return cord + line('M23 32V51M49 32V51', color, 5)
+      + p('M28 20Q36 9 44 20C62 14 62 41 46 34Q36 45 26 34C10 41 10 14 28 20Z', gold)
+      + dot(36, 27, 6, color) + dot(36, 46, 7, gold, ink) + dot(36, 49, 2, ink);
+  }
   if (tab === 0)
     switch (id) {
       case 12:

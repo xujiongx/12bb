@@ -296,3 +296,39 @@ test('所有出场动作与穿搭经角色包往返后可恢复，换人时同�
     }
   }
 });
+
+test('中国风套装沿用旧编号，三类单品可混搭换色并通过角色包往返', () => {
+  const old = [[21, 11], [20, 5], [19, 5]];
+  const reload = (choices) =>
+    validateCharacter(JSON.parse(JSON.stringify({ ...builtInCharacters[0], choices }))).choices;
+  assert.deepEqual(reload(old), old);
+  assert.equal(sets[15].name, '摇滚歌手');
+  assert.equal(labels[1][24], '莲花冠');
+  assert.deepEqual(labels.map((row) => row[25]), ['祥云羊绒袄', '卷角小羊帽', '金铃长命锁']);
+  assert.deepEqual(labels.map((row) => row[26]), ['红梅羊绒袄裙', '梅花羊角发箍', '梅花璎珞']);
+  assert.deepEqual(wearSet(sets[19]), [[25, 9], [25, 9], [25, 5]]);
+  assert.deepEqual(wearSet(sets[20]), [[26, 5], [26, 5], [26, 0]]);
+  const preview = setArt(true, 25, palette[1], undefined, palette[5]);
+  assert.ok(preview.includes(palette[1]) && preview.includes(palette[5]));
+  const actors = [testBear(0), testBear(1)];
+  for (const [offset, name] of ['梅雪迎春', '青玉祥云', '锦鲤纳福', '瑞羊送福', '绒羊报春'].entries()) {
+    const set = sets[offset + 16];
+    assert.equal(set.name, name);
+    assert.deepEqual(set.items, Array(3).fill(offset + 22));
+    assert.equal(currentSet(reload(wearSet(set))), offset + 16);
+    const mix = labels.map((_, k) => [22 + ((k + offset) % 5), k + offset]);
+    assert.deepEqual(reload(mix), mix);
+    for (const b of actors) {
+      wardrobe(b, b.index ? mix : wearSet(set));
+      assert.equal(b.holdsProp, false);
+      pose(b, 7, 1, 1, 0, 0, true, true);
+      fitWardrobe(b);
+      b.root.updateMatrixWorld();
+      assert.ok(!new Box3().setFromObject(b.extras).isEmpty());
+    }
+    const bad = structuredClone(mix);
+    const category = offset % labels.length;
+    bad[category][0] = labels[category].length;
+    assert.throws(() => reload(bad));
+  }
+});
