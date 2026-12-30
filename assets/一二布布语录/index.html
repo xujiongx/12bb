@@ -34,7 +34,15 @@ audio{width:100%;height:40px;display:block}
 .actions button{background:var(--gold);border-color:#f0c95f;font-weight:600}
 #info{font-size:13px;color:var(--sub);padding:11px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 #info p{margin-bottom:4px}
-#collection:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;background:var(--mint);padding:10px 12px;margin-bottom:12px;border-radius:14px}
+.panel{background:var(--mint);padding:12px 14px;margin-bottom:12px;border-radius:14px;font-size:14px}
+.panel .files{margin-top:8px}.panel b{display:block;margin-bottom:3px;color:var(--teal)}
+.files .btn[aria-current=true]{background:var(--teal);border-color:var(--teal);color:white}
+.files .btn{min-height:36px;padding:7px 11px}
+#compare{width:100%;background:#fff3d4;border-color:#f1dcad;margin-bottom:12px;font-size:14px}
+#collection:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:8px 0 12px}
+#audition{font-size:13px;font-weight:600;color:var(--teal);margin-top:5px}
+#audition:empty{display:none}
+.filters select{max-width:100%}
 #story{font-size:14px;max-width:100%;padding:7px 10px;min-height:36px}
 .filters{margin-bottom:12px;flex-wrap:wrap}
 .filters input{min-width:140px;flex:1 1 180px}
@@ -66,12 +74,13 @@ audio{clear:both}.actions{margin:10px 0}.record{padding:12px 9px;gap:7px}.play{h
 <body>
 <main>
 <header>
-  <div><h1>一二布布 <span>口头禅与语录</span></h1><p class="sub">180 条公开剪辑　·　24 kHz 单声道 WAV</p></div>
-  <nav class="files" aria-label="下载整套文件">
-    <a href="#douyin" class="btn primary">抖音对白 · 120 条</a>
+  <div><h1>一二布布 <span>口头禅与语录</span></h1><p class="sub">抖音对白对照　·　24 kHz 单声道 WAV</p></div>
+  <nav class="files" aria-label="切换选集">
+    <a href="#reference" class="btn">指定原片 · 4 句</a>
+    <a href="#fresh" class="btn">新收对白</a>
+    <a href="#matches" class="btn">候选 · 12 句</a>
+    <a href="#douyin" class="btn">其他抖音 · 120 句</a>
     <a href="videos.html">看视频素材</a>
-    <a href="逐句连听.wav" download>全部公开连听</a><a href="逐句连听.srt" download>全部公开字幕</a>
-    <a href="录音棚台本.txt" download>全部台本</a><a href="公开对白台本.txt" download>公开对白台本</a><a href="素材清单.json" download>清单 JSON</a>
   </nav>
 </header>
 <div class="layout">
@@ -80,22 +89,50 @@ audio{clear:both}.actions{margin:10px 0}.record{padding:12px 9px;gap:7px}.play{h
   <div class="meta"><span class="badge" id="speaker"></span><span id="category"></span></div>
   <h2 id="phrase"></h2>
   <audio controls preload="metadata" aria-label="当前单句"></audio>
+  <p id="audition" role="status"></p>
   <div class="actions"><button id="copy">复制台词</button><a id="download" class="btn" download>单句 WAV ↓</a></div>
+  <button id="compare" hidden>先听指定原片，再听本句</button>
   <div id="info">
     <p>配图建议　<a id="art" target="_blank" rel="noopener"></a></p>
     <p><span id="label"></span>　<a id="source" target="_blank" rel="noopener noreferrer"></a></p>
     <p id="detail"></p>
+    <p id="credit"></p>
   </div>
 </aside>
 <section class="library" aria-label="台词列表">
+  <div class="panel" id="refPanel">
+    <b>一二会叫布布千万遍，布布会回答一二千万遍</b>
+    布耶二发布 · 抖音原声署名「一布倾心」。从同一视频提取人声，保留开头两轮问答的停顿。下方单句已去重。
+    <div class="files">
+      <button class="primary" id="playScene">▶ 听两轮问答 · 5.1 秒</button>
+      <a href="抖音对照/两轮问答.wav" download>问答 WAV</a><a href="抖音对照/两轮问答.srt" download>字幕</a>
+      <a href="https://www.douyin.com/video/7716563935394094483" target="_blank" rel="noopener noreferrer">抖音原片 ↗</a>
+    </div>
+  </div>
+  <div class="panel" id="candidatePanel" hidden>
+    <b>其他 3 条抖音视频 · 一二和布布各 6 句</b>
+    按音色和音高初筛，原声编号与指定视频不同。点选台词后，用播放器下方的按钮对照同角色的声音。
+  </div>
+  <div class="panel" id="origin" hidden></div>
   <div class="filters">
     <input type="search" id="query" placeholder="搜台词、语气、编号或来源" aria-label="搜索台词">
-    <select id="kind" aria-label="音频来源"><option selected>公开剪辑</option><option value="douyin">抖音对白 · 120 条</option><option value="new">上辑 P25–P60</option><option>项目录音</option><option>合成试配</option><option value="">全部来源</option></select>
+    <select id="kind" aria-label="音频来源">
+      <option value="reference" selected>指定抖音原片 · 4 句</option>
+      <option value="fresh">新收抖音对白</option>
+      <option value="matches">抖音候选 · 12 句</option>
+      <option value="douyin">其他抖音 · 120 句</option>
+      <optgroup label="历史素材">
+        <option value="github">GitHub 旧库 · 60 条</option>
+        <option value="new">GitHub 上辑 P25–P60</option>
+        <option value="公开剪辑">混合旧合辑 · 180 条</option>
+        <option>项目录音</option><option>合成试配</option><option value="">全部来源</option>
+      </optgroup>
+    </select>
   </div>
   <div id="collection" hidden>
     <select id="story" aria-label="按抖音情节筛选"><option value="">全部情节</option></select>
     <nav class="files" aria-label="抖音对白整辑">
-      <a href="抖音连听.wav" download>抖音连听 4′39″</a>
+      <a href="抖音连听.wav" download>120 句连听 4′39″</a>
       <a href="抖音连听.srt" download>字幕</a>
       <a href="抖音对白台本.txt" download>台本</a>
     </nav>
@@ -108,7 +145,14 @@ audio{clear:both}.actions{margin:10px 0}.record{padding:12px 9px;gap:7px}.play{h
   <div id="list"></div><p hidden id="empty">没有匹配的台词。<button id="clear">清空筛选</button></p>
 </section>
 </div>
-<footer>完整连听和字幕只含 P01–P180。抖音选集为 P61–P180，角色与台词根据原片整理，部分来源可能使用 AI。合成试配用 12bb 内置声线朗读公开标题和配文。请在发布、训练或商用前核对授权。<a href="README.md">来源与用法</a></footer>
+<footer>角色按原片语境推定，未确认配音者或是否使用 AI。人声分离可能影响音质。发布、训练或商用前请核对授权。<a href="README.md">来源与用法</a> · <a href="素材清单.json" download>清单 JSON</a>
+  <details><summary>历史文件 · 含 GitHub 旧库与其他来源</summary>
+    <nav class="files" aria-label="历史合辑">
+      <a href="逐句连听.wav" download>混合连听 P01–P180</a><a href="逐句连听.srt" download>混合字幕</a>
+      <a href="公开对白台本.txt" download>混合对白台本</a><a href="录音棚台本.txt" download>含录音和试配的台本</a>
+    </nav>
+  </details>
+</footer>
 </main>
 <div id="notice" role="status"></div>
 <script type="application/json" id="catalog">{
@@ -4695,20 +4739,182 @@ audio{clear:both}.actions{margin:10px 0}.record{padding:12px 9px;gap:7px}.play{h
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A070-%E8%BF%98%E5%BE%97%E6%98%AF%E6%88%91%E7%9A%84%E5%B0%8F%E6%A3%89%E8%A2%84.mp3"
     }
   ],
-  "mixKind": "公开剪辑"
+  "mixKind": "公开剪辑",
+  "reference": {
+    "url": "https://www.douyin.com/video/7716563935394094483",
+    "shareUrl": "https://v.douyin.com/bIXUoIrSeuQ/",
+    "title": "一二会叫布布千万遍，布布会回答一二千万遍❤️",
+    "author": "布耶二",
+    "sourceDurationMs": 14744,
+    "soundId": "7708664729644206875",
+    "credit": "一布倾心（记得点关注哦）",
+    "clips": [
+      {
+        "id": "D01",
+        "role": "一二",
+        "text": "布布！",
+        "scene": "呼唤",
+        "art": "../一二布布第二辑/155-一二-门边探头.webp",
+        "wav": "抖音对照/D01-一二-布布.wav",
+        "samples": 18024,
+        "sourceMs": [
+          42,
+          703
+        ],
+        "occurrencesMs": [
+          42,
+          2275,
+          5209,
+          7975,
+          10942
+        ],
+        "note": "称呼按原片字幕。对齐同一句的重复片段，提取人声并调整音量。"
+      },
+      {
+        "id": "D02",
+        "role": "布布",
+        "text": "怎么了，小宝？",
+        "scene": "关心",
+        "art": "../一二布布第四辑/388-布布-探头张望.webp",
+        "wav": "抖音对照/D02-布布-怎么了小宝.wav",
+        "samples": 24240,
+        "sourceMs": [
+          1030,
+          1950
+        ],
+        "occurrencesMs": [
+          1030,
+          5997,
+          12097
+        ],
+        "note": "对齐同一句的重复片段，提取人声并调整音量。"
+      },
+      {
+        "id": "D03",
+        "role": "布布",
+        "text": "嗯？",
+        "scene": "应声",
+        "art": "../一二布布/080-布布-眨眼发呆.webp",
+        "wav": "抖音对照/D03-布布-嗯.wav",
+        "samples": 8520,
+        "sourceMs": [
+          3310,
+          3575
+        ],
+        "occurrencesMs": [
+          3310,
+          9343
+        ],
+        "note": "很短，按原片字幕标注。对齐同一句的重复片段，提取人声并调整音量。"
+      },
+      {
+        "id": "D04",
+        "role": "一二",
+        "text": "没事。",
+        "scene": "回应",
+        "art": "../一二布布/023-一二-害羞.gif",
+        "wav": "抖音对照/D04-一二-没事.wav",
+        "samples": 16800,
+        "sourceMs": [
+          4360,
+          4970
+        ],
+        "occurrencesMs": [
+          4360,
+          10027,
+          13360
+        ],
+        "note": "对齐同一句的重复片段，提取人声并调整音量。"
+      }
+    ],
+    "mix": "抖音对照/两轮问答.wav",
+    "sequence": [
+      {
+        "id": "D01",
+        "start": 288,
+        "end": 18312
+      },
+      {
+        "id": "D02",
+        "start": 24000,
+        "end": 48240
+      },
+      {
+        "id": "D01",
+        "start": 53880,
+        "end": 71904
+      },
+      {
+        "id": "D03",
+        "start": 78720,
+        "end": 87240
+      },
+      {
+        "id": "D04",
+        "start": 103920,
+        "end": 120720
+      }
+    ],
+    "candidates": [
+      "P122",
+      "P123",
+      "P124",
+      "P99",
+      "P101",
+      "P102",
+      "P104",
+      "P105",
+      "P107",
+      "P151",
+      "P152",
+      "P153"
+    ]
+  },
+  "douyinSoundIds": {
+    "7712452242159348132": "7712452153352145673",
+    "7707252373303847273": "7390279383657859073",
+    "7684656905801972835": "7684656844258102057",
+    "7688367794799073651": "7688367749134813978",
+    "7676285909831210074": "7676285845829176074",
+    "7719159312396458658": "7719159266447428361",
+    "7623358813668899814": "7623358769950509874",
+    "7680920012303858406": "7680919988680526602",
+    "7692034579258940608": "7692034521969396522",
+    "7715037886516617187": "7715037864945535753",
+    "7710212138874731683": "7710212106913647402",
+    "7525022050369604924": "7525022003481332521",
+    "7463829324131536162": "7463829211132824374",
+    "7651554358086418161": "7651554332349254438",
+    "7716968722832877019": "7716968701886532406",
+    "7674487504733504419": "7674487364332374818",
+    "7684629131997346707": "7684629101550045994",
+    "7721800418557142858": "7721800246514240306",
+    "7720721142286489252": "7720721037368855346"
+  }
 }</script>
 <script>
 const $ = selector => document.querySelector(selector)
-const {clips,sampleRate,mixKind} = JSON.parse($('#catalog').textContent)
+const {clips,sampleRate,mixKind,reference,douyinSoundIds,supplement} = JSON.parse($('#catalog').textContent)
+const examples = reference.clips.map(item => ({
+  ...item, kind:'reference', platform:'抖音', story:'指定原片', url:reference.url,
+  transcription:'字幕核对', source:'抖音 · ' + reference.author + ' · 一布倾心原声'
+}))
+const allRows = [...examples, ...supplement, ...clips]
+const byId = new Map(allRows.map(row => [row.id,row]))
+const candidates = reference.candidates.map(id => byId.get(id))
 const audio = $('audio')
+const preview = new Audio()
+let previewMode = ''
 const storyPicker = $('#story')
-const stories = new Map()
-for (const item of clips) {
-  if (item.platform === '抖音') stories.set(item.story, (stories.get(item.story) || 0) + 1)
+function setStories(rows) {
+  const stories = new Map()
+  for (const row of rows) stories.set(row.story, (stories.get(row.story) || 0) + 1)
+  storyPicker.replaceChildren(new Option('全部情节', ''))
+  for (const [name, count] of stories) storyPicker.add(new Option(name + ' · ' + count + ' 条', name))
 }
-for (const [story, count] of stories) storyPicker.add(new Option(story + ' · ' + count + ' 条', story))
+const isLegacy = item => item.kind === mixKind && !item.platform
 function describe(item) {
-  return [item.id, item.platform || item.kind, item.story, item.scene].filter(Boolean).join(' · ')
+  return [item.id, isLegacy(item) ? 'GitHub 旧库' : item.platform || item.kind, item.story, item.scene].filter(Boolean).join(' · ')
 }
 let selected, visible, role = '', continuous = false, noticeTimer
 // Chrome may navigate to local files even when a download attribute is present.
@@ -4720,7 +4926,6 @@ if (location.protocol === 'file:') {
     link.title = '新标签打开，可在浏览器中另存'
   }
   $('#download').textContent = '打开单句 ↗'
-  $('.files').setAttribute('aria-label','在新标签中打开素材文件')
 }
 function notice(text) {
   $('#notice').textContent = text
@@ -4748,10 +4953,13 @@ function select(item, play = false) {
     $('#image').src = $('#art').href = item.art
     $('#image').alt = $('#art').textContent = item.art.split('/').pop().replace(/\.[^.]+$/,'')
     $('#source').href = item.url
-    $('#source').textContent = item.source
+    $('#source').textContent = (isLegacy(item) ? 'GitHub · ' : '') + item.source
     $('#label').textContent = item.transcription
     const times = item.sourceMs ? '原文件 ' + item.sourceMs.map(t => (t/1000).toFixed(3)).join('–') + ' 秒。' : ''
     $('#detail').textContent = times + item.note
+    const soundId = item.kind === 'reference' ? reference.soundId : douyinSoundIds[item.url.split('/').pop()]
+    $('#credit').textContent = soundId ? '抖音原声编号 ' + soundId : isLegacy(item) ? 'technology1521/yier-bubu-media，首发平台未核实。' : ''
+    $('#compare').hidden = !soundId || item.kind === 'reference'
     $('#copy').textContent = item.role === '双人' ? '复制拟声' : '复制台词'
   }
   if (play) audio.play().catch(e => {
@@ -4762,30 +4970,82 @@ function select(item, play = false) {
   })
   update()
 }
+function stopPreview() {
+  preview.pause()
+  previewMode = ''
+  $('#audition').textContent = ''
+  $('#playScene').textContent = '▶ 听两轮问答 · 5.1 秒'
+  $('#compare').textContent = '先听指定原片，再听本句'
+}
 function stop() {
+  stopPreview()
   continuous = false
   audio.pause()
   update()
+}
+function audition(mode) {
+  const cancel = previewMode === mode
+  stop()
+  if (cancel) return
+  previewMode = mode
+  if (mode === 'scene') {
+    preview.src = reference.mix
+    $('#playScene').textContent = '■ 停止问答'
+    $('#audition').textContent = '正在播放指定视频开头的两轮问答'
+  } else {
+    const ref = selected.role === '布布' ? examples[1] : selected.text.includes('布布') ? examples[0] : examples[3]
+    audio.currentTime = 0
+    preview.src = ref.wav
+    $('#compare').textContent = '■ 停止对照'
+    $('#audition').textContent = '指定原片 ' + ref.id + '「' + ref.text + '」 → ' + selected.id
+  }
+  preview.play().catch(error => {
+    if (error.name !== 'AbortError') { stopPreview(); notice('无法打开对照文件。') }
+  })
+}
+$('#playScene').onclick = () => audition('scene')
+$('#compare').onclick = () => audition('pair')
+preview.onended = () => {
+  const pair = previewMode === 'pair'
+  stopPreview()
+  if (pair) select(selected,true)
+}
+const collections = {
+  reference: examples, matches: candidates, fresh: supplement,
+  douyin: clips.filter(item => item.platform === '抖音'),
+  github: clips.filter(isLegacy), new: clips.filter(row => isLegacy(row) && Number(row.id.slice(1)) >= 25)
+}
+const notes = {
+  douyin:'19 个抖音视频，含不同配音。角色按剧情推定，部分原片可能使用 AI。',
+  fresh:'本次新增的抖音单句，按情节和说话人筛选。可与指定视频逐句对照。',
+  github:'P01–P60 来自 GitHub 的 technology1521/yier-bubu-media，首发平台未核实。',
+  [mixKind]:'此合辑同时收录 GitHub 旧库和抖音剪辑。'
 }
 function render() {
   if (selected) stop()
   const terms = $('#query').value.trim().toLowerCase().split(/\s+/)
   const kind = $('#kind').value
-  const douyin = kind === 'douyin'
-  $('#collection').hidden = !douyin
-  visible = clips.filter(item => {
-    if (douyin) {
-      if (item.platform !== '抖音' || (storyPicker.value && storyPicker.value !== item.story)) return false
-    } else if (kind === 'new') {
-      const n = Number(item.id.slice(1))
-      if (item.kind !== mixKind || n < 25 || n > 60) return false
-    } else if (kind && item.kind !== kind) return false
-    const search = [item.id,item.role,item.scene,item.text,item.transcription,item.source,item.art.split('/').pop()].join(' ').toLowerCase()
+  const group = collections[kind] || (kind ? clips.filter(item => item.kind === kind) : allRows)
+  const stories = ['fresh','douyin','matches'].includes(kind)
+  $('#refPanel').hidden = kind !== 'reference'
+  $('#candidatePanel').hidden = kind !== 'matches'
+  $('#origin').textContent = notes[kind === 'new' ? 'github' : kind] || ''
+  $('#origin').hidden = !$('#origin').textContent
+  for (const link of document.querySelectorAll('header a[href^="#"]')) link.setAttribute('aria-current',link.hash === '#' + kind)
+  $('#collection').hidden = !stories
+  $('#collection nav').hidden = kind !== 'douyin'
+  if (stories && storyPicker.dataset.kind !== kind) {
+    setStories(group)
+    storyPicker.dataset.kind = kind
+  }
+  visible = group.filter(item => {
+    if (stories && storyPicker.value && storyPicker.value !== item.story) return false
+    const search = [item.id,item.role,item.scene,item.text,item.transcription,item.source,describe(item),item.art.split('/').pop()].join(' ').toLowerCase()
     return (!role || item.role === role) && terms.every(t =>
-      /^[pqr]\d{2,}$/.test(t) ? item.id.toLowerCase() === t : search.includes(t))
+      /^[dnpqr]\d{2,}$/.test(t) ? item.id.toLowerCase() === t : search.includes(t))
   })
   $('#list').replaceChildren()
-  $('#count').textContent = visible.length + ' / ' + clips.length + ' 条'
+  $('#count').textContent = visible.length + ' / ' + group.length + ' 条'
   $('#empty').hidden = !!visible.length
   $('#list').hidden = !visible.length
   $('#player').hidden = !visible.length
@@ -4801,6 +5061,7 @@ function render() {
     el.querySelector('small').textContent = describe(item)
     el.querySelector('.dur').textContent = (item.samples/sampleRate).toFixed(2) + 's'
     el.onclick = () => {
+      stopPreview()
       if (selected === item && !audio.paused) return stop()
       continuous = false
       select(item,true)
@@ -4824,17 +5085,19 @@ for (const button of document.querySelectorAll('[data-role]')) {
 }
 $('#clear').onclick = () => {
   $('#query').value = ''
-  $('#kind').value = mixKind
+  $('#kind').value = 'reference'
   storyPicker.value = ''
   $('[data-role=""]').click()
 }
 $('#listen').onclick = () => {
+  stopPreview()
   if (continuous) return stop()
   continuous = true
   if (visible[0] === selected) audio.currentTime = 0
   select(visible[0],true)
 }
-audio.onplay = audio.onpause = update
+audio.onplay = () => { stopPreview(); update() }
+audio.onpause = update
 audio.onended = () => {
   const next = visible[visible.indexOf(selected)+1]
   if (continuous && next) select(next,true)
@@ -4850,16 +5113,17 @@ $('#copy').onclick = async () => {
   }
 }
 function openClip() {
-  const row = clips.find(item => item.id === location.hash.slice(1).toUpperCase())
   const collection = location.hash.slice(1)
+  const row = byId.get(collection.toUpperCase())
   storyPicker.value = ''
-  $('#kind').value = ['new','douyin'].includes(collection) ? collection : row?.kind || mixKind
+  $('#kind').value = Object.hasOwn(collections,collection) ? collection :
+    row?.kind === mixKind ? (isLegacy(row) ? 'github' : 'douyin') : row?.kind || 'reference'
   $('#query').value = row?.id || ''
   $('[data-role=""]').click()
 }
 window.addEventListener('hashchange', openClip)
-$('a[href="#douyin"]').onclick = () => {
-  if (location.hash === '#douyin') openClip()
+for (const link of document.querySelectorAll('header a[href^="#"]')) {
+  link.onclick = () => { if (location.hash === link.hash) openClip() }
 }
 openClip()
 </script>
