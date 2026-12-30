@@ -30,6 +30,26 @@ test('断网素材页默认只听公开剪辑，视频可按场景找对白，�
   await page.click('#clear');
   assert.equal(await page.inputValue('#kind'), '公开剪辑');
 
+  const douyin = clips.filter(row => row.platform === '抖音');
+  await page.click('a[href="#douyin"]');
+  await page.waitForSelector('#story');
+  assert.deepEqual(await rows.evaluateAll(els => els.map(el => el.dataset.id)), douyin.map(row => row.id));
+  await page.selectOption('#story', '买早餐');
+  await page.click('[data-role="布布"]');
+  assert.deepEqual(await rows.evaluateAll(els => els.map(el => el.dataset.id)),
+    douyin.filter(row => row.story === '买早餐' && row.role === '布布').map(row => row.id));
+  await page.fill('#query', '刷牙');
+  assert.equal(await rows.count(), 1);
+  assert.equal(await page.getAttribute('#source', 'href'), douyin.find(row => row.id === 'P68').url);
+  await page.click('a[href="#douyin"]');
+  assert.equal(await rows.count(), douyin.length);
+  for (const id of ['P10', 'P100', 'P18', 'P180']) {
+    await page.goto(new URL('index.html#' + id, root).href);
+    await page.waitForSelector('[data-id="' + id + '"][aria-current="true"]');
+    assert.equal(await rows.count(), 1);
+    assert.equal(await page.getAttribute('#download', 'href'), clips.find(row => row.id === id).wav);
+  }
+
   await page.click('[href="videos.html"]');
   await page.waitForSelector('video');
   assert.equal(await page.locator('video').count(), local.length);

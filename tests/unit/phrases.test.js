@@ -76,6 +76,34 @@ test('口头禅逐句音频不重复，连听轨与字幕按采样位置对齐',
   assert.equal(text('逐句连听.srt'), blocks.join('\n\n'));
 });
 
+test('抖音选集可追溯到原片，单句、专辑时间轴和台本相互对应', () => {
+  const rows = clips.filter(row => row.platform === '抖音');
+  assert.ok(rows.length >= 120);
+  const mix = decodeWav(read('抖音连听.wav'));
+  assert.equal(checkVoice(mix).status, 'pass');
+  const lastSourceEnd = new Map(), blocks = [], lines = [];
+  let last = 0;
+  for (const row of rows) {
+    const { id, url, sourceMs: [from, to], douyinStart: start, douyinEnd: end } = row;
+    assert.equal(row.kind, catalog.mixKind, id);
+    assert.match(url, /^https:\/\/www\.douyin\.com\/video\/\d+$/);
+    assert.ok(row.author && row.story && row.source.includes(row.author), id);
+    assert.ok(from >= (lastSourceEnd.get(url) ?? 0) && to > from && to <= row.sourceDurationMs, id);
+    lastSourceEnd.set(url, to);
+    assert.equal(start - last, last ? rate * 275 / 1000 : 0, id);
+    assert.equal(end - start, row.samples, id);
+    assert.ok(mix.subarray(last, start).every(sample => sample === 0), id);
+    assert.deepEqual(mix.subarray(start, end), decodeWav(read(row.wav)), id);
+    last = end;
+    const line = row.role + '：' + row.text;
+    lines.push(line);
+    blocks.push([blocks.length + 1, stamp(start) + ' --> ' + stamp(end), line].join('\n'));
+  }
+  assert.equal(last, mix.length);
+  assert.equal(text('抖音连听.srt'), blocks.join('\n\n'));
+  assert.equal(text('抖音对白台本.txt'), lines.join('\n'));
+});
+
 test('保留修复后的称呼和逗号，降低 Q03 两个停顿里的残音', () => {
   const get = id => decodeWav(read(clips.find(row => row.id === id).wav));
   const q09 = get('Q09');

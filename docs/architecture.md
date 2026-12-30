@@ -89,7 +89,7 @@
 
 ## 音频处理与推理
 
-[公开音视频素材](../assets/一二布布语录/README.md)独立于合成管线。试听页和视频页各自内嵌 JSON 清单以支持本地文件直接打开。视频通过 `suggestion` 引用公开音频编号，按 `index.html#P25` 这样的地址定位单句。音频清单的 `mixKind` 指定哪些条目进入连听轨和同步字幕。外部视频和语音不进入参考音、合成缓存和用户成品。
+[公开音视频素材](../assets/一二布布语录/README.md)独立于合成管线。试听页和视频页各自内嵌 JSON 清单以支持本地文件直接打开。视频通过 `suggestion` 引用公开音频编号，按 `index.html#P25` 这样的地址定位单句。音频清单的 `mixKind` 指定哪些条目进入连听轨和同步字幕。抖音剪辑还以 `platform` 标记来源，`story` 用于按情节筛选，`douyinStart` 和 `douyinEnd` 指向抖音选集内的采样位置。外部视频和语音不进入参考音、合成缓存和用户成品。
 
 [参考录音](../src/audio/references.js) 和[示例配音](../src/audio/recordings.js) 以数据 URL 内联，首次使用时按段解码。[engine.js](../src/audio/engine.js) 保留已有播放器和录音棚使用的接口。[synthesizer.js](../src/audio/synthesizer.js) 解析音色、加载模型、控制取消，并在同一 Worker 中逐句推理。同一时间只接受一个请求。预制录音和合成缓存都未命中时才需要加载模型。
 

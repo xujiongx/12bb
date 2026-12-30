@@ -10,7 +10,7 @@
 
 在[离线试听页](../assets/一二布布语录/index.html)挑选单句，点「复制台词」即可粘贴进录音棚。也可以从[台本](../assets/一二布布语录/录音棚台本.txt)批量选择。剪辑时直接取 WAV 和[清单](../assets/一二布布语录/素材清单.json)中的配图路径。连听轨与同名 SRT 同步，重新合成后需重新定时。
 
-试听默认只选公开剪辑。[本次新增](../assets/一二布布语录/index.html#new)从 P25 开始，也可取[公开对白台本](../assets/一二布布语录/公开对白台本.txt)。使用 `clips.filter(row => row.kind === mixKind)` 取得连听顺序。只有入轨的 P 条目带起止采样点。按文件名或编号引用单句时，项目录音 R 和试配 Q 仍可单独使用。
+试听默认只选公开剪辑。[抖音对白](../assets/一二布布语录/index.html#douyin)覆盖 P61–P180，可按情节、角色、上传者或精确编号筛选。原[上辑入口](../assets/一二布布语录/index.html#new)仍指向 P25–P60。可单独取[抖音台本](../assets/一二布布语录/抖音对白台本.txt)或[公开对白台本](../assets/一二布布语录/公开对白台本.txt)。使用 `clips.filter(row => row.kind === mixKind)` 取得连听顺序。只有入轨的 P 条目带起止采样点。完整连听使用 `start`、`end`。抖音专辑筛选 `platform === "抖音"`，按 `story` 分组，使用 `douyinStart`、`douyinEnd` 取该专辑的时间。两者均需除以 `sampleRate` 换算为秒。按文件名或编号引用单句时，项目录音 R 和试配 Q 仍可单独使用。
 
 [视频页](../assets/一二布布语录/videos.html)的本地素材均无声，点建议试听跳到相应的 P 条目。[视频清单](../assets/一二布布语录/视频清单.json)中的 `local` 用 `mp4` 指向文件、`suggestion` 指向音频编号。`online` 只保存在线短剧的来源和看点。更新视频清单时同步页面的 `#videos`。
 
