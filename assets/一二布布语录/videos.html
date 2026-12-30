@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一二布布 · 视频素材</title>
+<style>
+:root{--ink:#402f2b;--sub:#775f55;--line:#e9dfd4;--teal:#146456;--mint:#e3f4ec}
+*{box-sizing:border-box}
+body{margin:0;background:#fffcf7;color:var(--ink);font:15px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:32px clamp(16px,4vw,44px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3.5vw,36px);letter-spacing:-.04em}
+h1 span,a{color:var(--teal)}
+a{text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+header,nav,.filters,.info,.actions,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.info,.actions{justify-content:space-between}
+nav{font-size:14px}
+button,select,input,.btn{border:1px solid var(--line);border-radius:12px;background:white;color:inherit;font:inherit;min-height:42px;padding:9px 14px}
+button,select,.btn{cursor:pointer}
+.btn{text-decoration:none;background:var(--mint);color:var(--teal);border:0;font-weight:600}
+:focus-visible{outline:3px solid #238477;outline-offset:3px}
+.filters{margin-top:22px}
+.tabs{gap:4px;background:#eee7df;padding:4px;border-radius:16px}
+.tabs button{border:0;background:none;min-height:38px;padding:6px 12px;font-weight:600}
+.tabs [aria-pressed=true]{background:var(--teal);color:white}
+input{flex:1 1 180px;min-width:120px}
+#summary,small,.info,footer{color:var(--sub);font-size:13px}
+#summary{margin:14px 0 18px}
+#list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(294px,100%),1fr))}
+article{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+article:hover{border-color:#ba9e87}
+video{display:block;width:100%;height:224px;background:#f6f3ed;object-fit:contain}
+.body{display:flex;flex:1;flex-direction:column;gap:9px;padding:14px 17px;overflow-wrap:anywhere}
+.info{gap:4px;font-variant-numeric:tabular-nums}
+.tag{border-radius:8px;padding:3px 8px;background:#faf0e4;color:#724731}
+h2{font-size:18px;line-height:1.45}
+.pair{font-size:14px}
+.actions{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;gap:6px;font-size:13px}
+.actions a:first-child{font-weight:600}
+#empty{text-align:center;padding:40px}
+footer{margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:620px){main{padding-top:16px}.filters{gap:8px;margin-top:16px}.tabs{width:100%}.tabs button{flex:1;font-size:14px;padding:6px 2px}nav{gap:10px}.btn{padding:9px 11px}input,select{font-size:14px;padding:9px}video{height:210px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>一二布布 <span>视频素材</span></h1>
+<nav><a href="index.html" class="btn">听口头禅</a><a href="视频清单.json" target="_blank" rel="noopener">视频清单 JSON</a><a href="README.md" target="_blank" rel="noopener">来源与用法</a></nav>
+</header>
+<div class="filters">
+<div class="tabs" aria-label="视频来源">
+<button data-tab="local" aria-pressed="true">本地无声 MP4</button>
+<button data-tab="online" aria-pressed="false">在线短剧</button>
+</div>
+<input type="search" aria-label="搜索视频" id="query" placeholder="搜动作、角色、编号或上传者">
+<select id="scene" aria-label="按场景筛选"></select>
+</div>
+<p id="summary" role="status"></p>
+<section id="list" aria-label="视频列表"></section>
+<p id="empty" hidden>没有匹配的视频。 <button id="reset">清空筛选</button></p>
+<footer>本地 MP4 来自 Tenor，保留来源文件的画幅和画面文字。短剧索引来自哔哩哔哩，只有打开原页面时才需联网。上传者信息仅供追溯，发布或商用前请核对授权。</footer>
+</main>
+<script type="application/json" id="videos">{
+  "local": [
+    {
+      "id": "V01",
+      "title": "戴头盔骑小摩托",
+      "role": "双人",
+      "scene": "出门",
+      "mp4": "无声视频/V01-双人-戴头盔骑小摩托.mp4",
+      "width": 332,
+      "height": 498,
+      "seconds": 5.21,
+      "audio": false,
+      "suggestion": "P08",
+      "line": "一二宝，布哥来啦！",
+      "note": "",
+      "owner": "Bubuyier12fan",
+      "url": "https://tenor.com/view/bubu-yier-let%27s-go-scooter-ride-yippee-gif-11127402186288826383",
+      "mediaUrl": "https://media.tenor.com/mmx5VTqmiA8AAAPo/bubu-yier-let%27s-go.mp4",
+      "sha256": "be2b58195756b37cc4a5c613bb13d5f336b153496f0b6f3c7c4d6f8e5220ba35"
+    },
+    {
+      "id": "V02",
+      "title": "跑向镜头",
+      "role": "布布",
+      "scene": "出门",
+      "mp4": "无声视频/V02-布布-跑向镜头.mp4",
+      "width": 414,
+      "height": 498,
+      "seconds": 6.33,
+      "audio": false,
+      "suggestion": "P02",
+      "line": "一二宝别怕，布哥马上来接宝宝。",
+      "note": "",
+      "owner": "kdrmr",
+      "url": "https://tenor.com/view/bubu-dudu-dudu-run-dudu-running-gif-6043423244533845872",
+      "mediaUrl": "https://media.tenor.com/U96Na-XHT3AAAAPo/bubu-dudu.mp4",
+      "sha256": "8ca1a9a9848c1b79c4f1ac35e1e1aff31432ee828d1002b8924b8212a6a237e1",
+      "pixelAspectRatio": "13280:13317"
+    },
+    {
+      "id": "V03",
+      "title": "陪你散步",
+      "role": "双人",
+      "scene": "出门",
+      "mp4": "无声视频/V03-双人-陪你散步.mp4",
+      "width": 640,
+      "height": 640,
+      "seconds": 5.29,
+      "audio": false,
+      "suggestion": "P16",
+      "line": "那我还要和你在一起。",
+      "note": "画面含文字。",
+      "owner": "tietkimthao219",
+      "url": "https://tenor.com/view/tkthao219-bubududu-panda-gif-24083744",
+      "mediaUrl": "https://media.tenor.com/5XPvIJ_iECYAAAPo/tkthao219-bubududu.mp4",
+      "sha256": "4c2354e8566ec60f95e2745ba6cdcd35573bb1574349c1c18485dc6a31050333"
+    },
+    {
+      "id": "V04",
+      "title": "一起坐在洗衣篮里",
+      "role": "双人",
+      "scene": "日常",
+      "mp4": "无声视频/V04-双人-一起坐在洗衣篮里.mp4",
+      "width": 278,
+      "height": 498,
+      "seconds": 5.21,
+      "audio": false,
+      "suggestion": "P17",
+      "line": "臭臭的。",
+      "note": "",
+      "owner": "Bubuyier12fan",
+      "url": "https://tenor.com/view/nice-smell-bubu-yier-lovely-bubu-dudu-happy-day-bubu-dudu-cute-love-bubu-yier-holidays-gif-7639728284370685105",
+      "mediaUrl": "https://media.tenor.com/agXEZcprTLEAAAPo/nice-smell-bubu-yier-lovely-bubu-dudu.mp4",
+      "sha256": "b1911d0cbcf1b2f7296e55cf668b7a109b255ccec3bc468455e7fbea716eea2e"
+    },
+    {
+      "id": "V05",
+      "title": "拿水管洗洗晒晒",
+      "role": "双人",
+      "scene": "日常",
+      "mp4": "无声视频/V05-双人-拿水管洗洗晒晒.mp4",
+      "width": 634,
+      "height": 640,
+      "seconds": 10.5,
+      "audio": false,
+      "suggestion": "P05",
+      "line": "哎呀，你不要说嘛，不要说。",
+      "note": "画面含文字。",
+      "owner": "tietkimthao219",
+      "url": "https://tenor.com/view/tkthao219-bubududu-panda-gif-24250723",
+      "mediaUrl": "https://media.tenor.com/EPInqyaiQ5oAAAPo/tkthao219-bubududu.mp4",
+      "sha256": "e6f88486788f599cfd2f6117447aa5b257cad5402930ce8a80395b3fb79cb403"
+    },
+    {
+      "id": "V06",
+      "title": "坐在桌前看手机",
+      "role": "一二",
+      "scene": "日常",
+      "mp4": "无声视频/V06-一二-坐在桌前看手机.mp4",
+      "width": 628,
+      "height": 640,
+      "seconds": 2.26,
+      "audio": false,
+      "suggestion": "P34",
+      "line": "你为什么不回我的消息？",
+      "note": "",
+      "owner": "ReverieDreamer",
+      "url": "https://tenor.com/view/mimibubu-gif-24985024",
+      "mediaUrl": "https://media.tenor.com/WAK7diby0RoAAAPo/mimibubu.mp4",
+      "sha256": "950ebd00ab9bc32671ac995b4fe1fb9e78beb3db9fea9030f3329216e9a065da"
+    },
+    {
+      "id": "V07",
+      "title": "对着电脑犯困",
+      "role": "布布",
+      "scene": "日常",
+      "mp4": "无声视频/V07-布布-对着电脑犯困.mp4",
+      "width": 498,
+      "height": 498,
+      "seconds": 9.3,
+      "audio": false,
+      "suggestion": "P45",
+      "line": "凌晨三点啊！",
+      "note": "",
+      "owner": "Cestlavie508",
+      "url": "https://tenor.com/view/dudu-work-tired-gif-6884260323823392897",
+      "mediaUrl": "https://media.tenor.com/X4nOSkbPGIEAAAPo/dudu-work.mp4",
+      "sha256": "11a3d8041312c2effe11010baae5fec506524bb33e62e01fd8a9e821c29dee0a"
+    },
+    {
+      "id": "V08",
+      "title": "穿西装坐在办公室",
+      "role": "布布",
+      "scene": "日常",
+      "mp4": "无声视频/V08-布布-穿西装坐在办公室.mp4",
+      "width": 496,
+      "height": 498,
+      "seconds": 3.47,
+      "audio": false,
+      "suggestion": "P48",
+      "line": "现在，马上！",
+      "note": "画面含文字。",
+      "owner": "Romeguzman",
+      "url": "https://tenor.com/view/dudu-office-dudu-boss-dudu-bubu-dudu-dudu-formal-gif-12581983079116958800",
+      "mediaUrl": "https://media.tenor.com/rpwu8sC97FAAAAPo/dudu-office-dudu-boss.mp4",
+      "sha256": "d1aefb8696c8afb7653589db1a97731fc76c08203d00e5b688db27ea52f10c3d"
+    },
+    {
+      "id": "V09",
+      "title": "生气闹别扭",
+      "role": "双人",
+      "scene": "拌嘴",
+      "mp4": "无声视频/V09-双人-生气闹别扭.mp4",
+      "width": 498,
+      "height": 498,
+      "seconds": 5.21,
+      "audio": false,
+      "suggestion": "P13",
+      "line": "哼，臭布布，胆子肥嘟嘟的！",
+      "note": "",
+      "owner": "Bubuyier12fan",
+      "url": "https://tenor.com/view/bubu-yier-angry-throw-you-don%27t-listen-how-dare-you-gif-16940518688294903105",
+      "mediaUrl": "https://media.tenor.com/6xjP_gavHUEAAAPo/bubu-yier-angry.mp4",
+      "sha256": "3955a7f85fbd013296f33337411f95f1ccd3e547dbe37c440ff0485ab819e071"
+    },
+    {
+      "id": "V10",
+      "title": "眼泪掉下来",
+      "role": "一二",
+      "scene": "拌嘴",
+      "mp4": "无声视频/V10-一二-眼泪掉下来.mp4",
+      "width": 640,
+      "height": 640,
+      "seconds": 14.5,
+      "audio": false,
+      "suggestion": "P11",
+      "line": "熊家走不了路啦。",
+      "note": "",
+      "owner": "tietkimthao219",
+      "url": "https://tenor.com/view/tkthao219-bubududu-panda-gif-22065967",
+      "mediaUrl": "https://media.tenor.com/nt1USrQtdKcAAAPo/tkthao219-bubududu.mp4",
+      "sha256": "55a162625a27f2d23f5acf7f273ae70825f7200d03cf6f4e8468bcb5e020293a"
+    },
+    {
+      "id": "V11",
+      "title": "委屈地哭",
+      "role": "一二",
+      "scene": "拌嘴",
+      "mp4": "无声视频/V11-一二-委屈地哭.mp4",
+      "width": 498,
+      "height": 498,
+      "seconds": 3.24,
+      "audio": false,
+      "suggestion": "P25",
+      "line": "布布，布布！",
+      "note": "",
+      "owner": "ksjsjsksusuo",
+      "url": "https://tenor.com/view/bubu-regret-bubu-crying-bubu-dudu-bubududukiwi-gif-17920027880060638088",
+      "mediaUrl": "https://media.tenor.com/-LC6aZwcU4gAAAPo/bubu-regret-bubu-crying.mp4",
+      "sha256": "d46c57971df992b35b9886265c1277b51e1ed27e740c9d4b5b4b165a7205fa70"
+    },
+    {
+      "id": "V12",
+      "title": "摸摸头安慰你",
+      "role": "双人",
+      "scene": "拌嘴",
+      "mp4": "无声视频/V12-双人-摸摸头安慰你.mp4",
+      "width": 220,
+      "height": 220,
+      "seconds": 5.8,
+      "audio": false,
+      "suggestion": "P12",
+      "line": "好可怜的宝宝。",
+      "note": "",
+      "owner": "jasm21",
+      "url": "https://tenor.com/view/bubu-dudu-gif-17913567115718696565",
+      "mediaUrl": "https://media.tenor.com/-JnGYbCIHnUAAAPo/bubu-dudu.mp4",
+      "sha256": "60217ea9be4973878451b94344a6edce4caf02f1cbd9562f8f7057e92042e36e"
+    },
+    {
+      "id": "V13",
+      "title": "张嘴蹦起来",
+      "role": "一二",
+      "scene": "开心",
+      "mp4": "无声视频/V13-一二-张嘴蹦起来.mp4",
+      "width": 320,
+      "height": 320,
+      "seconds": 3.52,
+      "audio": false,
+      "suggestion": "P19",
+      "line": "哇塞！",
+      "note": "",
+      "owner": "kupckake",
+      "url": "https://tenor.com/view/bubu-dudu-bubu-dudu-bubbu-tonibear-gif-8596942133930581352",
+      "mediaUrl": "https://media.tenor.com/d055Un-FXWgAAAPo/bubu-dudu.mp4",
+      "sha256": "c2c63f7e306370af78ceb6ee615d5459d7c7022a9f2dd440b379ab8b668fd7f3"
+    },
+    {
+      "id": "V14",
+      "title": "靠在蓝色坐垫上大笑",
+      "role": "一二",
+      "scene": "开心",
+      "mp4": "无声视频/V14-一二-靠在蓝色坐垫上大笑.mp4",
+      "width": 640,
+      "height": 640,
+      "seconds": 3.06,
+      "audio": false,
+      "suggestion": "P23",
+      "line": "哈哈哈哈！",
+      "note": "画面含文字。",
+      "owner": "iklog",
+      "url": "https://tenor.com/view/bubu-yier-laugh-iklog-gif-21033027",
+      "mediaUrl": "https://media.tenor.com/lS-WzR-bOGUAAAPo/bubu-yier-laugh.mp4",
+      "sha256": "ef89842f6fdc5dc8fd22e5352ac9bf7f5f246da47146122c30930a4df8b983fc"
+    },
+    {
+      "id": "V15",
+      "title": "在桌前咧嘴笑",
+      "role": "布布",
+      "scene": "开心",
+      "mp4": "无声视频/V15-布布-在桌前咧嘴笑.mp4",
+      "width": 348,
+      "height": 390,
+      "seconds": 3.9,
+      "audio": false,
+      "suggestion": "P14",
+      "line": "这才是熊熊语。",
+      "note": "",
+      "owner": "Romeguzman",
+      "url": "https://tenor.com/view/dudu-dudu-bubu-dudu-tooth-dudu-laugh-bubu-gif-6153446707099835368",
+      "mediaUrl": "https://media.tenor.com/VWVvLYD7m-gAAAPo/dudu-dudu-bubu.mp4",
+      "sha256": "ca57b25ffcfa039d5ac315f11d104b68dd0bda16e6d350a2027dbfb7d3bc63eb"
+    },
+    {
+      "id": "V16",
+      "title": "笑着跳舞",
+      "role": "一二",
+      "scene": "开心",
+      "mp4": "无声视频/V16-一二-笑着跳舞.mp4",
+      "width": 470,
+      "height": 498,
+      "seconds": 4.13,
+      "audio": false,
+      "suggestion": "P22",
+      "line": "嘿嘿嘿。",
+      "note": "",
+      "owner": "Rg6238102789",
+      "url": "https://tenor.com/view/bubu-dudu-dance-stickers-and-gif-7446717680299602837",
+      "mediaUrl": "https://media.tenor.com/Z1gORpzg85UAAAPo/bubu-dudu.mp4",
+      "sha256": "2ddeeaf50c8652c1cb8f0e3e1cfaa9656813fad2e7908d088fea5ce44d5d2761"
+    },
+    {
+      "id": "V17",
+      "title": "穿睡衣跳舞",
+      "role": "布布",
+      "scene": "开心",
+      "mp4": "无声视频/V17-布布-穿睡衣跳舞.mp4",
+      "width": 320,
+      "height": 320,
+      "seconds": 9.8,
+      "audio": false,
+      "suggestion": "P08",
+      "line": "一二宝，布哥来啦！",
+      "note": "",
+      "owner": "ldelio",
+      "url": "https://tenor.com/view/dudu-dance-gif-11018127918152628397",
+      "mediaUrl": "https://media.tenor.com/mOhA9wtNOK0AAAPo/dudu-dance.mp4",
+      "sha256": "a74c8d8daf8286d306e2a4c3b2b0d5576863c47ce4f9c66e697ea093775a0a29"
+    },
+    {
+      "id": "V18",
+      "title": "戴着领结跳舞",
+      "role": "一二",
+      "scene": "开心",
+      "mp4": "无声视频/V18-一二-戴着领结跳舞.mp4",
+      "width": 210,
+      "height": 264,
+      "seconds": 10.8,
+      "audio": false,
+      "suggestion": "P32",
+      "line": "啊哒嘎嘎嘎！",
+      "note": "",
+      "owner": "kdrmr",
+      "url": "https://tenor.com/view/bubu-dudu-bubu-dudu-dance-bubu-dance-gif-17028401288448725254",
+      "mediaUrl": "https://media.tenor.com/7FEIwGLKUQYAAAPo/bubu-dudu.mp4",
+      "sha256": "42c099c3bfe3f2262c058a953b685441cc8fe1385a679c5e61374d9c22db7e1a",
+      "pixelAspectRatio": "209:210"
+    },
+    {
+      "id": "V19",
+      "title": "在碗里拌调料",
+      "role": "布布",
+      "scene": "吃喝",
+      "mp4": "无声视频/V19-布布-在碗里拌调料.mp4",
+      "width": 328,
+      "height": 328,
+      "seconds": 5.47,
+      "audio": false,
+      "suggestion": "P53",
+      "line": "准备！",
+      "note": "",
+      "owner": "Rolex_Sir_vf",
+      "url": "https://tenor.com/view/bubu-dudu-bubu-bubu-cooking-dudu-cook-bubu-cook-gif-16626466882782128570",
+      "mediaUrl": "https://media.tenor.com/5r0TigIGaboAAAPo/bubu-dudu-bubu.mp4",
+      "sha256": "39b9a7cd9c5b19ed140d1be9dd19e35632bb6c07ed1cca035d906aafa7ea846e"
+    },
+    {
+      "id": "V20",
+      "title": "配着可乐吃面",
+      "role": "一二",
+      "scene": "吃喝",
+      "mp4": "无声视频/V20-一二-配着可乐吃面.mp4",
+      "width": 400,
+      "height": 400,
+      "seconds": 3.3,
+      "audio": false,
+      "suggestion": "P19",
+      "line": "哇塞！",
+      "note": "",
+      "owner": "sSeeYall",
+      "url": "https://tenor.com/view/bubu-dudu-sseeyall-eat-food-gif-16162149923731765228",
+      "mediaUrl": "https://media.tenor.com/4Et9uZKjd-wAAAPo/bubu-dudu-sseeyall.mp4",
+      "sha256": "9a4214610c74ce68ee17fe109b18d635e8351ba5c777cfacd3fc79ddba893f43"
+    },
+    {
+      "id": "V21",
+      "title": "张嘴等勺子喂",
+      "role": "一二",
+      "scene": "吃喝",
+      "mp4": "无声视频/V21-一二-张嘴等勺子喂.mp4",
+      "width": 240,
+      "height": 240,
+      "seconds": 2.5,
+      "audio": false,
+      "suggestion": "P43",
+      "line": "吃完就不痛了。",
+      "note": "",
+      "owner": "e3nity",
+      "url": "https://tenor.com/view/bubu-bubu-dudu-feed-bubu-bubu-eats-bubu-chona-gif-12963941575948027192",
+      "mediaUrl": "https://media.tenor.com/s-ksLWtMxTgAAAPo/bubu-bubu-dudu.mp4",
+      "sha256": "64753ef2b8ebcd6d308c62a0375fe547bdef3963a7f693e094b2f038699f4a9d"
+    },
+    {
+      "id": "V22",
+      "title": "并排吃面",
+      "role": "双人",
+      "scene": "吃喝",
+      "mp4": "无声视频/V22-双人-并排吃面.mp4",
+      "width": 498,
+      "height": 280,
+      "seconds": 5.7,
+      "audio": false,
+      "suggestion": "P16",
+      "line": "那我还要和你在一起。",
+      "note": "",
+      "owner": "unicorneth",
+      "url": "https://tenor.com/view/bubu-dudu-eating-bubu-dudu-ramen-bubu-ramen-dudu-ramen-bubu-dudu-date-gif-7052186152999366777",
+      "mediaUrl": "https://media.tenor.com/Yd5l8St0sHkAAAPo/bubu-dudu-eating-bubu-dudu-ramen.mp4",
+      "sha256": "b83280d4186339c07da49ed7b921eee246eec13b57674b7683f3f622916e06b7"
+    },
+    {
+      "id": "V23",
+      "title": "抱着食物大口吃",
+      "role": "一二",
+      "scene": "吃喝",
+      "mp4": "无声视频/V23-一二-抱着食物大口吃.mp4",
+      "width": 274,
+      "height": 262,
+      "seconds": 3.4,
+      "audio": false,
+      "suggestion": "P58",
+      "line": "谢谢！",
+      "note": "",
+      "owner": "Rolex_SUHO",
+      "url": "https://tenor.com/view/bubu-dudu-bubu-eat-eating-bubu-eat-gif-8214062922228160874",
+      "mediaUrl": "https://media.tenor.com/cf42tTId2WoAAAPo/bubu-dudu-bubu.mp4",
+      "sha256": "6661768e7318e9ddf615797ee4af7daaa4457cfaa189074dfddf836eba0e7269"
+    },
+    {
+      "id": "V24",
+      "title": "拿着吸管喝奶",
+      "role": "一二",
+      "scene": "吃喝",
+      "mp4": "无声视频/V24-一二-拿着吸管喝奶.mp4",
+      "width": 640,
+      "height": 640,
+      "seconds": 2.85,
+      "audio": false,
+      "suggestion": "P18",
+      "line": "嗯。",
+      "note": "",
+      "owner": "tietkimthao219",
+      "url": "https://tenor.com/view/tkthao219-bubududu-panda-gif-21616658",
+      "mediaUrl": "https://media.tenor.com/jxDVJVrchSwAAAPo/tkthao219-bubududu.mp4",
+      "sha256": "072618359666b1128678fd1739a4f90d7cbde32a1c344016e72046b697fa2c32"
+    },
+    {
+      "id": "V25",
+      "title": "端杯子喝饮料",
+      "role": "一二",
+      "scene": "吃喝",
+      "mp4": "无声视频/V25-一二-端杯子喝饮料.mp4",
+      "width": 640,
+      "height": 640,
+      "seconds": 2.79,
+      "audio": false,
+      "suggestion": "P33",
+      "line": "哒哒哒哒哒！",
+      "note": "画面含文字。",
+      "owner": "helenomeleno",
+      "url": "https://tenor.com/view/dudu-bubu-drink-coffee-mocha-gif-24320603",
+      "mediaUrl": "https://media.tenor.com/39JBMb3OD_4AAAPo/dudu-bubu.mp4",
+      "sha256": "831a1bb2104c2072b59ddc8ad9dc7920a1fe8a429b00bd6b794a76cf51d02b3f"
+    },
+    {
+      "id": "V26",
+      "title": "睡醒伸懒腰",
+      "role": "一二",
+      "scene": "早晚",
+      "mp4": "无声视频/V26-一二-睡醒伸懒腰.mp4",
+      "width": 240,
+      "height": 240,
+      "seconds": 2.61,
+      "audio": false,
+      "suggestion": "P44",
+      "line": "我问问你，现在几点了？",
+      "note": "",
+      "owner": "Seifer123",
+      "url": "https://tenor.com/view/bubu-dudu-morning-wake-up-stretch-gif-16460149869729719662",
+      "mediaUrl": "https://media.tenor.com/5G4zGM7upW4AAAPo/bubu-dudu.mp4",
+      "sha256": "52c86a3f4e8ad709d67bf95349b8ac6463235c3957ffc0a27c3a1b415d90e1c4"
+    },
+    {
+      "id": "V27",
+      "title": "钻进粉色花被子",
+      "role": "一二",
+      "scene": "早晚",
+      "mp4": "无声视频/V27-一二-钻进粉色花被子.mp4",
+      "width": 498,
+      "height": 498,
+      "seconds": 2.52,
+      "audio": false,
+      "suggestion": "P47",
+      "line": "把被子给我盖好！",
+      "note": "",
+      "owner": "sSeeYall",
+      "url": "https://tenor.com/view/bubu-dudu-sseeyall-gif-13380221467273793718",
+      "mediaUrl": "https://media.tenor.com/ubAYiHTpELYAAAPo/bubu-dudu-sseeyall.mp4",
+      "sha256": "c7933534c7ac1eb0355ada6084375622fa4ef1b84cee5873cdf338f8fec500cb"
+    },
+    {
+      "id": "V28",
+      "title": "月牙下相伴入睡",
+      "role": "双人",
+      "scene": "早晚",
+      "mp4": "无声视频/V28-双人-月牙下相伴入睡.mp4",
+      "width": 418,
+      "height": 410,
+      "seconds": 3.15,
+      "audio": false,
+      "suggestion": "P27",
+      "line": "你说我们上辈子也是这样在一起吗？",
+      "note": "",
+      "owner": "kathyteddy",
+      "url": "https://tenor.com/view/bubu-dudu-bubu-dudu-sleeping-bubu-dudu-sleep-gif-11731315262171645487",
+      "mediaUrl": "https://media.tenor.com/os4BE2XcBi8AAAPo/bubu-dudu.mp4",
+      "sha256": "f27d8e8f833780c9f6161dad059ff35351d450ecb812bcfd9b696d8cad7664c0"
+    },
+    {
+      "id": "V29",
+      "title": "躺在一起睡觉",
+      "role": "双人",
+      "scene": "早晚",
+      "mp4": "无声视频/V29-双人-躺在一起睡觉.mp4",
+      "width": 498,
+      "height": 374,
+      "seconds": 10.0,
+      "audio": false,
+      "suggestion": "P16",
+      "line": "那我还要和你在一起。",
+      "note": "",
+      "owner": "Shugibear",
+      "url": "https://tenor.com/view/bubu-dudu-sleep-gif-3132160140743924231",
+      "mediaUrl": "https://media.tenor.com/K3erDZit2gcAAAPo/bubu-dudu-sleep.mp4",
+      "sha256": "9a2587b5ac86b851401e297a6c710b0b76e188ea7a808765cac244e490364d6b",
+      "pixelAspectRatio": "748:747"
+    },
+    {
+      "id": "V30",
+      "title": "身体不舒服时陪在身边",
+      "role": "双人",
+      "scene": "早晚",
+      "mp4": "无声视频/V30-双人-身体不舒服时陪在身边.mp4",
+      "width": 640,
+      "height": 430,
+      "seconds": 3.0,
+      "audio": false,
+      "suggestion": "P43",
+      "line": "吃完就不痛了。",
+      "note": "",
+      "owner": "tietkimthao219",
+      "url": "https://tenor.com/view/bubududu-panda-gif-21360121",
+      "mediaUrl": "https://media.tenor.com/96zdTLrK1XYAAAPo/bubududu-panda.mp4",
+      "sha256": "c0daa2bef31bc7498304c764e2acb7fd2942deffd6aae63af24f8fdcda3e96c6"
+    },
+    {
+      "id": "V31",
+      "title": "穿着西装趴下",
+      "role": "一二",
+      "scene": "日常",
+      "mp4": "无声视频/V31-一二-穿着西装趴下.mp4",
+      "width": 498,
+      "height": 394,
+      "seconds": 4.41,
+      "audio": false,
+      "suggestion": "P40",
+      "line": "哎哟！",
+      "note": "",
+      "owner": "jera99",
+      "url": "https://tenor.com/view/dudu-bubu-bubududu-dudububu-dudu-bubu-gif-11656850991130848936",
+      "mediaUrl": "https://media.tenor.com/ocV0Nz4DrqgAAAPo/dudu-bubu.mp4",
+      "sha256": "27ed025eb49cd33133662ef456c2eb4b2cccacb603247c0b073c6d82fe5d5ed1"
+    },
+    {
+      "id": "V32",
+      "title": "在电脑前送爱心",
+      "role": "布布",
+      "scene": "日常",
+      "mp4": "无声视频/V32-布布-在电脑前送爱心.mp4",
+      "width": 328,
+      "height": 314,
+      "seconds": 4.87,
+      "audio": false,
+      "suggestion": "P07",
+      "line": "布布，我的小布布。",
+      "note": "",
+      "owner": "Rolex_Sir_vf",
+      "url": "https://tenor.com/view/suho-sending-love-bubu-rolex-earthian-gif-11992351350385762404",
+      "mediaUrl": "https://media.tenor.com/pm1kA9VrYGQAAAPo/suho-sending-love.mp4",
+      "sha256": "1cf5195e2237c12c83a4ef682ab3c25ad660ed698cdc8768715e2fc389b9803b"
+    }
+  ],
+  "online": [
+    {
+      "id": "B01",
+      "title": "叫你不一定非得有事儿，也是熊家喜欢你的另一种表现~",
+      "scene": "称呼",
+      "topic": "想念时喊对方 · 熊家",
+      "seconds": 34,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1WHZFBHExq/"
+    },
+    {
+      "id": "B02",
+      "title": "今天去哪玩呀，布布哥~",
+      "scene": "称呼",
+      "topic": "出游前商量去处 · 布布哥",
+      "seconds": 100,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1fhag6CEFk/"
+    },
+    {
+      "id": "B03",
+      "title": "布布大王来咯~",
+      "scene": "称呼",
+      "topic": "夸张出场 · 布布大王",
+      "seconds": 16,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1NCE76kEgm/"
+    },
+    {
+      "id": "B04",
+      "title": "布爱卿平身，哈哈哈哈.....",
+      "scene": "称呼",
+      "topic": "古装扮演 · 布爱卿",
+      "seconds": 16,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1kQQuBFEY8/"
+    },
+    {
+      "id": "B05",
+      "title": "坏消息：一二宝手机嘣了；好消息：凑布布要给一二宝买新手机啦~",
+      "scene": "称呼",
+      "topic": "手机坏了想换新 · 凑布布",
+      "seconds": 25,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV13jTt6DEu9/"
+    },
+    {
+      "id": "B06",
+      "title": "凑布布，都不懂熊家，哼哼~",
+      "scene": "拌嘴",
+      "topic": "不被理解时撒娇 · 凑布布、熊家",
+      "seconds": 30,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1konw6eESD/"
+    },
+    {
+      "id": "B07",
+      "title": "凑布布，我们只是吵架了，又不是不爱了",
+      "scene": "拌嘴",
+      "topic": "吵架后和好 · 凑布布",
+      "seconds": 20,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1maMP6jEGw/"
+    },
+    {
+      "id": "B08",
+      "title": "小小凑布布，分分钟拿捏~",
+      "scene": "拌嘴",
+      "topic": "一二拿捏布布 · 凑布布",
+      "seconds": 31,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1uu8n6DEkv/"
+    },
+    {
+      "id": "B09",
+      "title": "所以女生说没事的时候到底有没事呢",
+      "scene": "拌嘴",
+      "topic": "说没事时的言外之意",
+      "seconds": 34,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1L5QLYgEkT/"
+    },
+    {
+      "id": "B10",
+      "title": "笑笑笑，笑什么笑，不准笑......",
+      "scene": "拌嘴",
+      "topic": "忍笑和制止",
+      "seconds": 17,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1kQQuBFEhz/"
+    },
+    {
+      "id": "B11",
+      "title": "哼，小样~",
+      "scene": "拌嘴",
+      "topic": "得意地哼一声",
+      "seconds": 31,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1YuorB2Edo/"
+    },
+    {
+      "id": "B12",
+      "title": "哼，净给些没熊要的玩意儿~",
+      "scene": "拌嘴",
+      "topic": "嫌弃礼物",
+      "seconds": 32,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1URQ7BFEUv/"
+    },
+    {
+      "id": "B13",
+      "title": "布布：都是套路，防不胜防呀，哦儿~",
+      "scene": "拌嘴",
+      "topic": "布布识破套路",
+      "seconds": 36,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1keY36sEWe/"
+    },
+    {
+      "id": "B14",
+      "title": "这是你家拧不开瓶盖的一二宝吗？？？？",
+      "scene": "接话",
+      "topic": "拧瓶盖求助",
+      "seconds": 31,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1ViXMBLEmf/"
+    },
+    {
+      "id": "B15",
+      "title": "一二出门干嘛去呀？",
+      "scene": "接话",
+      "topic": "一二出门前的追问",
+      "seconds": 72,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1m5RmBSEa1/"
+    },
+    {
+      "id": "B16",
+      "title": "一二，你大胆的往前冲，有熊家陪着你",
+      "scene": "安慰",
+      "topic": "鼓励一二向前冲 · 熊家",
+      "seconds": 31,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1ZdAFzREWJ/"
+    },
+    {
+      "id": "B17",
+      "title": "一二宝感冒了，小可怜焉焉的，快点好起来吧~",
+      "scene": "安慰",
+      "topic": "一二感冒，盼她快好",
+      "seconds": 33,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1p59WBzEpb/"
+    },
+    {
+      "id": "B18",
+      "title": "小男孩的情绪偶尔也是需要被照顾的呀",
+      "scene": "安慰",
+      "topic": "照顾对方的情绪",
+      "seconds": 45,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1Uq8d6JEmA/"
+    },
+    {
+      "id": "B19",
+      "title": "双向奔赴，其实我们都准备了花花呢",
+      "scene": "安慰",
+      "topic": "互赠鲜花",
+      "seconds": 29,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1QXaNzPEj9/"
+    },
+    {
+      "id": "B20",
+      "title": "快来看你家的布布是不是也这样， 只有一二在身边，布布才能安心睡着～",
+      "scene": "安慰",
+      "topic": "陪布布入睡",
+      "seconds": 26,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1K8D7BWEJC/"
+    },
+    {
+      "id": "B21",
+      "title": "愚人节限定：布布一二联合骗你一下，骗你超级喜欢你～",
+      "scene": "安慰",
+      "topic": "愚人节反转告白",
+      "seconds": 12,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1ps9EB4ESX/"
+    },
+    {
+      "id": "B22",
+      "title": "当布布睡觉打呼噜的时候，惹毛了一二",
+      "scene": "日常",
+      "topic": "被布布的呼噜吵醒",
+      "seconds": 9,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1qq421F7YK/"
+    },
+    {
+      "id": "B23",
+      "title": "好巧呀，是你呀~",
+      "scene": "日常",
+      "topic": "偶遇时打招呼",
+      "seconds": 25,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1EyeJ6CECv/"
+    },
+    {
+      "id": "B24",
+      "title": "one two宝都快饿晕啦，开动开动",
+      "scene": "日常",
+      "topic": "饿极了准备开饭",
+      "seconds": 20,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1s18c6xE4Q/"
+    },
+    {
+      "id": "B25",
+      "title": "下班啦，一起去吃火锅呀~",
+      "scene": "日常",
+      "topic": "下班约吃火锅",
+      "seconds": 72,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1NDRXBhEnU/"
+    },
+    {
+      "id": "B26",
+      "title": "大年初六｜六六大顺，万事顺遂",
+      "scene": "日常",
+      "topic": "新年祝福 · 初六",
+      "seconds": 16,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1GVfcBzE8m/"
+    },
+    {
+      "id": "B27",
+      "title": "榴莲咋不见啦.....？",
+      "scene": "接话",
+      "topic": "找不到榴莲",
+      "seconds": 25,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1KrNd6nE2s/"
+    },
+    {
+      "id": "B28",
+      "title": "所以宝宝们，到底是先有鸡还是先有蛋？？？",
+      "scene": "接话",
+      "topic": "先有鸡还是先有蛋",
+      "seconds": 18,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1kZX6BnEHh/"
+    },
+    {
+      "id": "B29",
+      "title": "这娃娃机是来骗熊熊熊币的吧",
+      "scene": "日常",
+      "topic": "抓娃娃花掉熊熊币",
+      "seconds": 63,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1kBtU6UEkE/"
+    },
+    {
+      "id": "B30",
+      "title": "为啥布布一下子就听话了",
+      "scene": "拌嘴",
+      "topic": "布布突然听话",
+      "seconds": 28,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV1BfA5e6Eay/"
+    },
+    {
+      "id": "B31",
+      "title": "小样，敢抢你熊奶奶的包......",
+      "scene": "拌嘴",
+      "topic": "有人来抢包",
+      "seconds": 68,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV17zYX6AE7r/"
+    },
+    {
+      "id": "B32",
+      "title": "先把规矩立住，工作才不烧心",
+      "scene": "日常",
+      "topic": "先说好工作规矩",
+      "seconds": 45,
+      "owner": "9块9包邮吗",
+      "url": "https://www.bilibili.com/video/BV16F15zBEHD/"
+    }
+  ]
+}</script>
+<script>
+const $ = selector => document.querySelector(selector)
+const library = JSON.parse($('#videos').textContent)
+const grid = $('#list')
+const tabs = document.querySelectorAll('[data-tab]')
+for (const tab of tabs) {
+  tab.append(' · ' + library[tab.dataset.tab].length)
+  tab.onclick = () => switchTab(tab.dataset.tab)
+}
+let tabName
+function switchTab(name) {
+  tabName = name
+  for (const tab of tabs) tab.setAttribute('aria-pressed', tab.dataset.tab === name)
+  const scenes = new Set(library[name].map(item => item.scene))
+  $('#scene').replaceChildren(new Option('全部场景',''), ...Array.from(scenes, scene => new Option(scene,scene)))
+  $('#query').value = ''
+  render()
+}
+function add(parent, tag, text, className) {
+  const child = document.createElement(tag)
+  if (text) child.textContent = text
+  if (className) child.className = className
+  parent.append(child)
+  return child
+}
+function link(parent, href, text) {
+  const a = add(parent,'a',text)
+  a.href = href
+  a.target = '_blank'
+  a.rel = 'noopener noreferrer'
+  return a
+}
+function card(item) {
+  const article = add(grid,'article')
+  article.dataset.id = item.id
+  if (item.mp4) {
+    const video = add(article,'video')
+    video.controls = true
+    video.playsInline = true
+    video.preload = 'metadata'
+    video.setAttribute('aria-label', item.title + '，无声')
+    video.onplay = () => {
+      for (const other of grid.querySelectorAll('video')) if (video !== other) other.pause()
+    }
+    video.src = item.mp4
+  }
+  const body = add(article,'div','','body')
+  const info = add(body,'div','','info')
+  const meta = [item.id,item.role,item.scene].filter(Boolean)
+  add(info,'span',meta.join(' · '),'tag')
+  const size = item.mp4 ? item.width+' × '+item.height+'　' : ''
+  add(info,'span',size+item.seconds+' 秒')
+  add(body,'h2',item.title)
+  if (item.mp4) {
+    const pair = add(body,'p','建议试听　','pair')
+    link(pair,'index.html#'+item.suggestion,item.suggestion+'　'+item.line)
+    if (item.note) add(body,'small',item.note)
+  } else add(body,'p',item.topic,'pair')
+  const actions = add(body,'div','','actions')
+  if (item.mp4) {
+    link(actions,item.mp4,'打开 MP4 ↗')
+    link(actions,item.url,'Tenor · '+item.owner)
+  } else {
+    link(actions,item.url,'看短剧 ↗')
+    add(actions,'span','哔哩哔哩 · '+item.owner)
+  }
+}
+function render() {
+  for (const video of grid.querySelectorAll('video')) video.pause()
+  grid.replaceChildren()
+  const terms = $('#query').value.trim().toLowerCase().split(/\s+/)
+  const scene = $('#scene').value
+  const rows = library[tabName].filter(item => {
+    const text = [item.id,item.role,item.title,item.scene,item.topic,item.owner,item.suggestion,item.line,item.note].join(' ').toLowerCase()
+    return (!scene || scene === item.scene) && terms.every(term => text.includes(term))
+  })
+  const hint = tabName === 'local'
+    ? '可断网预览。画面没有音轨，建议试听会另开对应的公开剪辑。'
+    : '仅保存原页面链接。场景按标题整理，具体对白请到原片核对。'
+  $('#summary').textContent = rows.length+' / '+library[tabName].length+' 段　·　'+hint
+  $('#empty').hidden = rows.length > 0
+  rows.forEach(card)
+}
+$('#reset').onclick = () => switchTab(tabName)
+$('#query').oninput = $('#scene').onchange = render
+function openVideo() {
+  const id = location.hash.slice(1).toUpperCase()
+  const mode = id === 'ONLINE' || library.online.some(item => item.id === id) ? 'online' : 'local'
+  switchTab(mode)
+  if (library[mode].some(item => item.id === id)) {
+    $('#query').value = id
+    render()
+  }
+}
+window.addEventListener('hashchange', openVideo)
+openVideo()
+</script>
+</body>
+</html>

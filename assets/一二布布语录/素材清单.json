@@ -482,6 +482,726 @@
       ]
     },
     {
+      "id": "P25",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "布布，布布！",
+      "scene": "急着喊人",
+      "transcription": "对白听写",
+      "note": "已提取人声。同音按前后接话记作布布。",
+      "wav": "公开剪辑/P25-一二-布布布布.wav",
+      "samples": 22320,
+      "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        20105,
+        20945
+      ],
+      "start": 1192782,
+      "end": 1215102
+    },
+    {
+      "id": "P26",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "不愧是布布，熊家也来！",
+      "scene": "夸夸",
+      "transcription": "对白听写",
+      "note": "已提取人声。布布按角色名听写。",
+      "wav": "公开剪辑/P26-一二-不愧是布布熊家也来.wav",
+      "samples": 52441,
+      "art": "../一二布布第五辑/483-布布-眼里冒星星.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        20865,
+        22960
+      ],
+      "start": 1221702,
+      "end": 1274143
+    },
+    {
+      "id": "P27",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "你说我们上辈子也是这样在一起吗？",
+      "scene": "依恋",
+      "transcription": "对白听写",
+      "note": "已提取人声。“这样”也可能听作“站”。",
+      "wav": "公开剪辑/P27-一二-你说我们上辈子也是这样在一起吗.wav",
+      "samples": 84912,
+      "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
+      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
+      "sourceMs": [
+        217,
+        3665
+      ],
+      "start": 1280743,
+      "end": 1365655
+    },
+    {
+      "id": "P28",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "哪有什么上辈子？",
+      "scene": "接话",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P28-布布-哪有什么上辈子.wav",
+      "samples": 45817,
+      "art": "../一二布布第四辑/332-双人-面对面说话.webp",
+      "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3",
+      "sourceMs": [
+        3731,
+        5550
+      ],
+      "start": 1372255,
+      "end": 1418072
+    },
+    {
+      "id": "P29",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "熊熊语不是这样说的。",
+      "scene": "纠正",
+      "transcription": "对白听写",
+      "note": "已提取人声。语字按上下文听写。",
+      "wav": "公开剪辑/P29-布布-熊熊语不是这样说的.wav",
+      "samples": 43680,
+      "art": "../一二布布第四辑/377-布布-拿笔讲解.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        15195,
+        16925
+      ],
+      "start": 1424672,
+      "end": 1468352
+    },
+    {
+      "id": "P30",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "那该怎么说？",
+      "scene": "追问",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P30-一二-那该怎么说.wav",
+      "samples": 28080,
+      "art": "../一二布布第四辑/350-一二-青蛙帽问号脸.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        16935,
+        18015
+      ],
+      "start": 1474952,
+      "end": 1503032
+    },
+    {
+      "id": "P31",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "你问屏幕前的小朋友们听得懂吗？",
+      "scene": "问观众",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P31-布布-你问屏幕前的小朋友们听得懂吗.wav",
+      "samples": 65520,
+      "art": "../一二布布第三辑/291-布布-抱着胡萝卜发问.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        12550,
+        15190
+      ],
+      "start": 1509632,
+      "end": 1575152
+    },
+    {
+      "id": "P32",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "啊哒嘎嘎嘎！",
+      "scene": "熊熊语",
+      "transcription": "拟声标记",
+      "note": "已提取人声。拟声，按节奏近似标注。",
+      "wav": "公开剪辑/P32-一二-啊哒嘎嘎嘎.wav",
+      "samples": 29760,
+      "art": "../一二布布第五辑/467-一二-调皮吐舌头.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        0,
+        1150
+      ],
+      "start": 1581752,
+      "end": 1611512
+    },
+    {
+      "id": "P33",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哒哒哒哒哒！",
+      "scene": "熊熊语",
+      "transcription": "拟声标记",
+      "note": "已提取人声。拟声，角色根据上下文推定。",
+      "wav": "公开剪辑/P33-一二-哒哒哒哒哒.wav",
+      "samples": 23760,
+      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
+      "source": "A108-一二布布说熊熊语，大家听得懂吗？🤫🤫🤫",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A108-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%E8%AF%B4%E7%86%8A%E7%86%8A%E8%AF%AD%EF%BC%8C%E5%A4%A7%E5%AE%B6%E5%90%AC%E5%BE%97%E6%87%82%E5%90%97%EF%BC%9F%F0%9F%A4%AB%F0%9F%A4%AB%F0%9F%A4%AB.mp3",
+      "sourceMs": [
+        10315,
+        11215
+      ],
+      "start": 1618112,
+      "end": 1641872
+    },
+    {
+      "id": "P34",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "你为什么不回我的消息？",
+      "scene": "等回复",
+      "transcription": "对白听写",
+      "note": "已提取人声。“为什么”也可能听作“有什么”。",
+      "wav": "公开剪辑/P34-一二-你为什么不回我的消息.wav",
+      "samples": 52681,
+      "art": "../一二布布第二辑/157-一二-等不到回复.webp",
+      "source": "A058-一二版“你的胆子真是肥嘟嘟的”",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A058-%E4%B8%80%E4%BA%8C%E7%89%88%E2%80%9C%E4%BD%A0%E7%9A%84%E8%83%86%E5%AD%90%E7%9C%9F%E6%98%AF%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E2%80%9D.mp3",
+      "sourceMs": [
+        2805,
+        4910
+      ],
+      "start": 1648472,
+      "end": 1701153
+    },
+    {
+      "id": "P35",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "哪来的头套呀？",
+      "scene": "好奇",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P35-布布-哪来的头套呀.wav",
+      "samples": 30889,
+      "art": "../一二布布第三辑/291-布布-抱着胡萝卜发问.webp",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        3322,
+        4519
+      ],
+      "start": 1707753,
+      "end": 1738642
+    },
+    {
+      "id": "P36",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "我装东西的。",
+      "scene": "解释",
+      "transcription": "对白听写",
+      "note": "已提取人声。“装”也可能听作“做”。",
+      "wav": "公开剪辑/P36-一二-我装东西的.wav",
+      "samples": 36600,
+      "art": "../一二布布第二辑/143-一二-小熊连帽装.webp",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        6330,
+        7765
+      ],
+      "start": 1745242,
+      "end": 1781842
+    },
+    {
+      "id": "P37",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "你以为你把脸遮住了，我就不知道你叫什么了嘛？",
+      "scene": "逗趣",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P37-布布-你以为你把脸遮住了我就不知道你叫什么了嘛.wav",
+      "samples": 84792,
+      "art": "../一二布布第二辑/135-双人-一二揪布布脸蛋.webp",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        12575,
+        16018
+      ],
+      "start": 1788442,
+      "end": 1873234
+    },
+    {
+      "id": "P38",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哦，不好吗？",
+      "scene": "反问",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P38-一二-哦不好吗.wav",
+      "samples": 29160,
+      "art": "../一二布布第四辑/362-一二-戴蓝帽反问.webp",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        25720,
+        26845
+      ],
+      "start": 1879834,
+      "end": 1908994
+    },
+    {
+      "id": "P39",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "说出去都知道了。",
+      "scene": "害羞",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P39-一二-说出去都知道了.wav",
+      "samples": 46080,
+      "art": "../一二布布第四辑/360-一二-躲在树后探头.webp",
+      "source": "A129-不要说嘛，熊家害羞",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3",
+      "sourceMs": [
+        26855,
+        28685
+      ],
+      "start": 1915594,
+      "end": 1961674
+    },
+    {
+      "id": "P40",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "哎哟！",
+      "scene": "吃痛",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P40-一二-哎哟.wav",
+      "samples": 16320,
+      "art": "../一二布布第二辑/158-一二-眼泪喷泉.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        2510,
+        3100
+      ],
+      "start": 1968274,
+      "end": 1984594
+    },
+    {
+      "id": "P41",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "这个角度最明显。",
+      "scene": "拍照",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P41-一二-这个角度最明显.wav",
+      "samples": 38401,
+      "art": "../一二布布第三辑/210-双人-拿手机给布布拍照.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        6705,
+        8215
+      ],
+      "start": 1991194,
+      "end": 2029595
+    },
+    {
+      "id": "P42",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "快发给布布看。",
+      "scene": "发消息",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P42-一二-快发给布布看.wav",
+      "samples": 34201,
+      "art": "../一二布布/049-一二-趴着玩手机.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        8220,
+        9555
+      ],
+      "start": 2036195,
+      "end": 2070396
+    },
+    {
+      "id": "P43",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "吃完就不痛了。",
+      "scene": "安慰",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P43-布布-吃完就不痛了.wav",
+      "samples": 31920,
+      "art": "../一二布布第五辑/499-布布-端蛋糕送一二.webp",
+      "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3",
+      "sourceMs": [
+        25815,
+        27055
+      ],
+      "start": 2076996,
+      "end": 2108916
+    },
+    {
+      "id": "P44",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "我问问你，现在几点了？",
+      "scene": "催睡",
+      "transcription": "对白听写",
+      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
+      "wav": "公开剪辑/P44-布布-我问问你现在几点了.wav",
+      "samples": 43200,
+      "art": "../一二布布第二辑/188-布布-沙发刷手机.webp",
+      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
+      "sourceMs": [
+        0,
+        1710
+      ],
+      "start": 2115516,
+      "end": 2158716
+    },
+    {
+      "id": "P45",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "凌晨三点啊！",
+      "scene": "惊讶",
+      "transcription": "对白听写",
+      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
+      "wav": "公开剪辑/P45-布布-凌晨三点啊.wav",
+      "samples": 34560,
+      "art": "../一二布布第四辑/390-布布-吓出两个感叹号.webp",
+      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
+      "sourceMs": [
+        2155,
+        3505
+      ],
+      "start": 2165316,
+      "end": 2199876
+    },
+    {
+      "id": "P46",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "把手机给我关了！",
+      "scene": "催睡",
+      "transcription": "对白听写",
+      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
+      "wav": "公开剪辑/P46-布布-把手机给我关了.wav",
+      "samples": 30480,
+      "art": "../一二布布/085-布布-趴着玩手机.webp",
+      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
+      "sourceMs": [
+        7705,
+        8885
+      ],
+      "start": 2206476,
+      "end": 2236956
+    },
+    {
+      "id": "P47",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "把被子给我盖好！",
+      "scene": "催睡",
+      "transcription": "对白听写",
+      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。被子按睡前语境听写。",
+      "wav": "公开剪辑/P47-布布-把被子给我盖好.wav",
+      "samples": 31800,
+      "art": "../一二布布第五辑/420-双人-钻进被窝道晚安.webp",
+      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
+      "sourceMs": [
+        9215,
+        10450
+      ],
+      "start": 2243556,
+      "end": 2275356
+    },
+    {
+      "id": "P48",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "现在，马上！",
+      "scene": "催促",
+      "transcription": "对白听写",
+      "note": "已提取人声。说话人按熬夜情节推定，可能有背景声。",
+      "wav": "公开剪辑/P48-布布-现在马上.wav",
+      "samples": 35977,
+      "art": "../一二布布第四辑/377-布布-拿笔讲解.webp",
+      "source": "A033-一二布布：凌晨三点还在玩手机的一二",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A033-%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83%EF%BC%9A%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E8%BF%98%E5%9C%A8%E7%8E%A9%E6%89%8B%E6%9C%BA%E7%9A%84%E4%B8%80%E4%BA%8C.mp3",
+      "sourceMs": [
+        12280,
+        13689
+      ],
+      "start": 2281956,
+      "end": 2317933
+    },
+    {
+      "id": "P49",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "这是布布的嘴巴。",
+      "scene": "调皮",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P49-一二-这是布布的嘴巴.wav",
+      "samples": 37344,
+      "art": "../一二布布第五辑/432-双人-布布亲脸颊.webp",
+      "source": "A041-浑身臭臭的布布",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
+      "sourceMs": [
+        519,
+        1985
+      ],
+      "start": 2324533,
+      "end": 2361877
+    },
+    {
+      "id": "P50",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "这是布布的小胳膊窝。",
+      "scene": "逗趣",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P50-一二-这是布布的小胳膊窝.wav",
+      "samples": 44640,
+      "art": "../一二布布第四辑/337-双人-一二俯身抱布布.webp",
+      "source": "A041-浑身臭臭的布布",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
+      "sourceMs": [
+        4190,
+        5960
+      ],
+      "start": 2368477,
+      "end": 2413117
+    },
+    {
+      "id": "P51",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "这是布布的小脚丫，臭臭的。",
+      "scene": "逗趣",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P51-一二-这是布布的小脚丫臭臭的.wav",
+      "samples": 68065,
+      "art": "../一二布布第二辑/171-布布-红围巾踢腿.webp",
+      "source": "A041-浑身臭臭的布布",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
+      "sourceMs": [
+        7950,
+        10696
+      ],
+      "start": 2419717,
+      "end": 2487782
+    },
+    {
+      "id": "P52",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "这是布布的小屁股，臭臭的。",
+      "scene": "逗趣",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P52-一二-这是布布的小屁股臭臭的.wav",
+      "samples": 62736,
+      "art": "../一二布布第五辑/467-一二-调皮吐舌头.webp",
+      "source": "A041-浑身臭臭的布布",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A041-%E6%B5%91%E8%BA%AB%E8%87%AD%E8%87%AD%E7%9A%84%E5%B8%83%E5%B8%83.mp3",
+      "sourceMs": [
+        11756,
+        14280
+      ],
+      "start": 2494382,
+      "end": 2557118
+    },
+    {
+      "id": "P53",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "准备！",
+      "scene": "开场",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P53-一二-准备.wav",
+      "samples": 28273,
+      "art": "../一二布布第五辑/454-一二-举水枪叫阵.webp",
+      "source": "A069-一二催你穿秋裤！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
+      "sourceMs": [
+        285,
+        1373
+      ],
+      "start": 2563718,
+      "end": 2591991
+    },
+    {
+      "id": "P54",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "不然要变成一只冰冰猪。",
+      "scene": "提醒",
+      "transcription": "对白听写",
+      "note": "已提取人声。末字也可能听作“珠”。",
+      "wav": "公开剪辑/P54-一二-不然要变成一只冰冰猪.wav",
+      "samples": 71352,
+      "art": "../一二布布第四辑/348-一二-小猪装走路.webp",
+      "source": "A069-一二催你穿秋裤！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
+      "sourceMs": [
+        6707,
+        9590
+      ],
+      "start": 2598591,
+      "end": 2669943
+    },
+    {
+      "id": "P55",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "你要是不听话，不穿秋裤，",
+      "scene": "提醒",
+      "transcription": "对白听写",
+      "note": "已提取人声。未完句，下一句接 P56。",
+      "wav": "公开剪辑/P55-一二-你要是不听话不穿秋裤.wav",
+      "samples": 76320,
+      "art": "../一二布布第二辑/145-一二-红围巾踢腿.webp",
+      "source": "A069-一二催你穿秋裤！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
+      "sourceMs": [
+        9820,
+        12910
+      ],
+      "start": 2676543,
+      "end": 2752863
+    },
+    {
+      "id": "P56",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "我就要打你的小屁股！",
+      "scene": "佯怒",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P56-一二-我就要打你的小屁股.wav",
+      "samples": 57960,
+      "art": "../一二布布第五辑/427-双人-互相斗嘴扣分.webp",
+      "source": "A069-一二催你穿秋裤！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
+      "sourceMs": [
+        13015,
+        15340
+      ],
+      "start": 2759463,
+      "end": 2817423
+    },
+    {
+      "id": "P57",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "打完屁股还得穿秋裤。",
+      "scene": "叮嘱",
+      "transcription": "对白听写",
+      "note": "已提取人声。“打完”和“秋裤”按上下文听写。",
+      "wav": "公开剪辑/P57-一二-打完屁股还得穿秋裤.wav",
+      "samples": 54649,
+      "art": "../一二布布第二辑/143-一二-小熊连帽装.webp",
+      "source": "A069-一二催你穿秋裤！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
+      "sourceMs": [
+        16143,
+        18330
+      ],
+      "start": 2824023,
+      "end": 2878672
+    },
+    {
+      "id": "P58",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "谢谢！",
+      "scene": "道谢",
+      "transcription": "对白听写",
+      "note": "已提取人声。角色按对白语境标注。",
+      "wav": "公开剪辑/P58-一二-谢谢.wav",
+      "samples": 20640,
+      "art": "../一二布布/031-一二-捏脸鞠躬.gif",
+      "source": "A069-一二催你穿秋裤！",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A069-%E4%B8%80%E4%BA%8C%E5%82%AC%E4%BD%A0%E7%A9%BF%E7%A7%8B%E8%A3%A4%EF%BC%81.mp3",
+      "sourceMs": [
+        18661,
+        19431
+      ],
+      "start": 2885272,
+      "end": 2905912
+    },
+    {
+      "id": "P59",
+      "kind": "公开剪辑",
+      "role": "一二",
+      "text": "布布！",
+      "scene": "轻声喊人",
+      "transcription": "对白听写",
+      "note": "已提取人声。短促呼唤，慢放近似“布布”，按前后文听写。",
+      "wav": "公开剪辑/P59-一二-布布.wav",
+      "samples": 15001,
+      "art": "../一二布布第五辑/438-双人-抱着哄睡.webp",
+      "source": "A077-嘘～不要打扰香布布睡觉哦",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A077-%E5%98%98%EF%BD%9E%E4%B8%8D%E8%A6%81%E6%89%93%E6%89%B0%E9%A6%99%E5%B8%83%E5%B8%83%E7%9D%A1%E8%A7%89%E5%93%A6.mp3",
+      "sourceMs": [
+        200,
+        735
+      ],
+      "start": 2912512,
+      "end": 2927513
+    },
+    {
+      "id": "P60",
+      "kind": "公开剪辑",
+      "role": "布布",
+      "text": "对对对！",
+      "scene": "赞同",
+      "transcription": "对白听写",
+      "note": "已提取人声。慢放近似“对对对”，也可能是拟声。原片有其他说话人，角色待核。",
+      "wav": "公开剪辑/P60-布布-对对对.wav",
+      "samples": 17184,
+      "art": "../一二布布第二辑/175-布布-捧着一二玩偶.webp",
+      "source": "A130-布布看病，想娶两个媳妇",
+      "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A130-%E5%B8%83%E5%B8%83%E7%9C%8B%E7%97%85%EF%BC%8C%E6%83%B3%E5%A8%B6%E4%B8%A4%E4%B8%AA%E5%AA%B3%E5%A6%87.mp3",
+      "sourceMs": [
+        20679,
+        21305
+      ],
+      "start": 2934113,
+      "end": 2951297
+    },
+    {
       "id": "R01",
       "kind": "项目录音",
       "role": "一二",
@@ -491,8 +1211,6 @@
       "note": "原录音节选，保留原语速和音高。",
       "wav": "项目录音/R01-一二-大家好我叫一二.wav",
       "samples": 47736,
-      "start": 1192782,
-      "end": 1240518,
       "art": "../一二布布第四辑/353-一二-系着领结挥手.webp",
       "source": "12bb · 自我介绍",
       "url": "../一二布布声音/yier_self_introduction.wav",
@@ -511,8 +1229,6 @@
       "note": "原录音节选，保留原语速和音高。",
       "wav": "项目录音/R02-布布-大家好我叫布布.wav",
       "samples": 42120,
-      "start": 1247118,
-      "end": 1289238,
       "art": "../一二布布第四辑/376-布布-戴帽子挥手.webp",
       "source": "12bb · 自我介绍",
       "url": "../一二布布声音/bubu_self_introduction.wav",
@@ -531,8 +1247,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q01-一二-不要说嘛熊家害羞.wav",
       "samples": 48394,
-      "start": 1295838,
-      "end": 1344232,
       "art": "../一二布布/023-一二-害羞.gif",
       "source": "A129-不要说嘛，熊家害羞",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A129-%E4%B8%8D%E8%A6%81%E8%AF%B4%E5%98%9B%EF%BC%8C%E7%86%8A%E5%AE%B6%E5%AE%B3%E7%BE%9E.mp3"
@@ -547,8 +1261,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q02-布布-牵好我的手哦一二.wav",
       "samples": 46656,
-      "start": 1350832,
-      "end": 1397488,
       "art": "../一二布布第四辑/305-双人-手拉手站一起.webp",
       "source": "微博 · 小也子yier · 2024-11-17",
       "url": "https://www.sina.cn/media/7761917199"
@@ -560,11 +1272,9 @@
       "text": "凑布布，我们只是吵架了，又不是不爱了。",
       "scene": "和好",
       "transcription": "合集标题",
-      "note": "保留标题中“凑布布”的谐音写法。",
+      "note": "保留标题中“凑布布”的谐音写法。已降低两处停顿的尖音。",
       "wav": "合成试配/Q03-一二-凑布布我们只是吵架了又不是不爱了.wav",
       "samples": 91445,
-      "start": 1404088,
-      "end": 1495533,
       "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
       "source": "哔哩哔哩 · 布布一二小剧场 · 合集目录",
       "url": "https://www.bilibili.com/video/BV1VF4m1T72t/"
@@ -579,8 +1289,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q04-布布-一二宝也太可爱了吧.wav",
       "samples": 44978,
-      "start": 1502133,
-      "end": 1547111,
       "art": "../一二布布第四辑/391-布布-给一二点小心心.webp",
       "source": "A064-一二宝也太可爱了吧，小心杆哇",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A064-%E4%B8%80%E4%BA%8C%E5%AE%9D%E4%B9%9F%E5%A4%AA%E5%8F%AF%E7%88%B1%E4%BA%86%E5%90%A7%EF%BC%8C%E5%B0%8F%E5%BF%83%E6%9D%86%E5%93%87.mp3"
@@ -595,8 +1303,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q05-一二-你的胆子真是肥嘟嘟的.wav",
       "samples": 52669,
-      "start": 1553711,
-      "end": 1606380,
       "art": "../一二布布第五辑/422-双人-拦住生气的一二.webp",
       "source": "A058-一二版“你的胆子真是肥嘟嘟的”",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A058-%E4%B8%80%E4%BA%8C%E7%89%88%E2%80%9C%E4%BD%A0%E7%9A%84%E8%83%86%E5%AD%90%E7%9C%9F%E6%98%AF%E8%82%A5%E5%98%9F%E5%98%9F%E7%9A%84%E2%80%9D.mp3"
@@ -611,8 +1317,6 @@
       "note": "保留标题中的谐音写法“羞洗熊”。",
       "wav": "合成试配/Q06-布布-哎呀简直是羞洗熊了.wav",
       "samples": 50640,
-      "start": 1612980,
-      "end": 1663620,
       "art": "../一二布布第二辑/174-布布-坐下冒爱心.webp",
       "source": "A137-布布：哎呀，简直是羞洗熊了",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A137-%E5%B8%83%E5%B8%83%EF%BC%9A%E5%93%8E%E5%91%80%EF%BC%8C%E7%AE%80%E7%9B%B4%E6%98%AF%E7%BE%9E%E6%B4%97%E7%86%8A%E4%BA%86.mp3"
@@ -627,8 +1331,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q07-一二-布哥哥快来一二宝腿腿受伤了.wav",
       "samples": 71400,
-      "start": 1670220,
-      "end": 1741620,
       "art": "../一二布布第四辑/338-双人-一二哭着抱布布.webp",
       "source": "A125-布哥哥快来，一二宝腿腿受伤了！🥡🥡🥡",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A125-%E5%B8%83%E5%93%A5%E5%93%A5%E5%BF%AB%E6%9D%A5%EF%BC%8C%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%85%BF%E8%85%BF%E5%8F%97%E4%BC%A4%E4%BA%86%EF%BC%81%F0%9F%A5%A1%F0%9F%A5%A1%F0%9F%A5%A1.mp3"
@@ -643,8 +1345,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q08-布布-这个一二宝根本就是跟屁熊啦.wav",
       "samples": 61920,
-      "start": 1748220,
-      "end": 1810140,
       "art": "../一二布布第三辑/209-双人-拉着一二往前走.webp",
       "source": "A065-这个一二宝根本就是跟屁熊啦！",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A065-%E8%BF%99%E4%B8%AA%E4%B8%80%E4%BA%8C%E5%AE%9D%E6%A0%B9%E6%9C%AC%E5%B0%B1%E6%98%AF%E8%B7%9F%E5%B1%81%E7%86%8A%E5%95%A6%EF%BC%81.mp3"
@@ -656,11 +1356,9 @@
       "text": "布布，你说我们上辈子也是这样在一起吗？",
       "scene": "依恋",
       "transcription": "素材标题",
-      "note": "取自公开标题或配文，角色为试配安排。",
+      "note": "取自公开标题或配文，角色为试配安排。已将开头两字之间的空白缩至 80 毫秒。相近的公开对白见 P27。",
       "wav": "合成试配/Q09-一二-布布你说我们上辈子也是这样在一起吗.wav",
-      "samples": 90848,
-      "start": 1816740,
-      "end": 1907588,
+      "samples": 82928,
       "art": "../一二布布第五辑/407-双人-爱心下并排坐.webp",
       "source": "A097-布布，你说我们上辈子也是这样在一起吗？",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A097-%E5%B8%83%E5%B8%83%EF%BC%8C%E4%BD%A0%E8%AF%B4%E6%88%91%E4%BB%AC%E4%B8%8A%E8%BE%88%E5%AD%90%E4%B9%9F%E6%98%AF%E8%BF%99%E6%A0%B7%E5%9C%A8%E4%B8%80%E8%B5%B7%E5%90%97%EF%BC%9F.mp3"
@@ -675,8 +1373,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q10-布布-还是一二宝聪明.wav",
       "samples": 37131,
-      "start": 1914188,
-      "end": 1951319,
       "art": "../一二布布第四辑/333-双人-给你变个魔术.webp",
       "source": "A073-还是一二宝聪明",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A073-%E8%BF%98%E6%98%AF%E4%B8%80%E4%BA%8C%E5%AE%9D%E8%81%AA%E6%98%8E.mp3"
@@ -691,8 +1387,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q11-一二-我爱熊熊币.wav",
       "samples": 31178,
-      "start": 1957919,
-      "end": 1989097,
       "art": "../一二布布/035-一二-收保护费.gif",
       "source": "微博 · 小也子yier · 2024-12-18",
       "url": "https://www.sina.cn/media/7761917199"
@@ -707,8 +1401,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q12-布布-小懒猪你醒啦.wav",
       "samples": 35549,
-      "start": 1995697,
-      "end": 2031246,
       "art": "../一二布布第四辑/371-布布-迎着太阳起床.webp",
       "source": "微博 · 小也子yier · 2024-09-08",
       "url": "https://www.sina.cn/media/7761917199"
@@ -723,8 +1415,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q13-一二-布布你给我小心点喔.wav",
       "samples": 48637,
-      "start": 2037846,
-      "end": 2086483,
       "art": "../一二布布第二辑/133-双人-玩具锤敲敲.webp",
       "source": "微博 · 小也子yier · 2024-11-24",
       "url": "https://www.sina.cn/media/7761917199"
@@ -739,8 +1429,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q14-布布-一二宝起床啦.wav",
       "samples": 35069,
-      "start": 2093083,
-      "end": 2128152,
       "art": "../一二布布第四辑/371-布布-迎着太阳起床.webp",
       "source": "哔哩哔哩 · 布布一二小剧场 · 合集目录",
       "url": "https://www.bilibili.com/video/BV1VF4m1T72t/"
@@ -755,8 +1443,6 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q15-一二-嘘不要打扰香布布睡觉哦.wav",
       "samples": 66930,
-      "start": 2134752,
-      "end": 2201682,
       "art": "../一二布布第五辑/438-双人-抱着哄睡.webp",
       "source": "A077-嘘～不要打扰香布布睡觉哦",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A077-%E5%98%98%EF%BD%9E%E4%B8%8D%E8%A6%81%E6%89%93%E6%89%B0%E9%A6%99%E5%B8%83%E5%B8%83%E7%9D%A1%E8%A7%89%E5%93%A6.mp3"
@@ -771,11 +1457,10 @@
       "note": "取自公开标题或配文，角色为试配安排。",
       "wav": "合成试配/Q16-布布-还得是我的小棉袄.wav",
       "samples": 40633,
-      "start": 2208282,
-      "end": 2248915,
       "art": "../一二布布第五辑/435-双人-背后抱住一二.webp",
       "source": "A070-还得是我的小棉袄",
       "url": "https://github.com/technology1521/yier-bubu-media/blob/1bcead0bb49bd9e473ac03329a2fc7d169604147/%E8%AF%AD%E9%9F%B3/%E8%A7%92%E8%89%B2%E5%8E%9F%E9%9F%B3/A070-%E8%BF%98%E5%BE%97%E6%98%AF%E6%88%91%E7%9A%84%E5%B0%8F%E6%A3%89%E8%A2%84.mp3"
     }
-  ]
+  ],
+  "mixKind": "公开剪辑"
 }
